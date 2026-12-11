@@ -3,7 +3,12 @@
     "hint": "Campo Rosas: één item per scroll-sectie. id = HTML #id.",
     "menuLabels": [
         "Home",
-        "Voor bedrijven"
+        "Voor bedrijven",
+        "Particulier",
+        "Abonnementen",
+        "Collectie",
+        "Over",
+        "Contact"
     ],
     "rows": [
         {
@@ -41,6 +46,91 @@
                 "edgeColor": "#fa027c",
                 "edgeOpacity": 0.7,
                 "glowColor": "#fa027c"
+            }
+        },
+        {
+            "id": "PR3",
+            "label": "Particulier (bruidswerk, rouwwerk)",
+            "tabLabel": "Particulier",
+            "rijTokens": {
+                "--rij-bg": "#120c10",
+                "--rij-eind": "#fa027c",
+                "--rij-inhoud": "#f0e8e0"
+            },
+            "foto": "multimedia/images/hero3.png",
+            "fotoOverlay": "rgb(18 12 16 / 0.55)",
+            "defaults": {
+                "edgeColor": "#fa027c",
+                "edgeOpacity": 0.7,
+                "glowColor": "#fa027c"
+            }
+        },
+        {
+            "id": "PR4",
+            "label": "Abonnementen",
+            "tabLabel": "Abonnementen",
+            "rijTokens": {
+                "--rij-bg": "#f0e8e0",
+                "--rij-eind": "#c80263",
+                "--rij-inhoud": "#6e635d"
+            },
+            "foto": null,
+            "fotoOverlay": null,
+            "defaults": {
+                "edgeColor": "#c80263",
+                "edgeOpacity": 0.7,
+                "glowColor": "#c80263"
+            }
+        },
+        {
+            "id": "PR5",
+            "label": "Collectie (vast rooster)",
+            "tabLabel": "Collectie",
+            "rijTokens": {
+                "--rij-bg": "#120c10",
+                "--rij-eind": "#fa027c",
+                "--rij-inhoud": "#f0e8e0"
+            },
+            "foto": null,
+            "fotoOverlay": null,
+            "defaults": {
+                "edgeColor": "#fa027c",
+                "edgeOpacity": 0.7,
+                "glowColor": "#fa027c"
+            }
+        },
+        {
+            "id": "PR6",
+            "label": "Over Campo Rosas",
+            "tabLabel": "Over",
+            "rijTokens": {
+                "--rij-bg": "#120c10",
+                "--rij-eind": "#fa027c",
+                "--rij-inhoud": "#f0e8e0"
+            },
+            "foto": "multimedia/images/over-tuin.webp",
+            "fotoOverlay": "rgb(18 12 16 / 0.55)",
+            "defaults": {
+                "edgeColor": "#fa027c",
+                "edgeOpacity": 0.7,
+                "glowColor": "#fa027c"
+            }
+        },
+        {
+            "id": "PR7",
+            "label": "Contact",
+            "tabLabel": "Contact",
+            "rijTokens": {
+                "--rij-bg": "#f0e8e0",
+                "--rij-eind": "#c80263",
+                "--rij-inhoud": "#6e635d"
+            },
+            "foto": null,
+            "fotoOverlay": null,
+            "defaults": {
+                "edgeColor": "#c80263",
+                "edgeOpacity": 0.7,
+                "glowColor": "#c80263"
             }
         }
     ]

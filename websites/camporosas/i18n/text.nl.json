@@ -112,7 +112,7 @@
         "text": "Elke maand een nieuwe compositie. Het vorige stuk nemen we mee."
     },
     "PR2-knop": {
-        "role": "txt",
+        "role": "knop",
         "text": "Bekijk abonnementen"
     },
     "AR-hoofdmenu": {
@@ -169,11 +169,11 @@
     },
     "FT-adres": {
         "role": "txt",
-        "text": "[Straat en huisnummer], [postcode] [plaats]"
+        "text": "Industrieweg-West 4-B21, 9665 PX Oude Pekela"
     },
     "FT-contact": {
         "role": "txt",
-        "text": "[e-mailadres] · [telefoonnummer]"
+        "text": "f.rozenveld.86@outlook.com · 06 24 27 14 31"
     },
     "FT-kvk": {
         "role": "txt",
@@ -202,5 +202,225 @@
     "FT-colofon": {
         "role": "txt",
         "text": "Lettertype Anita NL: aangepaste versie (2026) van Anita semi-square door Gustavo Paz L., licentie CC BY-SA 4.0"
+    },
+    "PR3-boven": {
+        "role": "ptxt",
+        "text": "Voor particulieren"
+    },
+    "PR3-kop": {
+        "role": "kop",
+        "text": "Bloemen voor de momenten die ertoe doen"
+    },
+    "PR3-lead": {
+        "role": "txt",
+        "text": "Zijden bloemen blijven mooi, de hele dag en lang daarna. Wij maken ze op maat, voor een feest of als laatste groet."
+    },
+    "PR3-bruid-kop": {
+        "role": "sub",
+        "text": "Bruidswerk"
+    },
+    "PR3-bruid-txt": {
+        "role": "txt",
+        "text": "Bruidsboeket, corsages en tafelstukken in jullie kleuren. Te huur of te koop, en na de trouwdag nog net zo mooi."
+    },
+    "PR3-bruid-knop": {
+        "role": "knop",
+        "text": "Plan een afspraak"
+    },
+    "PR3-rouw-kop": {
+        "role": "sub",
+        "text": "Rouwwerk"
+    },
+    "PR3-rouw-txt": {
+        "role": "txt",
+        "text": "Een blijvend bloemstuk, met rust en zorg gemaakt. Wij denken met u mee over vorm, kleur en tekst."
+    },
+    "PR3-rouw-knop": {
+        "role": "knop",
+        "text": "Neem contact op"
+    },
+    "PR4-boven": {
+        "role": "ptxt",
+        "text": "Abonnementen"
+    },
+    "PR4-kop": {
+        "role": "kop",
+        "text": "Elke maand een nieuw bloemstuk"
+    },
+    "PR4-lead": {
+        "role": "txt",
+        "text": "Kies de grootte en het aantal plekken. Wij plaatsen, wisselen en nemen het vorige stuk weer mee."
+    },
+    "PR4-p1-kop": {
+        "role": "sub",
+        "text": "Klein"
+    },
+    "PR4-p1-txt": {
+        "role": "txt",
+        "text": "Eén bloemstuk voor een balie, tafel of vensterbank."
+    },
+    "PR4-p2-kop": {
+        "role": "sub",
+        "text": "Middel"
+    },
+    "PR4-p2-txt": {
+        "role": "txt",
+        "text": "Twee tot drie stukken voor ontvangst, vergaderruimte en kantine."
+    },
+    "PR4-p3-kop": {
+        "role": "sub",
+        "text": "Op maat"
+    },
+    "PR4-p3-txt": {
+        "role": "txt",
+        "text": "Meerdere locaties of een eigen huisstijl. Wij maken een voorstel."
+    },
+    "PR4-noot": {
+        "role": "txt",
+        "text": "Prijzen op aanvraag, afhankelijk van grootte en aantal."
+    },
+    "PR4-knop": {
+        "role": "knop",
+        "text": "Vraag een voorstel aan"
+    },
+    "PR5-boven": {
+        "role": "ptxt",
+        "text": "Collectie"
+    },
+    "PR5-kop": {
+        "role": "kop",
+        "text": "Een greep uit ons werk"
+    },
+    "PR5-c1": {
+        "role": "sub",
+        "text": "Avondtafel"
+    },
+    "PR5-c2": {
+        "role": "sub",
+        "text": "Orchidee in goud"
+    },
+    "PR5-c3": {
+        "role": "sub",
+        "text": "Pioen en lelie"
+    },
+    "PR5-c4": {
+        "role": "sub",
+        "text": "Tafelstuk voor buiten"
+    },
+    "PR5-c5": {
+        "role": "sub",
+        "text": "Tuinboeket"
+    },
+    "PR5-c6": {
+        "role": "sub",
+        "text": "Zomerboeket"
+    },
+    "PR5-knop": {
+        "role": "knop",
+        "text": "Maak een afspraak"
+    },
+    "PR6-boven": {
+        "role": "ptxt",
+        "text": "Over Campo Rosas"
+    },
+    "PR6-kop": {
+        "role": "kop",
+        "text": "Zijde met karakter"
+    },
+    "PR6-txt": {
+        "role": "txt",
+        "text": "Campo Rosas maakt bloemstukken van zijde, met de hand en met oog voor kleur en ruimte. Omdat we stukken verhuren en opnieuw gebruiken, gaat er weinig verloren."
+    },
+    "PR6-knop": {
+        "role": "knop",
+        "text": "Kom kennismaken"
+    },
+    "PR7-boven": {
+        "role": "ptxt",
+        "text": "Contact"
+    },
+    "PR7-kop": {
+        "role": "kop",
+        "text": "Kom langs of stel je vraag"
+    },
+    "PR7-lead": {
+        "role": "txt",
+        "text": "Bel, mail, stuur een WhatsApp-bericht of gebruik het formulier. Een afspraak in het atelier kan ook."
+    },
+    "PR7-mail": {
+        "role": "knop",
+        "text": "Mail ons"
+    },
+    "PR7-bel": {
+        "role": "knop",
+        "text": "Bel ons"
+    },
+    "PR7-whatsapp": {
+        "role": "knop",
+        "text": "WhatsApp"
+    },
+    "PR7-form-kop": {
+        "role": "sub",
+        "text": "Of stuur ons een bericht"
+    },
+    "PR7-form-uitleg": {
+        "role": "txt",
+        "text": "Alle velden zijn verplicht."
+    },
+    "PR7-form-naam": {
+        "role": "txt",
+        "text": "Naam"
+    },
+    "PR7-fout-naam": {
+        "role": "txt",
+        "text": "Vul je naam in (minimaal 2 tekens)."
+    },
+    "PR7-form-email": {
+        "role": "txt",
+        "text": "E-mailadres"
+    },
+    "PR7-fout-email": {
+        "role": "txt",
+        "text": "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."
+    },
+    "PR7-form-bericht": {
+        "role": "txt",
+        "text": "Je bericht"
+    },
+    "PR7-fout-bericht": {
+        "role": "txt",
+        "text": "Schrijf een bericht van minimaal 10 tekens."
+    },
+    "PR7-form-privacy": {
+        "role": "txt",
+        "text": "We gebruiken je gegevens alleen om je vraag te beantwoorden. Je bericht gaat per e-mail naar ons en wordt niet op de website bewaard."
+    },
+    "PR7-form-privacylink": {
+        "role": "txt",
+        "text": "Lees de privacyverklaring"
+    },
+    "PR7-form-knop": {
+        "role": "knop",
+        "text": "Verstuur bericht"
+    },
+    "PR7-msg-velden": {
+        "role": "txt",
+        "text": "Controleer de gemarkeerde velden."
+    },
+    "PR7-msg-bezig": {
+        "role": "txt",
+        "text": "Je bericht wordt verstuurd…"
+    },
+    "PR7-msg-ok": {
+        "role": "txt",
+        "text": "Dank je wel! Je bericht is verstuurd. We reageren zo snel mogelijk."
+    },
+    "PR7-msg-vaak": {
+        "role": "txt",
+        "text": "Je hebt al een paar berichten gestuurd. Probeer het over een uur opnieuw, of bel ons."
+    },
+    "PR7-msg-stuk": {
+        "role": "txt",
+        "text": "Versturen lukt nu niet. Bel of WhatsApp ons op 06 24 27 14 31."
     }
 }
