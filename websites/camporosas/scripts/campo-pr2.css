@@ -126,23 +126,7 @@
   color: var(--pr2-taupe);
 }
 
-.pr2__knop {
-  display: inline-block;
-  padding: calc(var(--yh) * 12) calc(var(--xw) * 26);
-  background: var(--pr2-roze);
-  color: #f0e8e0;
-  font-size: calc(var(--fh) * 0.8);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.pr2__knop:focus-visible {
-  outline: 2px solid var(--pr2-taupe);
-  outline-offset: 3px;
-}
+/* .pr2__knop: kleur, maat en focus komen nu uit campo-rijen.css (.campo-knop) en dataroles.css (rol "knop"). */
 
 @media (orientation: portrait) {
   .pr2__stappen {

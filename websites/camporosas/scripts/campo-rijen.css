@@ -1,0 +1,308 @@
+/* Campo Rosas — rijen PR3–PR7 en de knop (.campo-knop + data-role "knop").
+ * Maten volgens ai/docs/css-methodiek.txt: --xw / --yh / --fh, lettergrootte calc(var(--fh) * k).
+ * Lettertype en kleur van tekst komen uit scripts/dataroles.css (data-role); hier alleen opbouw en vlakken.
+ *
+ * Contrast (WCAG 2.1 AA, 1.4.3 tekst / 1.4.11 vlakken), gemeten:
+ *   taupe   #6e635d op licht #f0e8e0 ............ 4,8:1
+ *   roze    #c80263 op licht #f0e8e0 ............ 4,75:1
+ *   fuchsia #fa027c op paneel #120c10 ........... 4,94:1  (knoptekst)
+ *   licht   #f0e8e0 op paneel #120c10 ........... 15,96:1
+ *   knop    #120c10 tegen licht #f0e8e0 ......... 15,96:1 (rand van de knop)
+ *   glaspaneel op foto: foto onder 55% sluier, paneel 92% dekkend → slechtst denkbaar
+ *   (witte foto) nog ≥ 4,5:1 voor fuchsia en ≥ 12:1 voor licht.
+ * Let op: #c80263 op #120c10 is maar 3,36:1. Daarom op donker altijd --campo-fuchsia. */
+
+:root {
+  --campo-licht: #f0e8e0;
+  --campo-taupe: #6e635d;
+  --campo-roze: #c80263;       /* fuchsia op licht */
+  --campo-paneel: #120c10;     /* kleur van de hero-glaspanelen, dekkend */
+  --campo-fuchsia: #fa027c;    /* fuchsia op donker */
+  --campo-glas: rgb(18 12 16 / 0.92);
+  --campo-sluier: rgb(18 12 16 / 0.55);
+  --campo-lijn: calc(var(--fh) * 0.06);
+  --campo-hoek: calc(var(--fh) * 0.5);
+}
+
+/* ---------- rij ---------- */
+
+.rij {
+  position: relative;
+  box-sizing: border-box;
+  scroll-margin-top: var(--menubalk-h);
+}
+
+.rij__binnen {
+  box-sizing: border-box;
+  width: calc(var(--xw) * 900);
+  max-width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--yh) * 28);
+  padding: calc(var(--yh) * 64) calc(var(--xw) * 36);
+  text-align: center;
+}
+
+/* :where() = specificiteit 0, zodat de marges hieronder (boven, lead, actie) wél gelden. */
+:where(.rij) :where(p, h2, h3, ul, figure) {
+  margin: 0;
+}
+
+.rij__kopblok {
+  max-width: calc(var(--xw) * 640);
+}
+
+.rij__boven {
+  margin-bottom: calc(var(--yh) * 10);
+  font-size: calc(var(--fh) * 0.72);
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+}
+
+.rij__kop {
+  font-size: calc(var(--fh-presentatie) * 1.65);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.rij__lead {
+  margin-top: calc(var(--yh) * 12);
+  font-size: var(--fh);
+  line-height: 1.5;
+}
+
+.rij__kaartkop {
+  margin-bottom: calc(var(--yh) * 8);
+  font-size: calc(var(--fh) * 1.2);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.rij__tekst,
+.rij__noot {
+  font-size: calc(var(--fh) * 0.95);
+  line-height: 1.5;
+}
+
+.rij__noot {
+  font-style: italic;
+}
+
+.rij__actie {
+  margin-top: calc(var(--yh) * 8);
+}
+
+.rij__actie--rij {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--fh) * 0.8);
+}
+
+/* ---------- licht (zoals PR2) ---------- */
+
+.rij--licht {
+  background: var(--campo-licht);
+  color: var(--campo-taupe);
+}
+
+.rij--licht .rij__boven [data-role="ptxt" i],
+.rij--licht .rij__kop,
+.rij--licht .rij__kaartkop {
+  color: var(--campo-roze);
+  -webkit-text-fill-color: var(--campo-roze);
+}
+
+/* ---------- donker (paneelkleur) ---------- */
+
+.rij--donker {
+  background: var(--campo-paneel);
+  color: var(--campo-licht);
+}
+
+.rij--donker .rij__boven [data-role="ptxt" i],
+.rij--donker .rij__kop {
+  color: var(--campo-fuchsia);
+  -webkit-text-fill-color: var(--campo-fuchsia);
+}
+
+/* ---------- foto met glaspanelen (zoals de hero) ---------- */
+
+.rij--foto {
+  color: var(--campo-licht);
+  background-color: var(--campo-paneel);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.rij--particulier {
+  background-image: linear-gradient(var(--campo-sluier), var(--campo-sluier)), url("../multimedia/images/hero3.png");
+}
+
+.rij--over {
+  background-image: linear-gradient(var(--campo-sluier), var(--campo-sluier)), url("../multimedia/images/over-tuin.webp");
+}
+
+.rij__paneel {
+  box-sizing: border-box;
+  padding: calc(var(--fh) * 1.4) calc(var(--fh) * 1.6);
+  background: var(--campo-glas);
+  backdrop-filter: blur(calc(var(--xw) * 3)) saturate(1.1);
+  -webkit-backdrop-filter: blur(calc(var(--xw) * 3)) saturate(1.1);
+  border: var(--campo-lijn) solid rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 var(--campo-lijn) 0 rgb(255 255 255 / 0.14);
+  border-radius: var(--campo-hoek);
+}
+
+.rij--foto .rij__boven [data-role="ptxt" i],
+.rij--foto .rij__kop,
+.rij--foto .rij__kaartkop {
+  color: var(--campo-fuchsia);
+  -webkit-text-fill-color: var(--campo-fuchsia);
+}
+
+.rij__kaarten {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--xw) * 24);
+  width: 100%;
+}
+
+.rij__kaart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-margin-top: var(--menubalk-h);
+}
+
+.rij__kaart .rij__tekst {
+  flex: 1 1 auto;
+}
+
+/* ---------- abonnementen ---------- */
+
+.rij__plannen {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--xw) * 20);
+  width: 100%;
+}
+
+.rij__plan {
+  padding: calc(var(--fh) * 1.1) calc(var(--fh) * 1);
+  border: var(--campo-lijn) solid var(--campo-taupe);
+  border-radius: var(--campo-hoek);
+}
+
+/* ---------- collectie: vast rooster (de galerij-module komt apart) ---------- */
+
+.collectie {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--xw) * 16);
+  width: 100%;
+}
+
+.collectie__item figure {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fh) * 0.5);
+}
+
+.collectie__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--campo-hoek);
+  border: var(--campo-lijn) solid rgb(255 255 255 / 0.16);
+}
+
+.collectie__item figcaption {
+  font-size: calc(var(--fh) * 0.95);
+  line-height: 1.3;
+  color: var(--campo-licht);
+}
+
+/* ---------- knop: dekkend paneel, fuchsia tekst (tekststijl via data-role "knop") ---------- */
+
+.campo-knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--knop-h);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background: var(--campo-paneel);
+  border: var(--campo-lijn) solid rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 var(--campo-lijn) 0 rgb(255 255 255 / 0.14);
+  border-radius: var(--campo-hoek);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.campo-knop:hover {
+  background: var(--campo-fuchsia);
+}
+
+/* Hover = omgekeerd: donkere tekst op fuchsia (4,94:1). */
+.campo-knop:hover [data-role="knop" i] {
+  color: var(--campo-paneel);
+  -webkit-text-fill-color: var(--campo-paneel);
+}
+
+.campo-knop:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid var(--campo-fuchsia);
+  outline-offset: calc(var(--fh) * 0.2);
+}
+
+.rij--licht .campo-knop:focus-visible,
+.pr2 .campo-knop:focus-visible {
+  outline-color: var(--campo-roze);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campo-knop {
+    transition: none;
+  }
+}
+
+/* ---------- staand scherm ---------- */
+
+@media (orientation: portrait) {
+  .rij__binnen {
+    padding: calc(var(--yh) * 40) calc(var(--xw) * 40);
+  }
+
+  .rij__kopblok {
+    max-width: 100%;
+  }
+
+  .rij__kop {
+    font-size: calc(var(--fh-presentatie) * 1.3);
+  }
+
+  .rij__paneel {
+    padding: calc(var(--fh) * 1) calc(var(--fh) * 0.9);
+  }
+
+  .rij__kaarten,
+  .rij__plannen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--yh) * 16);
+  }
+
+  .collectie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--xw) * 24);
+  }
+}

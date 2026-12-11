@@ -37,3 +37,19 @@
 }
 /* @role-end mtxt */
 
+
+/* @role knop #b618e14e */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita NL semi square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-role="knop" i] {
+  -webkit-text-fill-color: rgb(250, 2, 124);
+  opacity: 1;
+  font-synthesis: none;
+  font-family: LabAnitanlsemisquare;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: rgb(250, 2, 124);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* @role-end knop */

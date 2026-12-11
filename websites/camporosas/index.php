@@ -16,13 +16,14 @@
     <link rel="stylesheet" href="scripts/cam.css?v=1796281860">
     <link rel="stylesheet" href="scripts/campo-menu.css?v=1797010000">
     <link rel="stylesheet" href="scripts/campo-hero.css?v=1797010100">
-    <link rel="stylesheet" href="scripts/campo-pr2.css?v=6">
+    <link rel="stylesheet" href="scripts/campo-pr2.css?v=7">
     <link rel="stylesheet" href="scripts/cat-text.css?v=1">
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
-    <link rel="stylesheet" href="scripts/dataroles.css?v=1796980007" />
+    <link rel="stylesheet" href="scripts/dataroles.css?v=1797040000" />
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <link rel="stylesheet" href="scripts/campo-voet.css?v=1">
+    <link rel="stylesheet" href="scripts/campo-rijen.css?v=3">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud">Naar de inhoud</span></a>
@@ -105,7 +106,7 @@
               <nav class="menubalk__nav menubalk__nav--rij" data-aria-id="AR-hoofdnavigatie" aria-label="Hoofdnavigatie">
                 <a href="#PR1"><span id="MN-home" class="tekst-div" data-role="menu">HOME</span></a>
                 <div class="menubalk__groep menubalk__groep--has-sub">
-                  <a href="#particulier" class="menubalk__knop"><span id="MN-particulier" class="tekst-div" data-role="menu">PARTICULIER</span></a>
+                  <a href="#PR3" class="menubalk__knop"><span id="MN-particulier" class="tekst-div" data-role="menu">PARTICULIER</span></a>
                   <ul class="menubalk__sub" data-aria-id="AR-particulier" aria-label="Particulier">
                     <li>
                       <a href="#bruidswerk"><span id="MN-bruidswerk" class="tekst-div" data-role="menu">Bruidswerk</span></a>
@@ -116,10 +117,10 @@
                   </ul>
                 </div>
                 <div class="menubalk__groep menubalk__groep--has-sub">
-                  <a href="#zakelijk" class="menubalk__knop"><span id="MN-zakelijk" class="tekst-div" data-role="menu">ZAKELIJK</span></a>
+                  <a href="#PR2" class="menubalk__knop"><span id="MN-zakelijk" class="tekst-div" data-role="menu">ZAKELIJK</span></a>
                   <ul class="menubalk__sub" data-aria-id="AR-zakelijk" aria-label="Zakelijk">
                     <li>
-                      <a href="#abonnementen"><span id="MN-abonnementen" class="tekst-div" data-role="menu">Abonnementen</span></a>
+                      <a href="#PR4"><span id="MN-abonnementen" class="tekst-div" data-role="menu">Abonnementen</span></a>
                     </li>
                   </ul>
                 </div>
@@ -129,10 +130,10 @@
                   </button>
                   <ul class="menubalk__sub" data-aria-id="AR-info" aria-label="Info">
                     <li>
-                      <a href="#contact"><span id="MN-contact" class="tekst-div" data-role="menu">Contact</span></a>
+                      <a href="#PR7"><span id="MN-contact" class="tekst-div" data-role="menu">Contact</span></a>
                     </li>
                     <li>
-                      <a href="#over"><span id="MN-over" class="tekst-div" data-role="menu">Over</span></a>
+                      <a href="#PR6"><span id="MN-over" class="tekst-div" data-role="menu">Over</span></a>
                     </li>
                     <li>
                       <a href="toegankelijkheid.html"><span id="MN-toegankelijkheid" class="tekst-div" data-role="menu">Toegankelijkheid</span></a>
@@ -151,7 +152,7 @@
             </div>
             <div id="menubalk-paneel-campo" class="menubalk__paneel" hidden>
               <a href="#PR1"><span class="tekst-div" data-tekst-for="MN-home" data-role="menu">HOME</span></a>
-              <a href="#particulier"><span class="tekst-div" data-tekst-for="MN-particulier" data-role="menu">PARTICULIER</span></a>
+              <a href="#PR3"><span class="tekst-div" data-tekst-for="MN-particulier" data-role="menu">PARTICULIER</span></a>
               <ul class="menubalk__sub-mob">
                 <li>
                   <a href="#bruidswerk"><span class="tekst-div" data-tekst-for="MN-bruidswerk" data-role="menu">Bruidswerk</span></a>
@@ -160,10 +161,10 @@
                   <a href="#rouwwerk"><span class="tekst-div" data-tekst-for="MN-rouwwerk" data-role="menu">Rouwwerk</span></a>
                 </li>
               </ul>
-              <a href="#zakelijk"><span class="tekst-div" data-tekst-for="MN-zakelijk" data-role="menu">ZAKELIJK</span></a>
+              <a href="#PR2"><span class="tekst-div" data-tekst-for="MN-zakelijk" data-role="menu">ZAKELIJK</span></a>
               <ul class="menubalk__sub-mob">
                 <li>
-                  <a href="#abonnementen"><span class="tekst-div" data-tekst-for="MN-abonnementen" data-role="menu">Abonnementen</span></a>
+                  <a href="#PR4"><span class="tekst-div" data-tekst-for="MN-abonnementen" data-role="menu">Abonnementen</span></a>
                 </li>
               </ul>
               <button type="button" class="menubalk__knop menubalk__knop--info-mob" aria-expanded="false">
@@ -171,10 +172,10 @@
               </button>
               <ul class="menubalk__sub-mob" hidden>
                 <li>
-                  <a href="#contact"><span class="tekst-div" data-tekst-for="MN-contact" data-role="menu">Contact</span></a>
+                  <a href="#PR7"><span class="tekst-div" data-tekst-for="MN-contact" data-role="menu">Contact</span></a>
                 </li>
                 <li>
-                  <a href="#over"><span class="tekst-div" data-tekst-for="MN-over" data-role="menu">Over</span></a>
+                  <a href="#PR6"><span class="tekst-div" data-tekst-for="MN-over" data-role="menu">Over</span></a>
                 </li>
                 <li>
                   <a href="toegankelijkheid.html"><span class="tekst-div" data-tekst-for="MN-toegankelijkheid" data-role="menu">Toegankelijkheid</span></a>
@@ -253,12 +254,107 @@ Maak eventueel een afspraak en kom langs.</span>
                 </div>
               </div>
               <p class="pr2__actie">
-                <a class="pr2__knop" href="#abonnementen">
-                  <span id="PR2-knop" class="tekst-div" data-role="txt">Bekijk abonnementen</span>
+                <a class="pr2__knop campo-knop" href="#PR4">
+                  <span id="PR2-knop" class="tekst-div" data-role="knop">Bekijk abonnementen</span>
                 </a>
               </p>
               </div>
             </div>
+
+<!-- PR3–PR7: rijen in de stijl van PR1/PR2 (opmaak: scripts/campo-rijen.css, knoppen: data-role "knop").
+     Teksten zijn voorlopig: pas ze aan in de nl-sheet (i18n/home.nl.html). -->
+<section id="PR3" class="rij rij--foto rij--particulier" aria-labelledby="PR3-kop">
+              <div class="rij__binnen">
+              <div class="rij__paneel rij__kopblok">
+                <p class="rij__boven"><span id="PR3-boven" class="tekst-div" data-role="ptxt">Voor particulieren</span></p>
+                <h2 class="rij__kop"><span id="PR3-kop" class="tekst-div" data-role="kop">Bloemen voor de momenten die ertoe doen</span></h2>
+                <p class="rij__lead"><span id="PR3-lead" class="tekst-div" data-role="txt">Zijden bloemen blijven mooi, de hele dag en lang daarna. Wij maken ze op maat, voor een feest of als laatste groet.</span></p>
+              </div>
+              <div class="rij__kaarten">
+                <article id="bruidswerk" class="rij__paneel rij__kaart" aria-labelledby="PR3-bruid-kop">
+                  <h3 class="rij__kaartkop"><span id="PR3-bruid-kop" class="tekst-div" data-role="sub">Bruidswerk</span></h3>
+                  <p class="rij__tekst"><span id="PR3-bruid-txt" class="tekst-div" data-role="txt">Bruidsboeket, corsages en tafelstukken in jullie kleuren. Te huur of te koop, en na de trouwdag nog net zo mooi.</span></p>
+                  <p class="rij__actie"><a class="campo-knop" href="#PR7"><span id="PR3-bruid-knop" class="tekst-div" data-role="knop">Plan een afspraak</span></a></p>
+                </article>
+                <article id="rouwwerk" class="rij__paneel rij__kaart" aria-labelledby="PR3-rouw-kop">
+                  <h3 class="rij__kaartkop"><span id="PR3-rouw-kop" class="tekst-div" data-role="sub">Rouwwerk</span></h3>
+                  <p class="rij__tekst"><span id="PR3-rouw-txt" class="tekst-div" data-role="txt">Een blijvend bloemstuk, met rust en zorg gemaakt. Wij denken met u mee over vorm, kleur en tekst.</span></p>
+                  <p class="rij__actie"><a class="campo-knop" href="#PR7"><span id="PR3-rouw-knop" class="tekst-div" data-role="knop">Neem contact op</span></a></p>
+                </article>
+              </div>
+              </div>
+            </section>
+
+<section id="PR4" class="rij rij--licht" aria-labelledby="PR4-kop">
+              <div class="rij__binnen">
+              <div class="rij__kopblok">
+                <p class="rij__boven"><span id="PR4-boven" class="tekst-div" data-role="ptxt">Abonnementen</span></p>
+                <h2 class="rij__kop"><span id="PR4-kop" class="tekst-div" data-role="kop">Elke maand een nieuw bloemstuk</span></h2>
+                <p class="rij__lead"><span id="PR4-lead" class="tekst-div" data-role="txt">Kies de grootte en het aantal plekken. Wij plaatsen, wisselen en nemen het vorige stuk weer mee.</span></p>
+              </div>
+              <ul class="rij__plannen">
+                <li class="rij__plan">
+                  <h3 class="rij__kaartkop"><span id="PR4-p1-kop" class="tekst-div" data-role="sub">Klein</span></h3>
+                  <p class="rij__tekst"><span id="PR4-p1-txt" class="tekst-div" data-role="txt">Eén bloemstuk voor een balie, tafel of vensterbank.</span></p>
+                </li>
+                <li class="rij__plan">
+                  <h3 class="rij__kaartkop"><span id="PR4-p2-kop" class="tekst-div" data-role="sub">Middel</span></h3>
+                  <p class="rij__tekst"><span id="PR4-p2-txt" class="tekst-div" data-role="txt">Twee tot drie stukken voor ontvangst, vergaderruimte en kantine.</span></p>
+                </li>
+                <li class="rij__plan">
+                  <h3 class="rij__kaartkop"><span id="PR4-p3-kop" class="tekst-div" data-role="sub">Op maat</span></h3>
+                  <p class="rij__tekst"><span id="PR4-p3-txt" class="tekst-div" data-role="txt">Meerdere locaties of een eigen huisstijl. Wij maken een voorstel.</span></p>
+                </li>
+              </ul>
+              <p class="rij__noot"><span id="PR4-noot" class="tekst-div" data-role="txt">Prijzen op aanvraag, afhankelijk van grootte en aantal.</span></p>
+              <p class="rij__actie"><a class="campo-knop" href="#PR7"><span id="PR4-knop" class="tekst-div" data-role="knop">Vraag een voorstel aan</span></a></p>
+              </div>
+            </section>
+
+<section id="PR5" class="rij rij--donker" aria-labelledby="PR5-kop">
+              <div class="rij__binnen">
+              <div class="rij__kopblok">
+                <p class="rij__boven"><span id="PR5-boven" class="tekst-div" data-role="ptxt">Collectie</span></p>
+                <h2 class="rij__kop"><span id="PR5-kop" class="tekst-div" data-role="kop">Een greep uit ons werk</span></h2>
+              </div>
+              <ul class="collectie">
+                <li class="collectie__item"><figure><img src="multimedia/images/collectie/avondtafel.webp" width="800" height="600" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c1" class="tekst-div" data-role="sub">Avondtafel</span></figcaption></figure></li>
+                <li class="collectie__item"><figure><img src="multimedia/images/collectie/orchidee-goud.webp" width="432" height="324" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c2" class="tekst-div" data-role="sub">Orchidee in goud</span></figcaption></figure></li>
+                <li class="collectie__item"><figure><img src="multimedia/images/collectie/pioen-lelie.webp" width="456" height="342" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c3" class="tekst-div" data-role="sub">Pioen en lelie</span></figcaption></figure></li>
+                <li class="collectie__item"><figure><img src="multimedia/images/collectie/tafelstuk-buiten.webp" width="800" height="600" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c4" class="tekst-div" data-role="sub">Tafelstuk voor buiten</span></figcaption></figure></li>
+                <li class="collectie__item"><figure><img src="multimedia/images/collectie/tuinboeket.webp" width="683" height="512" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c5" class="tekst-div" data-role="sub">Tuinboeket</span></figcaption></figure></li>
+                <li class="collectie__item"><figure><img src="multimedia/images/collectie/zomerboeket.webp" width="456" height="342" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c6" class="tekst-div" data-role="sub">Zomerboeket</span></figcaption></figure></li>
+              </ul>
+              <p class="rij__actie"><a class="campo-knop" href="#PR7"><span id="PR5-knop" class="tekst-div" data-role="knop">Maak een afspraak</span></a></p>
+              </div>
+            </section>
+
+<section id="PR6" class="rij rij--foto rij--over" aria-labelledby="PR6-kop">
+              <div class="rij__binnen">
+              <div class="rij__paneel rij__kopblok">
+                <p class="rij__boven"><span id="PR6-boven" class="tekst-div" data-role="ptxt">Over Campo Rosas</span></p>
+                <h2 class="rij__kop"><span id="PR6-kop" class="tekst-div" data-role="kop">Zijde met karakter</span></h2>
+                <p class="rij__lead"><span id="PR6-txt" class="tekst-div" data-role="txt">Campo Rosas maakt bloemstukken van zijde, met de hand en met oog voor kleur en ruimte. Omdat we stukken verhuren en opnieuw gebruiken, gaat er weinig verloren.</span></p>
+                <p class="rij__actie"><a class="campo-knop" href="#PR7"><span id="PR6-knop" class="tekst-div" data-role="knop">Kom kennismaken</span></a></p>
+              </div>
+              </div>
+            </section>
+
+<section id="PR7" class="rij rij--licht" aria-labelledby="PR7-kop">
+              <div class="rij__binnen">
+              <div class="rij__kopblok">
+                <p class="rij__boven"><span id="PR7-boven" class="tekst-div" data-role="ptxt">Contact</span></p>
+                <h2 class="rij__kop"><span id="PR7-kop" class="tekst-div" data-role="kop">Kom langs of stel je vraag</span></h2>
+                <p class="rij__lead"><span id="PR7-lead" class="tekst-div" data-role="txt">Bel, mail of stuur een WhatsApp-bericht. Een afspraak in het atelier kan ook.</span></p>
+              </div>
+              <!-- Vul vóór publicatie de [plaatshouders] in de href's in (zelfde gegevens als de footer). -->
+              <p class="rij__actie rij__actie--rij">
+                <a class="campo-knop" href="mailto:[e-mailadres]"><span id="PR7-mail" class="tekst-div" data-role="knop">Mail ons</span></a>
+                <a class="campo-knop" href="tel:[telefoonnummer]"><span id="PR7-bel" class="tekst-div" data-role="knop">Bel ons</span></a>
+                <a class="campo-knop" href="https://wa.me/[nummer]" rel="noopener"><span id="PR7-whatsapp" class="tekst-div" data-role="knop">WhatsApp</span></a>
+              </p>
+              </div>
+            </section>
 
 <!-- @inject-hier -->
 
