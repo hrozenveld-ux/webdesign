@@ -23,7 +23,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <link rel="stylesheet" href="scripts/campo-voet.css?v=1">
-    <link rel="stylesheet" href="scripts/campo-rijen.css?v=3">
+    <link rel="stylesheet" href="scripts/campo-rijen.css?v=4">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud">Naar de inhoud</span></a>
@@ -345,14 +345,52 @@ Maak eventueel een afspraak en kom langs.</span>
               <div class="rij__kopblok">
                 <p class="rij__boven"><span id="PR7-boven" class="tekst-div" data-role="ptxt">Contact</span></p>
                 <h2 class="rij__kop"><span id="PR7-kop" class="tekst-div" data-role="kop">Kom langs of stel je vraag</span></h2>
-                <p class="rij__lead"><span id="PR7-lead" class="tekst-div" data-role="txt">Bel, mail of stuur een WhatsApp-bericht. Een afspraak in het atelier kan ook.</span></p>
+                <p class="rij__lead"><span id="PR7-lead" class="tekst-div" data-role="txt">Bel, mail, stuur een WhatsApp-bericht of gebruik het formulier. Een afspraak in het atelier kan ook.</span></p>
               </div>
               <!-- Vul vóór publicatie de [plaatshouders] in de href's in (zelfde gegevens als de footer). -->
               <p class="rij__actie rij__actie--rij">
-                <a class="campo-knop" href="mailto:[e-mailadres]"><span id="PR7-mail" class="tekst-div" data-role="knop">Mail ons</span></a>
+                <a class="campo-knop" href="mailto:f.rozenveld.86@outlook.com"><span id="PR7-mail" class="tekst-div" data-role="knop">Mail ons</span></a>
                 <a class="campo-knop" href="tel:+31624271431"><span id="PR7-bel" class="tekst-div" data-role="knop">Bel ons</span></a>
                 <a class="campo-knop" href="https://wa.me/31624271431" rel="noopener"><span id="PR7-whatsapp" class="tekst-div" data-role="knop">WhatsApp</span></a>
               </p>
+              <!-- Contactformulier (scripts/contact.js → php/contact.php). Alleen naam, e-mail en bericht;
+                   het bericht gaat per e-mail naar Campo Rosas en wordt niet op de website bewaard. -->
+              <form class="contact" data-contact novalidate aria-labelledby="PR7-form-kop">
+                <h3 class="rij__kaartkop contact__kop"><span id="PR7-form-kop" class="tekst-div" data-role="sub">Of stuur ons een bericht</span></h3>
+                <p class="contact__uitleg"><span id="PR7-form-uitleg" class="tekst-div" data-role="txt">Alle velden zijn verplicht.</span></p>
+                <div class="contact__veld">
+                  <label for="contact-naam"><span id="PR7-form-naam" class="tekst-div" data-role="txt">Naam</span></label>
+                  <input id="contact-naam" name="naam" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="contact-naam-fout">
+                  <p class="contact__fout" id="contact-naam-fout" hidden><span id="PR7-fout-naam" class="tekst-div" data-role="txt">Vul je naam in (minimaal 2 tekens).</span></p>
+                </div>
+                <div class="contact__veld">
+                  <label for="contact-email"><span id="PR7-form-email" class="tekst-div" data-role="txt">E-mailadres</span></label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="contact-email-fout">
+                  <p class="contact__fout" id="contact-email-fout" hidden><span id="PR7-fout-email" class="tekst-div" data-role="txt">Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.</span></p>
+                </div>
+                <div class="contact__veld">
+                  <label for="contact-bericht"><span id="PR7-form-bericht" class="tekst-div" data-role="txt">Je bericht</span></label>
+                  <textarea id="contact-bericht" name="bericht" rows="6" required minlength="10" maxlength="3000" aria-describedby="contact-bericht-fout"></textarea>
+                  <p class="contact__fout" id="contact-bericht-fout" hidden><span id="PR7-fout-bericht" class="tekst-div" data-role="txt">Schrijf een bericht van minimaal 10 tekens.</span></p>
+                </div>
+                <!-- Honeypot: onzichtbaar voor mensen en schermlezers; bots vullen het in. -->
+                <div class="contact__hp" aria-hidden="true">
+                  <label for="contact-website">Website</label>
+                  <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="contact__privacy"><span id="PR7-form-privacy" class="tekst-div" data-role="txt">We gebruiken je gegevens alleen om je vraag te beantwoorden. Je bericht gaat per e-mail naar ons en wordt niet op de website bewaard.</span> <a href="privacy.html"><span id="PR7-form-privacylink" class="tekst-div" data-role="txt">Lees de privacyverklaring</span></a></p>
+                <p class="rij__actie"><button type="submit" class="campo-knop"><span id="PR7-form-knop" class="tekst-div" data-role="knop">Verstuur bericht</span></button></p>
+                <div class="contact__melding" role="alert" data-contact-alert></div>
+                <div class="contact__melding contact__melding--ok" role="status" tabindex="-1" data-contact-status></div>
+                <!-- Teksten voor contact.js (via i18n vertaalbaar, nooit zichtbaar als bron). -->
+                <div hidden>
+                  <span id="PR7-msg-velden" class="tekst-div" data-role="txt" data-contact-msg="velden">Controleer de gemarkeerde velden.</span>
+                  <span id="PR7-msg-bezig" class="tekst-div" data-role="txt" data-contact-msg="bezig">Je bericht wordt verstuurd…</span>
+                  <span id="PR7-msg-ok" class="tekst-div" data-role="txt" data-contact-msg="ok">Dank je wel! Je bericht is verstuurd. We reageren zo snel mogelijk.</span>
+                  <span id="PR7-msg-vaak" class="tekst-div" data-role="txt" data-contact-msg="vaak">Je hebt al een paar berichten gestuurd. Probeer het over een uur opnieuw, of bel ons.</span>
+                  <span id="PR7-msg-stuk" class="tekst-div" data-role="txt" data-contact-msg="stuk">Versturen lukt nu niet. Bel of WhatsApp ons op 06 24 27 14 31.</span>
+                </div>
+              </form>
               </div>
             </section>
 
@@ -365,7 +403,7 @@ Maak eventueel een afspraak en kom langs.</span>
               <div class="geen-footer__blok">
                 <p><span id="FT-naam" class="tekst-div" data-role="txt">Campo Rosas</span></p>
                 <p><span id="FT-adres" class="tekst-div" data-role="txt">Industrieweg-West 4-B21, 9665 PX Oude Pekela</span></p>
-                <p><span id="FT-contact" class="tekst-div" data-role="txt">[e-mailadres] · 06 24 27 14 31</span></p>
+                <p><span id="FT-contact" class="tekst-div" data-role="txt">f.rozenveld.86@outlook.com · 06 24 27 14 31</span></p>
               </div>
               <div class="geen-footer__blok">
                 <p><span id="FT-kvk" class="tekst-div" data-role="txt">KvK [nummer] · btw-id [nummer]</span></p>
@@ -389,5 +427,6 @@ Maak eventueel een afspraak en kom langs.</span>
     </div>
     <script type="module" src="scripts/app.js?v=6"></script>
     <script type="module" src="scripts/voorlees.js?v=1"></script>
+    <script type="module" src="scripts/contact.js?v=2"></script>
   </body>
 </html>

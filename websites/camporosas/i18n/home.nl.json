@@ -173,7 +173,7 @@
     },
     "FT-contact": {
         "role": "txt",
-        "text": "[e-mailadres] · 06 24 27 14 31"
+        "text": "f.rozenveld.86@outlook.com · 06 24 27 14 31"
     },
     "FT-kvk": {
         "role": "txt",
@@ -345,7 +345,7 @@
     },
     "PR7-lead": {
         "role": "txt",
-        "text": "Bel, mail of stuur een WhatsApp-bericht. Een afspraak in het atelier kan ook."
+        "text": "Bel, mail, stuur een WhatsApp-bericht of gebruik het formulier. Een afspraak in het atelier kan ook."
     },
     "PR7-mail": {
         "role": "knop",
@@ -358,5 +358,69 @@
     "PR7-whatsapp": {
         "role": "knop",
         "text": "WhatsApp"
+    },
+    "PR7-form-kop": {
+        "role": "sub",
+        "text": "Of stuur ons een bericht"
+    },
+    "PR7-form-uitleg": {
+        "role": "txt",
+        "text": "Alle velden zijn verplicht."
+    },
+    "PR7-form-naam": {
+        "role": "txt",
+        "text": "Naam"
+    },
+    "PR7-fout-naam": {
+        "role": "txt",
+        "text": "Vul je naam in (minimaal 2 tekens)."
+    },
+    "PR7-form-email": {
+        "role": "txt",
+        "text": "E-mailadres"
+    },
+    "PR7-fout-email": {
+        "role": "txt",
+        "text": "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."
+    },
+    "PR7-form-bericht": {
+        "role": "txt",
+        "text": "Je bericht"
+    },
+    "PR7-fout-bericht": {
+        "role": "txt",
+        "text": "Schrijf een bericht van minimaal 10 tekens."
+    },
+    "PR7-form-privacy": {
+        "role": "txt",
+        "text": "We gebruiken je gegevens alleen om je vraag te beantwoorden. Je bericht gaat per e-mail naar ons en wordt niet op de website bewaard."
+    },
+    "PR7-form-privacylink": {
+        "role": "txt",
+        "text": "Lees de privacyverklaring"
+    },
+    "PR7-form-knop": {
+        "role": "knop",
+        "text": "Verstuur bericht"
+    },
+    "PR7-msg-velden": {
+        "role": "txt",
+        "text": "Controleer de gemarkeerde velden."
+    },
+    "PR7-msg-bezig": {
+        "role": "txt",
+        "text": "Je bericht wordt verstuurd…"
+    },
+    "PR7-msg-ok": {
+        "role": "txt",
+        "text": "Dank je wel! Je bericht is verstuurd. We reageren zo snel mogelijk."
+    },
+    "PR7-msg-vaak": {
+        "role": "txt",
+        "text": "Je hebt al een paar berichten gestuurd. Probeer het over een uur opnieuw, of bel ons."
+    },
+    "PR7-msg-stuk": {
+        "role": "txt",
+        "text": "Versturen lukt nu niet. Bel of WhatsApp ons op 06 24 27 14 31."
     }
 }

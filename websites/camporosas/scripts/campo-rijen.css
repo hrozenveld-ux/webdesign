@@ -270,6 +270,128 @@
   outline-color: var(--campo-roze);
 }
 
+/* ---------- contactformulier (PR7) ---------- */
+/* Velden: wit vlak met taupe rand (rand 4,8:1 tegen #f0e8e0, 1.4.11), tekst #120c10.
+   Lettergrootte = --fh (heeft een ondergrens van 1rem, dus geen inzoomen op iOS). */
+
+.contact {
+  box-sizing: border-box;
+  width: calc(var(--xw) * 620);
+  max-width: 100%;
+  margin-top: calc(var(--yh) * 24);
+  padding: calc(var(--fh) * 1.4) calc(var(--fh) * 1.6);
+  border: var(--campo-lijn) solid var(--campo-taupe);
+  border-radius: var(--campo-hoek);
+  text-align: left;
+}
+
+.contact__kop,
+.contact__uitleg {
+  text-align: center;
+}
+
+.contact__uitleg {
+  margin-bottom: calc(var(--fh) * 0.8);
+  font-size: calc(var(--fh) * 0.85);
+}
+
+.contact__veld {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fh) * 0.3);
+  margin-bottom: calc(var(--fh) * 0.9);
+}
+
+.contact label {
+  font-size: calc(var(--fh) * 0.95);
+  font-weight: 600;
+  color: var(--campo-taupe);
+}
+
+.contact input,
+.contact textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--fh) * 0.55) calc(var(--fh) * 0.7);
+  font: inherit;
+  font-size: var(--fh);
+  line-height: 1.4;
+  color: var(--campo-paneel);
+  background: #ffffff;
+  border: calc(var(--fh) * 0.08) solid var(--campo-taupe);
+  border-radius: calc(var(--fh) * 0.35);
+}
+
+.contact textarea {
+  resize: vertical;
+  min-height: calc(var(--fh) * 8);
+}
+
+.contact input:focus-visible,
+.contact textarea:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid var(--campo-roze);
+  outline-offset: calc(var(--fh) * 0.1);
+}
+
+.contact [aria-invalid="true"] {
+  border-color: var(--campo-roze);
+  border-width: calc(var(--fh) * 0.12);
+}
+
+/* Fout: roze tekst (4,75:1) én een teken ervoor, dus niet alleen kleur (1.4.1). */
+.contact__fout,
+.contact__melding {
+  font-size: calc(var(--fh) * 0.9);
+  line-height: 1.4;
+  color: var(--campo-roze);
+}
+
+.contact__fout::before {
+  content: "⚠ ";
+}
+
+.contact__melding:empty {
+  display: none;
+}
+
+.contact__melding {
+  margin-top: calc(var(--fh) * 0.6);
+  text-align: center;
+  font-weight: 600;
+}
+
+.contact__melding--ok {
+  color: var(--campo-taupe);
+}
+
+.contact__privacy {
+  margin: calc(var(--fh) * 0.4) 0 calc(var(--fh) * 0.2);
+  font-size: calc(var(--fh) * 0.85);
+  line-height: 1.45;
+}
+
+.contact__privacy a {
+  color: var(--campo-roze);
+}
+
+.contact .rij__actie {
+  text-align: center;
+}
+
+.campo-knop:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+/* Honeypot: buiten beeld (niet display:none, sommige bots slaan die velden over). */
+.contact__hp {
+  position: absolute;
+  left: -10000vw;
+  width: 1vw;
+  height: 1vw;
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .campo-knop {
     transition: none;
@@ -299,6 +421,10 @@
   .rij__plannen {
     grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--yh) * 16);
+  }
+
+  .contact {
+    padding: calc(var(--fh) * 1) calc(var(--fh) * 0.9);
   }
 
   .collectie {
