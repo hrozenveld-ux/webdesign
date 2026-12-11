@@ -151,7 +151,9 @@ Let op bij een OFL-font met een Reserved Font Name (RFN): een ingekorte of omgez
 
 ### 6.3 Rood voor de backbone: ITF Free Font License (FFL 2.0, 17-08-2026)
 
-Mappen: `Boxing_Complete/`, `ClashDisplay_Complete/`, `Rowan_Complete/`, `Synonym_Complete/`, `Tanker_Complete/`, `Zina_Complete/`, `Zodiak_Complete/`. Alle zeven hebben dezelfde `License/FFL.txt` (Indian Type Foundry, via Fontshare).
+> 11-12-2026: op besluit van Hendrik verwijderd uit de backbone, samen met `Delta/`. Ze zijn terug te halen uit git (commit 774a516, "Startpunt WebDesign (11 dec)").
+
+Mappen: `Boxing_Complete/`, `ClashDisplay_Complete/`, `Rowan_Complete/`, `Synonym_Complete/`, `Tanker_Complete/`, `Zina_Complete/`, `Zodiak_Complete/`. Alle zeven hadden dezelfde `License/FFL.txt` (Indian Type Foundry, via Fontshare).
 
 Wat de FFL 2.0 wel toestaat: commercieel gebruik, en zelf hosten met `@font-face`, maar alleen "for use on **your own** websites and applications".
 

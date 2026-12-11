@@ -89,7 +89,7 @@ draughtsman-a/               Draughtsman A — N. Edward Matavka. OFL-tekst in d
 Boxing_Complete/ ClashDisplay_Complete/ Rowan_Complete/ Synonym_Complete/ Tanker_Complete/ Zina_Complete/ Zodiak_Complete/
     Mag alleen op je EIGEN sites. Niet doorgeven aan derden of klanten, niet aanbieden als selecteerbaar font
     in een editor, niet wijzigen (ook geen subset of woff2-omzetting). De klant moet het font zelf van fontshare.com halen.
-    Er wordt niet naar verwezen in code. Wacht op een besluit van Hendrik over verwijderen.
+    VERWIJDERD 11-12-2026 (besluit Hendrik). Terug te halen uit git: commit 774a516.
 
 ## Geen font
-Delta/                       Applicatiebundel (AI-code-editor dev.zed.Delta). Hoort hier niet; wacht op een besluit.
+Delta/                       Applicatiebundel (AI-code-editor dev.zed.Delta). VERWIJDERD 11-12-2026 (git: commit 774a516).
