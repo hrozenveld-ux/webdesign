@@ -1,9 +1,10 @@
 #!/bin/sh
-# Build: dist/input/<site>/ → dist/output/<site>/
+# Publicatiebuild: dist/input/<site>/ -> dist/output/<site>/
 # Gebruik: ./build.sh [sitenaam] [--light]
 #          sh build.sh [sitenaam] [--light]
 set -eu
-ROOT="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
+DIST="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
+REPO="$(CDPATH= cd -- "$DIST/.." && pwd)"
 export PATH="${HOME}/.local/node/bin:${PATH}"
 
 if ! command -v node >/dev/null 2>&1; then
@@ -12,11 +13,10 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 
-cd "$ROOT"
-if [ ! -d node_modules ]; then
-  echo "Eerste keer: npm install…"
-  npm install
+if [ ! -d "$REPO/node_modules" ]; then
+  echo "Eerste keer: npm install (in $REPO)..."
+  ( cd "$REPO" && npm install )
 fi
 
-mkdir -p dist/input dist/output
-node build.mjs "$@"
+mkdir -p "$DIST/input" "$DIST/output"
+node "$DIST/build.mjs" "$@"

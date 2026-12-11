@@ -1,5 +1,6 @@
 node_modules/
-dist/
+dist/input/
+dist/output/
 *.log
 .DS_Store
 .gitkey*
