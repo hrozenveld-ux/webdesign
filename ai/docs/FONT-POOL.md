@@ -116,6 +116,63 @@ Beperkingen:
 
 Gebruik in de footer-colofon bijvoorbeeld: "Lettertype Anita NL, aangepast naar Anita semi-square van Gustavo Paz L., CC BY-SA 4.0".
 
+## 6. Submappen van backbone/multimedia/fonts/ (audit 11-12-2026)
+
+Gecontroleerd: het licentiebestand in elke submap plus de name-tabel (copyright, licentie, licentie-URL, fsType) van een representatief bestand per familie, gelezen met fontTools. Er is niets verwijderd.
+
+### 6.1 Groen: OFL 1.1, mag op klantsites (zelf hosten, commercieel)
+
+| Map | Font | Bewijs |
+|---|---|---|
+| `aleo/` | Aleo (Alessio Laiso) | `SIL Open Font License.txt` + name-tabel OFL 1.1, RFN "Aleo" |
+| `coelacanth/` | Coelacanth (Ben Whitmore) | Name-tabel: OFL 1.1, RFN "Coelacanth". **Er ligt geen OFL.txt in de map. Die moet erbij** (OFL eist dat de licentietekst meegaat). |
+| `ColeoStudioMS33558-1.001/` | Coleo Studio MS33558 (Coleo Studio, 2026) | `OFL.txt` + name-tabel OFL 1.1 |
+| `CrimsonPro_Complete/` | Crimson Pro | `License/OFL.txt` + name-tabel |
+| `Cubellan_v_0_7/` | Cubellan (Jyrki Ihalainen) | `Cubellan_License_SIL_OFL.txt`, RFN "Cubellan". Bèta 0.7, beperkte tekenset. |
+| `Epilogue_Complete/` | Epilogue (Etcetera Type Co) | `License/OFL.txt` + name-tabel. Komt van Fontshare, maar valt onder OFL en **niet** onder FFL. |
+| `fira-code/` | Fira Code | `OFL.txt` + name-tabel |
+| `JetBrainsMono_Complete/` | JetBrains Mono | `License/OFL.txt` + name-tabel |
+| `laverick/` | Laverick (Daniel Pimley) | `LICENCE.txt` + name-tabel, RFN "Laverick" |
+| `Literata_Complete/` | Literata (TypeTogether) | `License/OFL.txt` + name-tabel |
+| `Lora_Complete/` | Lora (Cyreal) | `License/OFL.txt` + name-tabel, RFN "Lora" |
+| `nordica-advanced/` | Nordica Advanced (Robert Jablonski) | `OFL.txt` + name-tabel, RFN "Nordica Advanced" |
+| `pinyon-script/` | Pinyon Script (Sorkin Type) | `OFL.txt` + name-tabel, RFN "Pinyon Script" |
+| `quattrocento/` | Quattrocento (Pablo Impallari) | `quattrocento-v2/OFL.txt` + name-tabel, RFN "Quattrocento" |
+| `RedHatDisplay_Complete/` | Red Hat Display | `License/OFL.txt` + name-tabel |
+| `square-grotesk/` | Squarion (Cristiano Sobral, afgeleid van Exo) | `Copying.txt` + name-tabel, OFL 1.1. De RFN is "Exo"; de naam Squarion is dus toegestaan. |
+
+Let op bij een OFL-font met een Reserved Font Name (RFN): een ingekorte of omgezette versie (subset, woff2) mag die naam officieel niet dragen. Geef zo'n afgeleide een eigen naam, of gebruik het ongewijzigde bestand.
+
+### 6.2 Oranje: waarschijnlijk vrij, maar het bewijs is rommelig
+
+| Map | Wat bekend is | Advies |
+|---|---|---|
+| `draughtsman-a/` | De name-tabel bevat een OFL 1.1-tekst ("Copyright (c) 2015, nemat, RFN Draughtsman A"), maar het copyrightveld zegt "Copr. 2019, N. Edward Matavka. All rights reserved." Er ligt geen licentiebestand in de map. Het font staat op fontlibrary.org, dat alleen vrije licenties toelaat. | Waarschijnlijk OFL. Voor een strikt schone backbone: eerst een OFL-tekst van de maker zelf toevoegen. Daarnaast staan `gost-standard.pdf` (geen font, onbekende rechten) en `__MACOSX/` in de map; die horen hier niet. |
+
+### 6.3 Rood voor de backbone: ITF Free Font License (FFL 2.0, 17-08-2026)
+
+Mappen: `Boxing_Complete/`, `ClashDisplay_Complete/`, `Rowan_Complete/`, `Synonym_Complete/`, `Tanker_Complete/`, `Zina_Complete/`, `Zodiak_Complete/`. Alle zeven hebben dezelfde `License/FFL.txt` (Indian Type Foundry, via Fontshare).
+
+Wat de FFL 2.0 wel toestaat: commercieel gebruik, en zelf hosten met `@font-face`, maar alleen "for use on **your own** websites and applications".
+
+Waarom dit niet past bij de backbone:
+1. **Klantsites zijn niet jouw eigen sites.** §02: "You may not provide the Font Software directly to external designers, agencies, contractors… Any third party wishing to use the Font Software must obtain their own copy directly from Fontshare." Als webbouwer die een font met de backbone meelevert, ben jij precies die partij.
+2. **Een selecteerbaar font is verboden.** §02 verbiedt het font aanbieden "as a selectable font for third-party users to create, edit, customize or generate their own content" via een "design tool, template editor or similar service". De illustrator en de app (bedrijvengids/marketingtool) zijn zo'n hulpmiddel.
+3. **Wijzigen is verboden**, ook subsetten, omzetten van formaat en het wijzigen van de naam of metadata (§02 en §05). Alleen de officiële bestanden mogen dus gebruikt worden.
+4. Indiaas recht, rechtbank in Ahmedabad. Bij misbruik kan ITF de licentie direct beëindigen (§08).
+
+Wel legaal: de klant downloadt het font zelf van fontshare.com en host het op de eigen site. Dan geldt de licentie voor de klant, niet voor jou. Dat hoort per klant te gebeuren, buiten de backbone. Boxing heeft daarnaast fsType 4 ("preview & print").
+
+Stand van gebruik: geen enkel CSS-, JS-, PHP-, JSON- of HTML-bestand buiten deze mappen verwijst naar deze zeven fonts. Verwijderen of verplaatsen breekt dus niets.
+
+### 6.4 Geen font
+
+| Map | Wat het is | Advies |
+|---|---|---|
+| `Delta/` | Een Linux-applicatiebundel van "Delta", een AI-code-editor (dev.zed.Delta): `install.sh`, gedeelde bibliotheken (`lib/*.so`) en iconen. Het programma (`bin/`) is al weggehaald. | Hoort niet in een fontmap en zou met de site gepubliceerd worden. Verwijderen of buiten de webroot zetten. |
+
+Bron FFL: `License/FFL.txt` in de mappen zelf (versie 2.0). Een eerdere versie (v1.0) staat op github.com/yakoobkhedri/fontshare (Licenses.html).
+
 ## Bronnen
 
 - De name-tabellen van de bestanden zelf, gelezen met fontTools.
@@ -127,3 +184,4 @@ Gebruik in de footer-colofon bijvoorbeeld: "Lettertype Anita NL, aangepast naar 
 - fontspace.com: Augustus Beveled. befonts.com: Serifiqo 4F. fonttoolbox.com: Waya.
 - localfonts.eu en online-fonts.com: Lumberjack (OFL 1.1).
 - Google Fonts-repository (github.com/google/fonts): alle OFL-alternatieven.
+- §6: licentiebestanden in de submappen, fontTools-name-tabellen, fontlibrary.org (Draughtsman A, Coelacanth), ctan.org (Coelacanth).
