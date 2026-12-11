@@ -1,0 +1,1156 @@
+/* ============================================================
+ * cat-text.css — CAT/SVG/sier glyph-stijlen voor site-tekst
+ * bron: methodiek scripts (font-generator.css, cat-svg.css, cat-prisma.css, fontart.css)
+ * classes: .fontlab-glyph*, .fontlab-sier*, .fontlab-crystal*, .menu-glas*
+ * ============================================================ */
+
+/* —— glyph lagen (zelfde tactiek als glas-menu, vars van JS) —— */
+
+.fontlab-glyph {
+  position: relative;
+  display: inline-flex;
+  font-family: var(--lab-font-family, system-ui);
+  font-size: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 96));
+  font-weight: var(--lab-font-weight, 500);
+  letter-spacing: var(--lab-letter-spacing, 0);
+  text-transform: var(--lab-text-transform, none);
+  line-height: 1;
+  isolation: isolate;
+  /* Buitengloed: reageert duidelijk op --lab-glow-r (mil) */
+  filter: drop-shadow(
+      0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * (0.4 + var(--lab-glow-strength, 0.7)))
+      var(--lab-glow-color, transparent)
+    )
+    drop-shadow(
+      0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 2 * (0.35 + var(--lab-glow-strength, 0.7)))
+      var(--lab-glow-color-zacht, transparent)
+    );
+}
+
+.fontlab-glyph__vlak,
+.fontlab-glyph__rand,
+.fontlab-glyph__mist,
+.fontlab-glyph__shimmer,
+.fontlab-glyph__glint {
+  display: block;
+  white-space: nowrap;
+}
+
+.fontlab-glyph__rand,
+.fontlab-glyph__mist,
+.fontlab-glyph__shimmer,
+.fontlab-glyph__glint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Onder: doorzichtig lichaam (foto schijnt) — boven: contour + kristal-halo */
+.fontlab-glyph__vlak {
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--lab-fill-color, #fff) calc(var(--lab-fill-opacity, 0) * 35%), transparent),
+    color-mix(in srgb, var(--lab-fill-color, #fff) calc(var(--lab-fill-opacity, 0) * 85%), transparent) 45%,
+    color-mix(in srgb, var(--lab-fill-color, #fff) calc(var(--lab-fill-opacity, 0) * 30%), transparent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fontlab-glyph__rand {
+  z-index: 2;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-edge-w, 0.26)) var(--lab-edge-stroke, rgb(0 0 0 / 0.55));
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 0.85) var(--lab-glow-color, transparent),
+    0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 1.75) var(--lab-glow-color-zacht, transparent);
+}
+
+.fontlab-glyph--blend .fontlab-glyph__rand {
+  mix-blend-mode: difference;
+}
+
+.fontlab-glyph__mist {
+  z-index: 3;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-mist-w, 0.14)) var(--lab-mist-stroke, rgb(255 255 255 / 0.5));
+  filter: drop-shadow(0 calc(var(--xw) * -0.35) calc(var(--xw) * 0.55) var(--lab-edge-light-stroke, rgb(255 255 255 / 0.45)));
+  text-shadow: 0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 0.5) var(--lab-glow-color-zacht, transparent);
+  opacity: calc(0.35 + var(--lab-halo-strength, 0.5) * 0.65);
+}
+
+.fontlab-glyph__shimmer {
+  z-index: 4;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-edge-w, 0.22) * 0.45) var(--lab-spark-stroke, transparent);
+  paint-order: stroke fill;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 36%,
+    var(--lab-spark-core, rgb(255 255 255 / 0.5)) 50%,
+    transparent 64%,
+    transparent 100%
+  );
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: var(--lab-spark-strength, 0);
+  mix-blend-mode: screen;
+  filter: blur(calc(var(--xw) * 0.12));
+}
+
+.fontlab-glyph--shimmer .fontlab-glyph__shimmer {
+  animation: cat-edge-shimmer calc(var(--lab-spark-dur, 10s) * 3.6) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-shimmer, var(--cat-svg-phase, 0)) * var(--lab-spark-dur, 10s) * -3.6);
+}
+
+.fontlab-glyph--shimmer .fontlab-glyph__mist {
+  animation: cat-mist-glimpse calc(var(--lab-spark-dur, 10s) * 3.1) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-mist, 0) * var(--lab-spark-dur, 10s) * -3.1);
+}
+
+@keyframes cat-edge-shimmer {
+  0%,
+  78% {
+    background-position: 115% 50%;
+    opacity: 0.35;
+  }
+  86% {
+    background-position: 50% 50%;
+    opacity: calc(var(--lab-spark-strength, 0.5) * 0.85);
+  }
+  94%,
+  100% {
+    background-position: -15% 50%;
+    opacity: 0.35;
+  }
+}
+
+@keyframes cat-mist-glimpse {
+  0%,
+  87%,
+  100% {
+    opacity: calc(0.34 + var(--lab-halo-strength, 0.5) * 0.58);
+  }
+  92% {
+    opacity: calc(0.37 + var(--lab-halo-strength, 0.5) * 0.64);
+  }
+  96% {
+    opacity: calc(0.35 + var(--lab-halo-strength, 0.5) * 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fontlab-glyph--shimmer .fontlab-glyph__shimmer,
+  .fontlab-glyph--shimmer .fontlab-glyph__mist,
+  .fontlab-glyph--prisma .fontlab-glyph__glint,
+  .fontlab-glyph--prisma .fontlab-glyph__vlak {
+    animation: none !important;
+  }
+}
+
+.fontlab__export {
+  min-height: 0;
+  margin-top: calc(var(--xw) * 10);
+  border: 1px solid var(--fontlab-ui-border);
+  border-radius: calc(var(--xw) * 6);
+  background: var(--fontlab-ui-panel);
+}
+
+.fontlab__export-sum {
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 10);
+  font-size: calc(var(--xw) * 12);
+  font-weight: 600;
+  color: var(--fontlab-ui-accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fontlab__export-sum::-webkit-details-marker {
+  display: none;
+}
+
+.fontlab__export-inhoud {
+  padding: 0 calc(var(--xw) * 10) calc(var(--xw) * 10);
+}
+
+.fontlab__export-json-label {
+  display: block;
+  margin-top: calc(var(--xw) * 10);
+}
+
+html.fontlab-page .fontlab__export[open] .fontlab__export-inhoud {
+  max-height: min(28vh, calc(var(--xw) * 200));
+  overflow: auto;
+}
+
+.fontlab__export textarea {
+  width: 100%;
+  min-height: calc(var(--xw) * 72);
+  max-height: calc(var(--xw) * 120);
+  font-family: ui-monospace, monospace;
+  font-size: calc(var(--xw) * 11);
+  padding: calc(var(--xw) * 10);
+  border-radius: calc(var(--xw) * 6);
+  border: 1px solid var(--fontlab-ui-border);
+  background: #0a0c10;
+  color: #b8c4d4;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.fontlab__export-hint {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--fontlab-muted, #6b7280);
+}
+
+.fontlab__export-hint code {
+  font-size: 0.78rem;
+}
+
+.fontlab__export-preset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin: 0 0 0.75rem;
+}
+
+.fontlab__export-preset label {
+  font-size: 0.82rem;
+  color: var(--fontlab-muted, #6b7280);
+}
+
+.fontlab__export-preset input {
+  flex: 1 1 8rem;
+  min-width: 7rem;
+  max-width: 14rem;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  font-size: 0.88rem;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.9);
+}
+
+.fontlab__sync-cat {
+  font-weight: 600;
+  border-color: rgb(56 120 170 / 0.55);
+  background: rgb(56 120 170 / 0.12);
+}
+
+.fontlab__sync-cat:hover {
+  background: rgb(56 120 170 / 0.22);
+}
+
+.fontlab__export-acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 8);
+  margin-top: calc(var(--xw) * 8);
+}
+
+.fontlab__export-acties button {
+  font: inherit;
+  font-size: calc(var(--xw) * 12);
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 12);
+  border-radius: calc(var(--xw) * 4);
+  border: 1px solid var(--fontlab-ui-border);
+  background: #1e2633;
+  color: #e8ecf2;
+  cursor: pointer;
+}
+
+.fontlab__export-acties button:hover {
+  border-color: var(--fontlab-ui-accent);
+}
+
+.fontlab__toast {
+  position: fixed;
+  bottom: calc(var(--xw) * 16);
+  right: calc(var(--xw) * 16);
+  padding: calc(var(--xw) * 8) calc(var(--xw) * 14);
+  background: #243040;
+  border: 1px solid var(--fontlab-ui-accent);
+  border-radius: calc(var(--xw) * 6);
+  font-size: calc(var(--xw) * 12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.fontlab__toast.is-zichtbaar {
+  opacity: 1;
+}
+
+.fontlab-rij-modal[hidden] {
+  display: none;
+}
+
+.fontlab-rij-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--xw) * 16);
+}
+
+.fontlab-rij-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgb(0 0 0 / 0.65);
+  cursor: pointer;
+}
+
+.fontlab-rij-modal__venster {
+  position: relative;
+  width: min(100%, calc(var(--xw) * 700));
+  max-height: min(85vh, calc(var(--xw) * 520));
+  display: flex;
+  flex-direction: column;
+  background: var(--fontlab-ui-panel);
+  border: 1px solid var(--fontlab-ui-border);
+  border-radius: calc(var(--xw) * 8);
+  box-shadow: 0 calc(var(--xw) * 20) calc(var(--xw) * 50) rgb(0 0 0 / 0.45);
+}
+
+.fontlab-rij-modal__kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--xw) * 10) calc(var(--xw) * 12);
+  border-bottom: 1px solid var(--fontlab-ui-border);
+  font-weight: 600;
+  color: #eef1f6;
+}
+
+.fontlab-rij-modal__sluit {
+  font-size: calc(var(--xw) * 22);
+  line-height: 1;
+  border: none;
+  background: none;
+  color: var(--fontlab-ui-muted);
+  cursor: pointer;
+}
+
+.fontlab-rij-modal__inhoud {
+  flex: 1 1 auto;
+  min-height: calc(var(--xw) * 200);
+  margin: calc(var(--xw) * 10) calc(var(--xw) * 12);
+  font-family: ui-monospace, monospace;
+  font-size: calc(var(--xw) * 11);
+  padding: calc(var(--xw) * 10);
+  border-radius: calc(var(--xw) * 6);
+  border: 1px solid var(--fontlab-ui-border);
+  background: #0a0c10;
+  color: #b8c4d4;
+  resize: vertical;
+}
+
+.fontlab-rij-modal__acties {
+  padding: 0 calc(var(--xw) * 12) calc(var(--xw) * 12);
+}
+
+.fontlab__fout {
+  margin: calc(var(--xw) * 12);
+  padding: calc(var(--xw) * 10);
+  max-width: 40rem;
+  line-height: 1.5;
+  color: #7f1d1d;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: calc(var(--xw) * 4);
+}
+
+/* —— iframe / examples: één viewport, parameters links | previews rechts —— */
+html.fontlab-page.fontlab--ingebouwd,
+html.fontlab-page.fontlab--ingebouwd body {
+  height: 100%;
+  max-height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab {
+  height: 100%;
+  max-height: 100dvh;
+  min-height: 0;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__shell {
+  height: 100%;
+  min-height: 0;
+  max-width: none;
+  padding: calc(var(--xw) * 8);
+  gap: calc(var(--xw) * 8);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "paneel rijen";
+  align-items: stretch;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__paneel {
+  grid-area: paneel;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__rijen {
+  grid-area: rijen;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--xw) * 8);
+  align-content: start;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__rijen--focus {
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__rijen--focus > .fontlab-preview--expanded {
+  min-height: 100%;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab-rij {
+  --fontlab-rij-h: calc(var(--xw) * 150);
+  padding: calc(var(--xw) * 12) calc(var(--xw) * 14);
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab-menu-balk,
+html.fontlab-page.fontlab--ingebouwd .fontlab-footer-balk {
+  overflow: hidden;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__schuif {
+  margin-bottom: calc(var(--xw) * 6);
+}
+
+@media (max-width: 52rem) {
+  html.fontlab-page.fontlab--ingebouwd .fontlab__shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "paneel"
+      "rijen";
+    grid-template-rows: minmax(0, 38vh) minmax(0, 1fr);
+  }
+
+  html.fontlab-page.fontlab--ingebouwd .fontlab__rijen {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* —— Sierletter (sierletter-model) —— */
+.fontlab-sier {
+  --d: 1;
+  --stap: 0.011em;
+  --g-0: #edd9a0;
+  --g-1: #d4b45c;
+  --g-2: #c09a38;
+  --g-3: #9a7a28;
+  --g-4: #6e5620;
+  --g-5: #3d3014;
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--lab-font-family, system-ui);
+  font-weight: var(--lab-font-weight, 300);
+  font-size: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 96));
+  line-height: 1.35;
+  letter-spacing: var(--lab-letter-spacing, 0.05em);
+  text-transform: var(--lab-text-transform, uppercase);
+  filter: none;
+}
+
+.fontlab-sier__diepte,
+.fontlab-sier__vlak {
+  display: block;
+}
+
+.fontlab-sier__diepte {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: transparent;
+  transform: translateY(calc(var(--d) * var(--stap) * -4));
+  text-shadow:
+    0 calc(var(--d) * var(--stap) * 1) 0 var(--g-3),
+    0 calc(var(--d) * var(--stap) * 2) 0.2px var(--g-4),
+    0 calc(var(--d) * var(--stap) * 3) 0.35px var(--g-4),
+    0 calc(var(--d) * var(--stap) * 4) 0.45px var(--g-5),
+    0 calc(var(--d) * var(--stap) * 5) 0.55px var(--g-5),
+    0 calc(var(--d) * var(--stap) * 6) calc(var(--d) * 0.06em) rgb(0 0 0 / 0.55);
+  pointer-events: none;
+  user-select: none;
+}
+
+.fontlab-sier__vlak {
+  position: relative;
+  transform: translateY(calc(var(--d) * var(--stap) * -4));
+  background-image: linear-gradient(180deg, var(--g-0) 0%, var(--g-1) 35%, var(--g-2) 70%, var(--g-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fontlab-sier--zilver {
+  --g-0: #dde2e8;
+  --g-1: #c2c8d0;
+  --g-2: #9aa3ae;
+  --g-3: #6d7582;
+  --g-4: #454c56;
+  --g-5: #22262c;
+}
+
+.fontlab-rij__menu .fontlab-sier {
+  font-size: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 96) * 0.38);
+  letter-spacing: 0.08em;
+}
+
+/* Bron-HTML met data-role="kop|sub|txt": lettertype volgt de rolstijl (vars via text-roles.js) */
+[data-role="kop"]:not(.fontlab-deel),
+[data-role="sub"]:not(.fontlab-deel),
+[data-role="subkop"]:not(.fontlab-deel),
+[data-role="txt"]:not(.fontlab-deel) {
+  font-family: var(--lab-font-family, inherit);
+  font-weight: var(--lab-font-weight, inherit);
+  letter-spacing: var(--lab-letter-spacing, inherit);
+  text-transform: var(--lab-text-transform, inherit);
+}
+
+/* CAT — kristalbuis: twee verschoven contouren (zelfde licht voor elk woord).
+ * Schijnbare dikte = |N · V| langs de glyph: dik haaks op het licht, dun evenwijdig,
+ * voller in bochten. Geen masker per link.
+ */
+
+@property --cat-sheen-wiggle {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --cat-sheen-wiggle-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.menu-glas--svg,
+.fontlab-glyph--svg {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  position: relative;
+  /* Licht linksboven — zelfde vector op elke letter (zoals de C) */
+  --cat-glass-dx: -1.35px;
+  --cat-glass-dy: -1.15px;
+}
+
+.menu-glas--svg .menu-glas__svg,
+.fontlab-glyph--svg .fontlab-glyph__svg {
+  display: block;
+  height: 1.28em;
+  width: auto;
+  overflow: visible;
+  font-family: var(--lab-font-family, system-ui, sans-serif);
+  font-weight: var(--lab-font-weight, 500);
+  font-size: calc(var(--xw) * var(--lab-fh, 26) * 1px);
+  letter-spacing: var(--lab-letter-spacing, 0.05em);
+}
+
+.menu-glas--svg text,
+.fontlab-glyph--svg text {
+  font: inherit;
+  letter-spacing: inherit;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Achterwand: donkerder, meer kleur → diepte */
+.menu-glas--svg .menu-glas__svg-far,
+.fontlab-glyph--svg .fontlab-glyph__svg-far {
+  stroke: rgb(150 205 255 / 0.48);
+  stroke-width: 0.8px;
+  transform: translate(calc(var(--cat-glass-dx) * -0.45), calc(var(--cat-glass-dy) * -0.45));
+  filter: brightness(0.78) saturate(1.45) contrast(1.25);
+}
+
+/* Voorwand */
+.menu-glas--svg .menu-glas__svg-near,
+.fontlab-glyph--svg .fontlab-glyph__svg-near {
+  stroke: rgb(255 255 255 / 0.62);
+  stroke-width: 0.75px;
+  transform: translate(var(--cat-glass-dx), var(--cat-glass-dy));
+  filter: brightness(1.12) contrast(1.2) saturate(0.85);
+}
+
+/* Highlight-richel — staande glans + heel trage adem */
+.menu-glas--svg .menu-glas__svg-ridge,
+.fontlab-glyph--svg .fontlab-glyph__svg-ridge {
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 0.45px;
+  transform: translate(calc(var(--cat-glass-dx) * 1.45), calc(var(--cat-glass-dy) * 1.45));
+  mix-blend-mode: screen;
+  filter: brightness(1.45) contrast(1.35) saturate(0.35);
+}
+
+.menu-glas--shimmer .menu-glas__svg-ridge,
+.fontlab-glyph--shimmer .fontlab-glyph__svg-ridge {
+  animation: cat-svg-ridge-breathe var(--cat-ridge-cycle, 14s) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-prisma, 0) * var(--cat-ridge-cycle, 14s) * -0.5);
+}
+
+/* Shimmer: zelfde dikte als de richel — kleine glans die over de rand schuift */
+.menu-glas--svg .menu-glas__svg-sheen,
+.fontlab-glyph--svg .fontlab-glyph__svg-sheen {
+  stroke: rgb(255 255 255 / 0.95);
+  stroke-width: 0.5px;
+  fill: none;
+  opacity: 0;
+  transform: none;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 1.1px rgb(210 240 255 / 0.75));
+  -webkit-mask-image: radial-gradient(
+    ellipse 0.22em 0.1em at calc(var(--cat-sheen-at, 40%) + var(--cat-sheen-wiggle, 0px))
+      calc(12% + var(--cat-sheen-wiggle-y, 0px)),
+    #fff 0%,
+    #fff 30%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    ellipse 0.22em 0.1em at calc(var(--cat-sheen-at, 40%) + var(--cat-sheen-wiggle, 0px))
+      calc(12% + var(--cat-sheen-wiggle-y, 0px)),
+    #fff 0%,
+    #fff 30%,
+    transparent 72%
+  );
+}
+
+/* Sparkle: positie via SVG transform (op de glyph-rand), geen CSS-translate */
+.menu-glas--svg .menu-glas__svg-flare,
+.fontlab-glyph--svg .fontlab-glyph__svg-flare {
+  fill: #fff;
+  stroke: #fff;
+  opacity: 0;
+  filter: drop-shadow(0 0 1.4px #fff) drop-shadow(0 0 3px rgb(180 230 255 / 0.7));
+  pointer-events: none;
+}
+
+.menu-glas--svg .menu-glas__svg-flare-rays,
+.menu-glas--svg .menu-glas__svg-flare-plus,
+.fontlab-glyph--svg .fontlab-glyph__svg-flare-rays,
+.fontlab-glyph--svg .fontlab-glyph__svg-flare-plus {
+  fill: none;
+  stroke-width: 0.85px;
+  stroke-linecap: round;
+}
+
+.menu-glas--shimmer .menu-glas__svg-sheen,
+.fontlab-glyph--shimmer .fontlab-glyph__svg-sheen {
+  animation:
+    cat-svg-sheen-fade var(--cat-sheen-dur, 10s) ease-in-out infinite,
+    cat-svg-sheen-wiggle var(--cat-sheen-dur, 10s) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-shimmer, 0) * var(--cat-sheen-dur, 10s) * -1);
+}
+
+.menu-glas--shimmer .menu-glas__svg-flare,
+.fontlab-glyph--shimmer .fontlab-glyph__svg-flare {
+  animation: cat-svg-spark-flash var(--cat-glint-dur, 16s) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-glint, 0) * var(--cat-glint-dur, 16s) * -1);
+}
+
+@keyframes cat-svg-ridge-breathe {
+  0%,
+  100% {
+    filter: brightness(1.32) contrast(1.28) saturate(0.35);
+  }
+  50% {
+    filter: brightness(1.48) contrast(1.34) saturate(0.42);
+  }
+}
+
+@keyframes cat-svg-sheen-fade {
+  0%,
+  70%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  74% {
+    opacity: 0.45;
+  }
+  79% {
+    opacity: 0.9;
+  }
+  84% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes cat-svg-sheen-wiggle {
+  0%,
+  70%,
+  88%,
+  100% {
+    --cat-sheen-wiggle: 0px;
+    --cat-sheen-wiggle-y: 0px;
+  }
+  74% {
+    --cat-sheen-wiggle: -14px;
+    --cat-sheen-wiggle-y: 0px;
+  }
+  79% {
+    --cat-sheen-wiggle: 2px;
+    --cat-sheen-wiggle-y: 1px;
+  }
+  84% {
+    --cat-sheen-wiggle: 14px;
+    --cat-sheen-wiggle-y: 0px;
+  }
+}
+
+@keyframes cat-svg-spark-flash {
+  0%,
+  78%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+  81% {
+    opacity: 0.5;
+  }
+  84% {
+    opacity: 1;
+  }
+  87% {
+    opacity: 0.35;
+  }
+}
+
+.navbalk.is-up .rijz--glas:hover .menu-glas--svg .menu-glas__svg-near,
+.navbalk.is-up .rijz--glas:focus-visible .menu-glas--svg .menu-glas__svg-near {
+  stroke: rgb(255 255 255 / 0.68);
+  transition: stroke 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-glas--shimmer .menu-glas__svg-sheen,
+  .menu-glas--shimmer .menu-glas__svg-flare,
+  .fontlab-glyph--shimmer .fontlab-glyph__svg-sheen,
+  .fontlab-glyph--shimmer .fontlab-glyph__svg-flare,
+  .menu-glas--shimmer .menu-glas__svg-ridge,
+  .fontlab-glyph--shimmer .fontlab-glyph__svg-ridge {
+    animation: none !important;
+  }
+  .menu-glas--shimmer .menu-glas__svg-sheen,
+  .menu-glas--shimmer .menu-glas__svg-flare {
+    opacity: 0;
+  }
+}
+/* ============================================================
+ * CAT prisma — iriserend glas + chroma-rand + ster-glint (CSS fase 2)
+ * vereist:   cat.css / font-generator.css basislagen
+ * tokens:    --lab-prism-strength, --lab-glint-strength, --lab-bloom-strength
+ * ============================================================ */
+
+.fontlab-glyph--prisma:not(.fontlab-glyph--svg) .fontlab-glyph__vlak,
+.menu-glas--prisma:not(.menu-glas--svg) .menu-glas__vlak {
+  background: linear-gradient(
+    128deg,
+    rgb(255 255 255 / 0.02) 0%,
+    rgb(220 240 255 / calc(0.04 + var(--lab-prism-strength, 0) * 0.22)) 35%,
+    rgb(255 255 255 / calc(0.06 + var(--lab-prism-strength, 0) * 0.18)) 55%,
+    rgb(200 230 255 / calc(0.03 + var(--lab-prism-strength, 0) * 0.12)) 100%
+  );
+  background-size: 220% 220%;
+}
+
+.fontlab-glyph--prisma:not(.fontlab-glyph--svg) .fontlab-glyph__vlak,
+.menu-glas--prisma:not(.menu-glas--svg) .menu-glas__vlak {
+  animation: cat-prisma-body calc(var(--lab-spark-dur, 10s) * 5.2) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-prisma, 0) * var(--lab-spark-dur, 10s) * -2.6);
+}
+
+.fontlab-glyph--prisma:not(.fontlab-glyph--svg) .fontlab-glyph__rand,
+.menu-glas--prisma:not(.menu-glas--svg) .menu-glas__rand {
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-edge-w, 0.2) * 0.92)
+    color-mix(in srgb, var(--lab-edge-stroke, #fff) 88%, white);
+  text-shadow:
+    0 0 calc(var(--xw) * var(--lab-glow-r, 2) * 1.1) var(--lab-glow-color, transparent),
+    0 0 calc(var(--xw) * var(--lab-glow-r, 2) * 2.2) var(--lab-glow-color-zacht, transparent),
+    calc(var(--xw) * -0.42) calc(var(--xw) * 0.08) calc(var(--xw) * 0.75)
+      rgb(255 95 175 / calc(var(--lab-prism-strength, 0) * 0.82)),
+    calc(var(--xw) * 0.42) calc(var(--xw) * -0.08) calc(var(--xw) * 0.75)
+      rgb(95 200 255 / calc(var(--lab-prism-strength, 0) * 0.88)),
+    calc(var(--xw) * 0) calc(var(--xw) * -0.38) calc(var(--xw) * 0.55)
+      rgb(175 255 210 / calc(var(--lab-prism-strength, 0) * 0.55)),
+    calc(var(--xw) * 0.28) calc(var(--xw) * 0.28) calc(var(--xw) * 0.45)
+      rgb(255 240 180 / calc(var(--lab-prism-strength, 0) * 0.4));
+}
+
+.fontlab-glyph--prisma:not(.fontlab-glyph--svg),
+.menu-glas--prisma:not(.menu-glas--svg) {
+  filter: drop-shadow(
+      0 0 calc(var(--xw) * var(--lab-glow-r, 2) * (0.14 + var(--lab-glow-strength, 0.7) * 0.24))
+        var(--lab-glow-color, transparent)
+    )
+    drop-shadow(
+      0 0 calc(var(--xw) * var(--lab-glow-r, 2) * 1.4 * (0.1 + var(--lab-glow-strength, 0.7) * 0.18))
+        var(--lab-glow-color-zacht, transparent)
+    )
+    drop-shadow(
+      0 0 calc(var(--xw) * 2.8 * var(--lab-bloom-strength, 0))
+        rgb(185 215 255 / calc(0.06 + var(--lab-bloom-strength, 0) * 0.26))
+    );
+}
+
+.fontlab-glyph__glint,
+.menu-glas__glint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * 0.045) rgb(255 255 255 / calc(var(--lab-glint-strength, 0) * 0.22));
+  paint-order: stroke fill;
+  opacity: var(--lab-glint-strength, 0);
+  text-shadow:
+    0 calc(var(--xw) * -1.2) calc(var(--xw) * 0.25) rgb(255 255 255 / calc(var(--lab-glint-strength, 0) * 0.42)),
+    0 calc(var(--xw) * 1.2) calc(var(--xw) * 0.25) rgb(255 255 255 / calc(var(--lab-glint-strength, 0) * 0.42)),
+    calc(var(--xw) * -1.2) 0 calc(var(--xw) * 0.25) rgb(210 235 255 / calc(var(--lab-glint-strength, 0) * 0.38)),
+    calc(var(--xw) * 1.2) 0 calc(var(--xw) * 0.25) rgb(210 235 255 / calc(var(--lab-glint-strength, 0) * 0.38)),
+    0 0 calc(var(--xw) * 1.6) rgb(255 255 255 / calc(var(--lab-glint-strength, 0) * 0.28));
+  mix-blend-mode: screen;
+}
+
+.fontlab-glyph--prisma .fontlab-glyph__glint,
+.menu-glas--prisma .menu-glas__glint {
+  animation: cat-glint-glimpse calc(var(--lab-spark-dur, 10s) * 3.9) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-glint, 0) * var(--lab-spark-dur, 10s) * -3.9);
+}
+
+@keyframes cat-prisma-body {
+  0%,
+  100% {
+    background-position: 0% 40%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+}
+
+@keyframes cat-glint-glimpse {
+  0%,
+  76%,
+  100% {
+    opacity: calc(var(--lab-glint-strength, 0) * 0.18);
+    filter: brightness(1);
+  }
+  84% {
+    opacity: calc(var(--lab-glint-strength, 0) * 0.58);
+    filter: brightness(1.06);
+  }
+  92% {
+    opacity: calc(var(--lab-glint-strength, 0) * 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fontlab-glyph--prisma .fontlab-glyph__vlak,
+  .menu-glas--prisma .menu-glas__vlak,
+  .fontlab-glyph--prisma .fontlab-glyph__glint,
+  .menu-glas--prisma .menu-glas__glint {
+    animation: none !important;
+  }
+}
+/* fontart.css — CAT kristal-stack in fontlab + sticky layout */
+
+.fontlab-glyph--crystal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  max-width: 100%;
+}
+
+.fontlab-crystal__svg {
+  display: block;
+  width: auto;
+  height: calc(var(--lab-fh, 96) * var(--fontlab-xw, var(--xw, 1px)) * 2.55);
+  max-width: min(100%, calc(var(--xw, 1px) * 520));
+  overflow: visible;
+  font-family: var(--lab-font-family, system-ui, sans-serif);
+  font-weight: var(--lab-font-weight, 500);
+  letter-spacing: var(--lab-letter-spacing, 0.04em);
+}
+
+.fontlab-crystal__svg text {
+  font: inherit;
+  letter-spacing: inherit;
+  text-anchor: middle;
+  fill: transparent;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.fontlab-crystal__body {
+  stroke: none;
+  opacity: var(--cat-body-fill-opacity, 0);
+  filter: drop-shadow(0 1.2px 0 color-mix(in srgb, var(--cat-body-color, #c9866f) 55%, #000))
+    drop-shadow(0 -0.8px 0 color-mix(in srgb, var(--cat-body-color, #c9866f) 35%, #fff))
+    blur(calc(var(--cat-glass-blur, 0px) * 0.35));
+  pointer-events: none;
+}
+
+.fontlab-rij .fontlab-crystal__body {
+  opacity: var(--cat-body-fill-opacity, 0);
+}
+
+.fontlab-crystal__glass {
+  --glass-fill: calc(var(--cat-glass-opacity, 0) + var(--cat-glass-blur-n, 0) * 0.14);
+  fill: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--cat-body-color, #c9866f) 42%, #e8f4ff) calc(min(1, var(--glass-fill)) * 100%),
+    transparent
+  );
+  stroke: none;
+  filter: blur(calc(var(--cat-glass-blur, 0px) * 1.15));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.fontlab-crystal__sheen {
+  stroke-width: calc(var(--cat-edge-width, 1.7px) * 1.05);
+  vector-effect: non-scaling-stroke;
+  mix-blend-mode: overlay;
+  paint-order: stroke fill;
+  opacity: calc(0.15 + var(--cat-reflect-strength, 0) * 0.95);
+  pointer-events: none;
+}
+
+.fontlab-crystal__facet {
+  fill: none;
+  stroke-width: calc(var(--cat-edge-width, 1.7px) * 0.92);
+  stroke-dasharray: calc(var(--cat-edge-width, 1.7px) * 3.2) calc(var(--cat-edge-width, 1.7px) * 9.5);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  mix-blend-mode: screen;
+  stroke-opacity: var(--cat-facet-opacity, 0.36);
+  pointer-events: none;
+}
+
+.fontlab-crystal__adaptive {
+  stroke: #fff;
+  stroke-width: var(--cat-edge-width, 1.7px);
+  vector-effect: non-scaling-stroke;
+  mix-blend-mode: difference;
+  filter: drop-shadow(
+    0 0 var(--cat-glow-radius, 9px)
+    color-mix(in srgb, var(--cat-glow-color, #fff) calc(var(--cat-glow-opacity, 0.55) * 100%), transparent)
+  );
+}
+
+.fontlab-crystal__support {
+  stroke: rgba(255, 255, 255, 0.26);
+  stroke-width: calc(var(--cat-edge-width, 1.7px) * 2.1);
+  vector-effect: non-scaling-stroke;
+  opacity: 0.28;
+  filter: blur(0.65px);
+  pointer-events: none;
+}
+
+.fontlab-rij:not(.fontlab-rij--adaptief) .fontlab-crystal__adaptive {
+  mix-blend-mode: normal;
+  stroke: var(--lab-edge-stroke, rgb(255 255 255 / 0.85));
+}
+
+.fontlab__cat-render legend {
+  font-size: calc(var(--xw) * 11);
+  color: var(--fontlab-ui-muted);
+  margin-bottom: calc(var(--xw) * 6);
+}
+
+.fontlab__cat-render label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--xw) * 8);
+  font-size: calc(var(--xw) * 12);
+  margin-bottom: calc(var(--xw) * 6);
+  cursor: pointer;
+}
+
+.fontlab__crystal-sectie {
+  margin-top: calc(var(--xw) * 12);
+  padding-top: calc(var(--xw) * 10);
+  border-top: 1px solid var(--fontlab-ui-border);
+}
+
+.fontlab__crystal-sectie h3 {
+  margin: 0 0 calc(var(--xw) * 8);
+  font-size: calc(var(--xw) * 13);
+  font-weight: 600;
+  color: var(--fontlab-ui-accent);
+}
+
+html.fontlab--standalone .fontlab__sync-cat,
+html.fontlab--standalone .fontlab__export-hint {
+  display: none;
+}
+
+html.fontlab--standalone .fontlab__kop .fontlab__sub--standalone {
+  color: var(--fontlab-ui-accent);
+  margin-top: calc(var(--xw) * 6);
+}
+
+/* —— Sticky preview: werk = paneel | live-voorbeeld —— */
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd),
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) body {
+  height: 100% !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab {
+  height: 100%;
+  max-height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: min(1280px, 100%);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__kop {
+  flex-shrink: 0;
+}
+
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__werk {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: clamp(12px, 2vw, 18px);
+}
+
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__paneel {
+  flex: 1 1 50%;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__sticky-col {
+  flex: 1 1 46%;
+  min-width: min(420px, 44vw);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw, 1px) * 8);
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  max-height: calc(100dvh - 5.5rem);
+  overflow: hidden;
+}
+
+.fontlab__sticky-kop {
+  margin: 0;
+  font-size: calc(var(--xw, 1px) * 12);
+  font-weight: 600;
+  color: var(--fontlab-ui-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.fontlab__sticky-hint {
+  margin: 0;
+  font-size: calc(var(--xw, 1px) * 10);
+  color: var(--fontlab-ui-muted);
+  flex-shrink: 0;
+}
+
+.fontlab-rij--live {
+  flex-shrink: 0;
+  min-height: calc(var(--xw, 1px) * 150);
+  cursor: default;
+  border: 1px solid var(--fontlab-ui-accent);
+  box-shadow: 0 0 0 calc(var(--xw, 1px) * 2) rgb(230 200 106 / 0.15);
+}
+
+.fontlab-rij--live .fontlab-rij__woord {
+  display: flex;
+  justify-content: center;
+  margin: calc(var(--xw, 1px) * 12) 0;
+}
+
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__rijen {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__export {
+  flex-shrink: 0;
+  max-height: 20vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 52rem) {
+  html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__werk {
+    flex-direction: column;
+  }
+
+  html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__sticky-col {
+    order: -1;
+    min-width: 0;
+    max-height: min(46vh, 420px);
+    width: 100%;
+  }
+
+  html.fontlab-page.fontlab--sticky-preview:not(.fontlab--ingebouwd) .fontlab__paneel {
+    flex: 1 1 auto;
+  }
+}

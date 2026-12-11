@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "name": "Autumn",
+        "slug": "autumn",
+        "description": "Luxueus, warm en herfstig.",
+        "color_hex": "#A0522D",
+        "sort_order": 1
+    },
+    {
+        "id": 2,
+        "name": "Midnight",
+        "slug": "midnight",
+        "description": "Diep, chic en krachtig.",
+        "color_hex": "#2C2C54",
+        "sort_order": 2
+    },
+    {
+        "id": 3,
+        "name": "Nude",
+        "slug": "nude",
+        "description": "Rustig, warm en tijdloos.",
+        "color_hex": "#D4B5A0",
+        "sort_order": 3
+    },
+    {
+        "id": 4,
+        "name": "Bont",
+        "slug": "bont",
+        "description": "Speels, kleurrijk en vol.",
+        "color_hex": "#E8A0BF",
+        "sort_order": 4
+    },
+    {
+        "id": 5,
+        "name": "Sunset",
+        "slug": "sunset",
+        "description": "Warm, zonnig en levendig.",
+        "color_hex": "#E8A87C",
+        "sort_order": 5
+    },
+    {
+        "id": 6,
+        "name": "Burgundy",
+        "slug": "burgundy",
+        "description": "Diep, romantisch en stijlvol.",
+        "color_hex": "#6B2D30",
+        "sort_order": 6
+    }
+]

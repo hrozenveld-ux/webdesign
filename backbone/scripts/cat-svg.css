@@ -1,0 +1,232 @@
+/* CAT — kristalbuis: twee verschoven contouren (zelfde licht voor elk woord).
+ * Schijnbare dikte = |N · V| langs de glyph: dik haaks op het licht, dun evenwijdig,
+ * voller in bochten. Geen masker per link.
+ */
+
+@property --cat-sheen-wiggle {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --cat-sheen-wiggle-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.menu-glas--svg,
+.fontlab-glyph--svg {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  position: relative;
+  /* Licht linksboven — zelfde vector op elke letter (zoals de C) */
+  --cat-glass-dx: -1.35px;
+  --cat-glass-dy: -1.15px;
+}
+
+.menu-glas--svg .menu-glas__svg,
+.fontlab-glyph--svg .fontlab-glyph__svg {
+  display: block;
+  height: 1.28em;
+  width: auto;
+  overflow: visible;
+  font-family: var(--lab-font-family, system-ui, sans-serif);
+  font-weight: var(--lab-font-weight, 500);
+  /* Grootte komt van de rol (dataroles.css, calc(var(--fh) * k)); de oude calc(px × px) was ongeldig. */
+  font-size: 1em;
+  letter-spacing: var(--lab-letter-spacing, 0.05em);
+}
+
+.menu-glas--svg text,
+.fontlab-glyph--svg text {
+  font: inherit;
+  letter-spacing: inherit;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Achterwand: donkerder, meer kleur → diepte */
+.menu-glas--svg .menu-glas__svg-far,
+.fontlab-glyph--svg .fontlab-glyph__svg-far {
+  stroke: rgb(150 205 255 / 0.48);
+  stroke-width: 0.8px;
+  transform: translate(calc(var(--cat-glass-dx) * -0.45), calc(var(--cat-glass-dy) * -0.45));
+  filter: brightness(0.78) saturate(1.45) contrast(1.25);
+}
+
+/* Voorwand */
+.menu-glas--svg .menu-glas__svg-near,
+.fontlab-glyph--svg .fontlab-glyph__svg-near {
+  stroke: rgb(255 255 255 / 0.62);
+  stroke-width: 0.75px;
+  transform: translate(var(--cat-glass-dx), var(--cat-glass-dy));
+  filter: brightness(1.12) contrast(1.2) saturate(0.85);
+}
+
+/* Highlight-richel — staande glans + heel trage adem */
+.menu-glas--svg .menu-glas__svg-ridge,
+.fontlab-glyph--svg .fontlab-glyph__svg-ridge {
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 0.45px;
+  transform: translate(calc(var(--cat-glass-dx) * 1.45), calc(var(--cat-glass-dy) * 1.45));
+  mix-blend-mode: screen;
+  filter: brightness(1.45) contrast(1.35) saturate(0.35);
+}
+
+.menu-glas--shimmer .menu-glas__svg-ridge,
+.fontlab-glyph--shimmer .fontlab-glyph__svg-ridge {
+  animation: cat-svg-ridge-breathe var(--cat-ridge-cycle, 14s) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-prisma, 0) * var(--cat-ridge-cycle, 14s) * -0.5);
+}
+
+/* Shimmer: zelfde dikte als de richel — kleine glans die over de rand schuift */
+.menu-glas--svg .menu-glas__svg-sheen,
+.fontlab-glyph--svg .fontlab-glyph__svg-sheen {
+  stroke: rgb(255 255 255 / 0.95);
+  stroke-width: 0.5px;
+  fill: none;
+  opacity: 0;
+  transform: none;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 1.1px rgb(210 240 255 / 0.75));
+  -webkit-mask-image: radial-gradient(
+    ellipse 0.22em 0.1em at calc(var(--cat-sheen-at, 40%) + var(--cat-sheen-wiggle, 0px))
+      calc(12% + var(--cat-sheen-wiggle-y, 0px)),
+    #fff 0%,
+    #fff 30%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    ellipse 0.22em 0.1em at calc(var(--cat-sheen-at, 40%) + var(--cat-sheen-wiggle, 0px))
+      calc(12% + var(--cat-sheen-wiggle-y, 0px)),
+    #fff 0%,
+    #fff 30%,
+    transparent 72%
+  );
+}
+
+/* Sparkle: positie via SVG transform (op de glyph-rand), geen CSS-translate */
+.menu-glas--svg .menu-glas__svg-flare,
+.fontlab-glyph--svg .fontlab-glyph__svg-flare {
+  fill: #fff;
+  stroke: #fff;
+  opacity: 0;
+  filter: drop-shadow(0 0 1.4px #fff) drop-shadow(0 0 3px rgb(180 230 255 / 0.7));
+  pointer-events: none;
+}
+
+.menu-glas--svg .menu-glas__svg-flare-rays,
+.menu-glas--svg .menu-glas__svg-flare-plus,
+.fontlab-glyph--svg .fontlab-glyph__svg-flare-rays,
+.fontlab-glyph--svg .fontlab-glyph__svg-flare-plus {
+  fill: none;
+  stroke-width: 0.85px;
+  stroke-linecap: round;
+}
+
+.menu-glas--shimmer .menu-glas__svg-sheen,
+.fontlab-glyph--shimmer .fontlab-glyph__svg-sheen {
+  animation:
+    cat-svg-sheen-fade var(--cat-sheen-dur, 10s) ease-in-out infinite,
+    cat-svg-sheen-wiggle var(--cat-sheen-dur, 10s) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-shimmer, 0) * var(--cat-sheen-dur, 10s) * -1);
+}
+
+.menu-glas--shimmer .menu-glas__svg-flare,
+.fontlab-glyph--shimmer .fontlab-glyph__svg-flare {
+  animation: cat-svg-spark-flash var(--cat-glint-dur, 16s) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-glint, 0) * var(--cat-glint-dur, 16s) * -1);
+}
+
+@keyframes cat-svg-ridge-breathe {
+  0%,
+  100% {
+    filter: brightness(1.32) contrast(1.28) saturate(0.35);
+  }
+  50% {
+    filter: brightness(1.48) contrast(1.34) saturate(0.42);
+  }
+}
+
+@keyframes cat-svg-sheen-fade {
+  0%,
+  70%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  74% {
+    opacity: 0.45;
+  }
+  79% {
+    opacity: 0.9;
+  }
+  84% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes cat-svg-sheen-wiggle {
+  0%,
+  70%,
+  88%,
+  100% {
+    --cat-sheen-wiggle: 0px;
+    --cat-sheen-wiggle-y: 0px;
+  }
+  74% {
+    --cat-sheen-wiggle: -14px;
+    --cat-sheen-wiggle-y: 0px;
+  }
+  79% {
+    --cat-sheen-wiggle: 2px;
+    --cat-sheen-wiggle-y: 1px;
+  }
+  84% {
+    --cat-sheen-wiggle: 14px;
+    --cat-sheen-wiggle-y: 0px;
+  }
+}
+
+@keyframes cat-svg-spark-flash {
+  0%,
+  78%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+  81% {
+    opacity: 0.5;
+  }
+  84% {
+    opacity: 1;
+  }
+  87% {
+    opacity: 0.35;
+  }
+}
+
+.navbalk.is-up .rijz--glas:hover .menu-glas--svg .menu-glas__svg-near,
+.navbalk.is-up .rijz--glas:focus-visible .menu-glas--svg .menu-glas__svg-near {
+  stroke: rgb(255 255 255 / 0.68);
+  transition: stroke 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-glas--shimmer .menu-glas__svg-sheen,
+  .menu-glas--shimmer .menu-glas__svg-flare,
+  .fontlab-glyph--shimmer .fontlab-glyph__svg-sheen,
+  .fontlab-glyph--shimmer .fontlab-glyph__svg-flare,
+  .menu-glas--shimmer .menu-glas__svg-ridge,
+  .fontlab-glyph--shimmer .fontlab-glyph__svg-ridge {
+    animation: none !important;
+  }
+  .menu-glas--shimmer .menu-glas__svg-sheen,
+  .menu-glas--shimmer .menu-glas__svg-flare {
+    opacity: 0;
+  }
+}

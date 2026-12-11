@@ -1,0 +1,94 @@
+{
+    "titel": "Collectie",
+    "hoogte": "beeld",
+    "info": "onder",
+    "categorieen": [
+        {
+            "id": "alles",
+            "naam": "Alles"
+        },
+        {
+            "id": "huur",
+            "naam": "Te huur"
+        },
+        {
+            "id": "koop",
+            "naam": "Te koop"
+        }
+    ],
+    "producten": [
+        {
+            "id": "autumn-royaal",
+            "naam": "Zijden boeket Autumn – Royaal",
+            "regel": "Royaal formaat · Huur vanaf €29,95/mnd · Te koop €149,95",
+            "prijsCent": 14995,
+            "categorie": "koop",
+            "beeld": "webshop/artikelen/autumn-royaal/autumn-royaal.jpg",
+            "beelden": [
+                "webshop/artikelen/autumn-royaal/autumn-royaal.jpg"
+            ],
+            "infoTekst": "Een weelderig boeket in warme herfsttinten. Handgebonden met oog voor detail en natuurlijke compositie."
+        },
+        {
+            "id": "bont-royaal",
+            "naam": "Zijden boeket Bont – Royaal",
+            "regel": "Royaal formaat · Huur vanaf €27,95/mnd · Te koop €139,95",
+            "prijsCent": 13995,
+            "categorie": "koop",
+            "beeld": "webshop/artikelen/bont-royaal/bont-royaal.jpg",
+            "beelden": [
+                "webshop/artikelen/bont-royaal/bont-royaal.jpg"
+            ],
+            "infoTekst": "Speels, kleurrijk en vol. Een vrolijk boeket dat direct sfeer brengt."
+        },
+        {
+            "id": "burgundy-luxueus",
+            "naam": "Zijden boeket Burgundy – Luxueus",
+            "regel": "Luxueus formaat · Huur vanaf €37,95/mnd · Te koop €279,95",
+            "prijsCent": 27995,
+            "categorie": "koop",
+            "beeld": "webshop/artikelen/burgundy-luxueus/burgundy-luxueus.jpg",
+            "beelden": [
+                "webshop/artikelen/burgundy-luxueus/burgundy-luxueus.jpg"
+            ],
+            "infoTekst": "Diep, romantisch en stijlvol. Bordeaux- en rozetinten voor een luxe uitstraling."
+        },
+        {
+            "id": "midnight-luxueus",
+            "naam": "Zijden boeket Midnight – Luxueus",
+            "regel": "Luxueus formaat · Huur vanaf €39,95/mnd · Te koop €299,95",
+            "prijsCent": 29995,
+            "categorie": "koop",
+            "beeld": "webshop/artikelen/midnight-luxueus/midnight-luxueus.jpg",
+            "beelden": [
+                "webshop/artikelen/midnight-luxueus/midnight-luxueus.jpg"
+            ],
+            "infoTekst": "Diep en chic. Donkere tinten voor een krachtige uitstraling in jouw interieur."
+        },
+        {
+            "id": "nude-petit",
+            "naam": "Zijden boeket Nude – Petit",
+            "regel": "Petit formaat · Huur vanaf €24,95/mnd · Te koop €119,95",
+            "prijsCent": 11995,
+            "categorie": "koop",
+            "beeld": "webshop/artikelen/nude-petit/nude-petit.jpg",
+            "beelden": [
+                "webshop/artikelen/nude-petit/nude-petit.jpg"
+            ],
+            "infoTekst": "Zacht en tijdloos. Crème- en zandtinten voor een rustige sfeer."
+        },
+        {
+            "id": "sunset-petit",
+            "naam": "Zijden boeket Sunset – Petit",
+            "regel": "Petit formaat · Huur vanaf €25,95/mnd · Te koop €129,95",
+            "prijsCent": 12995,
+            "categorie": "koop",
+            "beeld": "webshop/artikelen/sunset-petit/sunset-petit.jpg",
+            "beelden": [
+                "webshop/artikelen/sunset-petit/sunset-petit.jpg"
+            ],
+            "infoTekst": "Warm, zonnig en levendig. Oranje en roze tinten voor een zonnige uitstraling."
+        }
+    ],
+    "partners": []
+}

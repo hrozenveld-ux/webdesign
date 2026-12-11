@@ -1,0 +1,50 @@
+# ============================================================
+# nginx — zelfde regels als backbone/.htaccess. Plak binnen het server { }-blok van de site.
+# Webroot = <klant>/public_html; data-map = <klant>/data (buiten de webroot, zie scripts/data-pad.php)
+# Optioneel: fastcgi_param SITE_DATA_DIR /pad/naar/data;  in het php-blok.
+# ============================================================
+
+autoindex off;
+index index.php index.html;
+
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+# Content-Security-Policy (standaard, 11-12-2026): alleen scripts, CSS, fonts en beelden van de eigen site;
+# geen inline scripts, geen eval, geen externe bronnen. Enige uitzondering: style-src-attr 'unsafe-inline'
+# (inline style="…" op elementen), nodig voor de illustrator-uitvoer (hero/rij-variabelen) en de
+# CAT-/galerij-runtime. Inline <style>-blokken en scripts blijven geblokkeerd.
+# Externe dienst nodig (bv. kaart, video, analytics)? Voeg dan alleen dat domein toe aan de juiste regel.
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests" always;
+
+# Verborgen bestanden en mappen (behalve .well-known)
+location ~ /\.(?!well-known/) { return 404; }
+
+# Databases, backups, archieven, notities, documentatie
+location ~* \.(sqlite3?|db|bak|tmp|log|zip|md)$ { return 404; }
+location ~ /(LEESMIJ|clone|notities|Tekstbestand)\.txt$ { return 404; }
+
+# Alleen voor lokaal ontwikkelen
+location ~ /i18n/[^/]+\.html$ { return 404; }
+location ~ /scripts/(?!taal-render\.php$)[^/]+\.php$ { return 404; }
+location ~ /galerij/beheer\.(html|js)$ { return 404; }
+location ~ /php/(config[^/]*|catalogus)\.php$ { return 404; }
+
+# Taal-URL's (fase 4) — regexen met { } moeten tussen "aanhalingstekens" in nginx.
+# Taal-URL's (fase 4): / = Nederlands, /en/ = Engels — scripts/taal-render.php
+# (een taal bestaat zodra i18n/text.<taal>.json er is; anders geeft de renderer 404)
+location = / { rewrite ^ /scripts/taal-render.php?taal=nl last; }
+location = /index.php { rewrite ^ /scripts/taal-render.php?taal=nl last; }
+location ~ "^/([a-z]{2})$" { return 301 /$1/; }
+location ~ "^/(?<taal>[a-z]{2})/(?:index\.php)?$" { rewrite ^ /scripts/taal-render.php?taal=$taal last; }
+# Vangnet: statische bestanden onder /en/ uit de sitewortel (nooit PHP/data/verborgen)
+location ~ "^/[a-z]{2}/(?!\.|.*/\.)(.+\.(?:css|js|mjs|json|webmanifest|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|mp4|webm|mp3))$" { try_files /$1 =404; }
+
+# PHP (pas socket/versie aan)
+location ~ \.php$ {
+    try_files $uri =404;
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+}

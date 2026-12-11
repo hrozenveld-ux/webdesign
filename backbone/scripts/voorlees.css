@@ -1,0 +1,74 @@
+/* ============================================================
+ * voorlees.css — knop + markering voor scripts/voorlees.js
+ * Schaal: Hendriks methodiek (--fh / --xw uit standaard.css), geen px of clamp.
+ * Kleuren als variabelen: per site aan te passen in :root of dataroles.css.
+ * ============================================================ */
+
+:root {
+  --voorlees-bg: rgb(240 232 224 / 0.96);
+  --voorlees-tekst: rgb(60 52 46);
+  --voorlees-rand: rgb(129 117 109);
+  --voorlees-aan-bg: rgb(129 117 109);
+  --voorlees-aan-tekst: rgb(255 252 250);
+  --voorlees-markeer: rgb(214 51 132);
+}
+
+.voorlees-knop {
+  position: fixed;
+  z-index: 60;
+  left: calc(var(--safe-l, 0px) + var(--fh) * 0.6);
+  bottom: calc(var(--safe-b, 0px) + var(--fh) * 0.6);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--fh) * 0.4);
+  width: max-content;
+  right: auto;
+  top: auto;
+  max-width: calc(var(--sw) - var(--fh) * 1.2);
+  padding: calc(var(--fh) * 0.45) calc(var(--fh) * 0.8);
+  border: calc(var(--fh) * 0.08) solid var(--voorlees-rand);
+  border-radius: calc(var(--fh) * 1.2);
+  background: var(--voorlees-bg);
+  color: var(--voorlees-tekst);
+  font: inherit;
+  font-size: calc(var(--fh) * 0.75);
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 calc(var(--fh) * 0.1) calc(var(--fh) * 0.5) rgb(0 0 0 / 0.18);
+}
+
+.voorlees-knop__icoon {
+  font-size: calc(var(--fh) * 1.1);
+  line-height: 1;
+}
+
+.voorlees-knop[data-aan] {
+  background: var(--voorlees-aan-bg);
+  color: var(--voorlees-aan-tekst);
+}
+
+.voorlees-knop:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid var(--voorlees-markeer);
+  outline-offset: calc(var(--fh) * 0.12);
+}
+
+/* Voorlezen aan: teksten tonen dat je erop kunt tikken; wat nu klinkt, krijgt een rand. */
+.voorlees-aan [data-tekst-for],
+.voorlees-aan [id^="MN-"],
+.voorlees-aan [id^="FT-"],
+.voorlees-aan [id][data-role] {
+  cursor: help;
+}
+
+.voorlees-actief:not(.voorlees-knop) {
+  outline: calc(var(--fh) * 0.12) dashed var(--voorlees-markeer);
+  outline-offset: calc(var(--fh) * 0.15);
+  border-radius: calc(var(--fh) * 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voorlees-knop {
+    transition: none;
+  }
+}

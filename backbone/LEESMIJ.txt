@@ -1,0 +1,211 @@
+Backbone — blanco site-skelet
+=============================
+
+
+php opstarten (vanuit WebDesign/, met illustrator):
+  php -S localhost:8080 tools/dev-router.php
+  (de router schermt data/ en .historie/ af; php -S kent geen .htaccess)
+Alleen deze site: cd websites/<naam> && php -S localhost:8080
+Server: .htaccess (Apache) staat in de site; nginx: tools/nginx-site.conf.voorbeeld
+
+
+
+Vervang blok:
+
+<!-- @examples-inject-start -->
+… alles wat hier staat …
+<!-- @examples-inject-end -->
+
+
+Hier staan je echte sites. Per klant of project één map. Elke map is een
+zelfstandige webroot: wat je online zet, moet hierin compleet zitten.
+
+
+Nieuw project
+-------------
+  cd methodiek/websites
+  cp -a ../backbone <naam>
+  # Bestaande site herstarten (voorbeeld Campo Rosas):
+  #   mv camporosas camporosas_oud && cp -a ../backbone camporosas
+
+Bewerk alleen websites/<naam>/ (niet backbone/).
+
+Optioneel na kopie
+------------------
+  Galerij of webshop nodig? Dat zijn optionele modules (WebDesign/modules/).
+  Adopteren via illustrator: sjabloonlijst → groep "Modules" → Toevoegen.
+  Data (database, bestellingen, sleutels) komt in de data-map BUITEN de webroot:
+    ontwikkeling: WebDesign/data/<naam>/    server: <klant>/data/ naast public_html
+
+Startpagina
+-----------
+  index.php     home (backbone-skelet; mag HTML zijn tot je PHP nodig hebt)
+  .htaccess     DirectoryIndex index.php index.html
+
+De werkplaats-demo staat in methodiek/index.html — dat is géén klantsite.
+Gridshell-referentie blijft die demo; jouw home staat in mijnsite/index.php.
+Menulink home: index.php of / (niet index.html).
+
+Layout en secties (illustrator)
+-------------------------------
+  methodiek/illustrator.html — kies **website**, voeg secties/markup toe.
+  (Niet meer via examples.html — die markers @examples-inject blijven wel in
+  index.php voor compatibiliteit.)
+
+index.php — podium
+------------------
+  - @examples-inject-start … end   ← inhoud home (menu, secties, footer)
+  - daarna (buiten inject): `<div data-podium-hero>` vaste hero-carousel
+  - Backbone levert o.a. hero.js, menubalk.js, cam.js (optioneel overlay-menu)
+
+Workflow nieuwe site:
+  1. cd methodiek/websites && cp -a ../backbone mijnsite
+     (niet over een bestaande site heen kopiëren)
+  2. Beelden in multimedia/; hero via data-podium-hero-beelden
+  3. **illustrator.html** → website → secties/markup naar mijnsite
+  4. Teksten: i18n-sheets in mijnsite/i18n/ (zie hieronder)
+  5. app.js: imports/inits voor gebruikte modules (menubalk, hero, initI18n, …)
+
+Kop-menu (menubalk--1, vaste balk)
+----------------------------------
+  Vaste **menubalk--1** boven de pagina (geen CAM-overlay): logo/naam links,
+  items rechts; mobiel hamburger. WEBSHOP/GALERIJ-links zet de module zelf (na HOME).
+  Markup in index.php; `initMenubalk()` in app.js; CSS in standaard.css (+ site-CSS).
+
+Zie backbone/modules.md voor bestandslijst.
+
+
+i18n (HTML-authoring + taal-JSON)
+---------------------------------
+  Per site, in websites/<naam>/i18n/ (meekopie uit backbone):
+    home.nl.html / home.en.html / home.template.html
+    galerij.nl.html · webshop.nl.html  (komen mee met de module)
+  INFO = menupaneel op home — géén aparte pagina/sheet.
+
+  Sheet-UI (minimaal):
+    alleen exportknop + statusregel + tabel — geen paginakop, intro of taal-/site-kiezer.
+    Inhoud staat niet in de HTML-bron van het blad; regels worden bij openen ingelezen.
+
+  Openen (via webserver — niet file://):
+    cd WebDesign && php -S localhost:8877 tools/dev-router.php
+    http://localhost:8877/websites/<naam>/i18n/home.nl.html
+    (alternatief: cd websites/<naam> && php -S localhost:8080 → /i18n/home.nl.html)
+
+  Bij openen (auto-load, geen handmatige site-keuze):
+    slots HD-/AR-/MN-/PR-/FT- uit ../index.php (of galerij/webshop-pagina)
+    + teksten uit ./<module>.<lang>.json en ./text.<lang>.json
+    site-naam uit URL …/<naam>/i18n/ — relatieve paden t.o.v. het blad.
+
+  Kop van de pagina: <title id="HD-titel"> en <meta name="description" id="HD-omschrijving">
+    staan bovenaan het blad (sectie "Kop"); meta krijgt de tekst in content="…".
+  Voorleesteksten: zet data-aria-id="AR-<naam>" naast een aria-label; dan staat die tekst
+    onderaan het blad (sectie AR-) en wordt hij per taal vertaald.
+  Niet vertalen: zet data-vertaal="nee" op een tekst-element (bv. FT-colofon, naamsvermelding/licentie).
+    Elke taal toont dan de actuele NL-tekst (lang="nl"); in andere taalbladen is de rij vergrendeld.
+    Alleen in het NL-blad of in index.php aan te passen.
+
+  URL per taal (fase 4, scripts/taal-render.php):
+    /      = Nederlands (index.php ongewijzigd + hreflang/canonical + taalwisselaar)
+    /en/   = index.php + i18n/text.en.json, door de server ingevuld (ontbrekend id → NL)
+    Een taal bestaat zodra i18n/text.<taal>.json er is. Regels: .htaccess, tools/nginx-site.conf.voorbeeld,
+    tools/dev-router.php. Taalwisselaar: zet <span class="menubalk__talen" data-talen></span> waar je
+    hem wilt (menu én mobiel paneel); de server vult er per andere taal een link in.
+    Productie: zet SITE_URL (bv. https://www.voorbeeld.nl/) voor vaste canonical/hreflang-URL's.
+    Zonder rewrite (php -S in de sitemap zelf) werkt alles als vroeger: NL + vertaling in de browser.
+
+  Tabel-layout (scripts/i18n-text.css, volle paginabreedte):
+    Tekst-Id links (compact) | data-role (select, default txt) | Tekst-Uitvoer (textarea, rest)
+    Geen standaard.css op sheets — layout alleen via i18n-text.css.
+    Menu/woordmerk: <img id="MN-…"> gebruikt alt als Tekst-Uitvoer.
+
+  Exporteer naar i18n/:
+    schrijft i18n/<module>.<lang>.json, merge in text.<lang>.json
+    patcht id / data-tekst-for in markup (../scripts/i18n-export.php, alleen lokaal)
+
+  Tekst-Id-prefix (locatie):
+    MN-     menu
+    PR#-    podiumrij (PR1-…, PR2-…) — site-breed doornummeren
+            (ook over INFO-secties; bv. landing PR1–PR4, INFO PR5–PR7)
+    FT-     footer
+  Markup: .tekst-div met id="<Tekst-Id>" of data-tekst-for="<Tekst-Id>"
+
+  Runtime-JSON: i18n/<module>.<lang>.json + i18n/text.<lang>.json
+  Shape: { "<Tekst-Id>": { "role": "kop|sub|txt|menu|…", "text": "…" } }
+
+  Runtime: scripts/i18n-apply.js (app.js → initI18n)
+  Authoring: scripts/i18n-text.js + scripts/i18n-export.php + scripts/i18n-text.css
+    (per site in scripts/; master in backbone/scripts/, referentie ook methodiek/scripts/)
+
+
+Lettertypen (per site) + illustrator-catalogus
+---------------------------------------------
+  bron: backbone/multimedia/fonts/  →  websites/<naam>/multimedia/fonts/
+  (meekopiëren bij `cp -a ../backbone <naam>`; .ttf/.otf/.woff(2))
+
+  Illustrator (illustrator.html → #website):
+    1. websites/<site>/multimedia/fonts/manifest.json  (optioneel)
+    2. scan via illustrator-fonts-catalog.php?site=<id>
+    3. alleen als die map leeg/ontbreekt: fallback methodiek/fonts/
+       (fonts/manifest.json + fonts/catalog.php)
+
+  @font-face / font-role preview-URL’s → multimedia/fonts/ van de gekozen site.
+
+
+Autonoom
+--------
+De server kent geen methodiek/. Alles wat de bezoeker nodig heeft:
+
+  - HTML, scripts/, multimedia/ (incl. fonts/), i18n/, modules (galerij/, webshop/) indien geadopteerd
+  - de data-map apart, buiten de webroot (zie scripts/data-pad.php)
+  - Relatieve paden binnen de map (bv. scripts/app.js, multimedia/hero1.jpg)
+  - manifest.webmanifest, sw.js, icons/ (PWA — standaard)
+  - app.js start alle modules die op je pagina staan (initSpiegel, initPwa, initI18n, …)
+
+Tijdens bouwen: illustrator.html staat onder methodiek/; i18n-sheets staan in websites/<naam>/i18n/.
+De live site-map bevat scripts/, i18n/ en eigen index.php. Geen paden naar methodiek/ op productie.
+
+
+Ontwikkelen
+-----------
+  cd methodiek && php -S localhost:8877
+  Site: http://localhost:8877/websites/<naam>/index.php
+  Teksten: http://localhost:8877/websites/<naam>/i18n/home.nl.html
+
+  (Optioneel alleen de site-map: cd websites/<naam> && php -S localhost:8080)
+
+
+app.js
+------
+Kopiëren van menubalk.js (of gallery, parallax, …) is niet genoeg: zet in
+scripts/app.js de bijbehorende import en init-aanroep. Backbone begint met
+initSpiegel() en initPwa() (zie ../PWA.md).
+
+
+Publicatie (dist)
+-----------------
+  cp -a websites/mijnsite ../dist/input/mijnsite
+  cd .. && ./build.sh mijnsite
+
+Online gaat alleen dist/output/mijnsite/ — ook daar geen paden naar methodiek/.
+
+
+Vóór upload — checklist
+-----------------------
+  [ ] Site getest met php -S (site-root of methodiek-root)
+  [ ] i18n-sheets via http geopend (niet file://); export naar i18n/*.json gecontroleerd
+  [ ] Geen ../methodiek/ of illustrator.html in HTML of JS van de klantsite
+  [ ] Dev-tekst uit backbone-kop weg
+  [ ] Alle assets in deze projectmap (incl. i18n/*.json indien meertalig)
+  [ ] app.js compleet voor gebruikte features (initI18n bij taal-JSON)
+  [ ] manifest + iconen op klantnaam; PWA getest op https of localhost
+  [ ] PHP/config alleen wat de live host nodig heeft (zie BUILD.md)
+
+
+Structuur (onder methodiek/)
+----------------------------
+  backbone/         master-skelet (kopiebron)
+  websites/         jouw projecten ← hier werk je
+  illustrator.html  layout/secties naar gekozen website
+  scripts/          methodiek/JS + referentie i18n-text.css (master: backbone/scripts/)
+  dist/input/       bron voor build
+  dist/output/      upload deze map

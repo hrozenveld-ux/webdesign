@@ -1,0 +1,7 @@
+Lettertypen van de webshop-partnertegels (vervangen 11-12-2026: Ibiza Crystal en Anoxic waren "personal use only").
+
+CinzelDecorative-Bold.woff2  — Cinzel Decorative, Natanael Gama. SIL Open Font License 1.1. Bron: Google Fonts.
+JosefinSans.woff2            — Josefin Sans (variabel, 100–700), Santiago Orozco. SIL Open Font License 1.1. Bron: Google Fonts.
+
+Beide zijn ingekort tot Latijnse tekens (fonttools/pyftsubset) en als woff2 opgeslagen; dat mag onder de OFL.
+Volledige licentieteksten: OFL-CinzelDecorative.txt en OFL-JosefinSans.txt in deze map.

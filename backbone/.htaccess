@@ -1,0 +1,56 @@
+# ============================================================
+# Beveiliging site — Apache 2.4 (gedeelde hosting). nginx: tools/nginx-site.conf.voorbeeld
+# Bron: backbone/.htaccess → websites/*/.htaccess (php tools/sync-scripts.php --toepassen)
+# Data (databases, bestellingen, sleutels) staat NIET in de webroot maar in ../data
+# (zie scripts/data-pad.php). Deze regels zijn de tweede verdedigingslinie.
+# ============================================================
+
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Content-Security-Policy (standaard, 11-12-2026): alleen scripts, CSS, fonts en beelden van de eigen site;
+  # geen inline scripts, geen eval, geen externe bronnen. Enige uitzondering: style-src-attr 'unsafe-inline'
+  # (inline style="…" op elementen), nodig voor de illustrator-uitvoer (hero/rij-variabelen) en de
+  # CAT-/galerij-runtime. Inline <style>-blokken en scripts blijven geblokkeerd.
+  # Externe dienst nodig (bv. kaart, video, analytics)? Voeg dan alleen dat domein toe aan de juiste regel.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+</IfModule>
+
+# Verborgen bestanden en mappen (behalve .well-known voor certificaten)
+RedirectMatch 404 "/\.(?!well-known/)"
+
+# Databases, backups, archieven, notities en documentatie
+<FilesMatch "\.(sqlite3?|db|bak|tmp|log|zip|md)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(LEESMIJ\.txt|clone\.txt|notities\.txt|Tekstbestand\.txt)$">
+  Require all denied
+</FilesMatch>
+
+# Alleen voor lokaal ontwikkelen (taalbladen, schrijf-endpoints, beheer, sleutels)
+RedirectMatch 404 "/i18n/[^/]+\.html$"
+RedirectMatch 404 "/scripts/(?!taal-render\.php$)[^/]+\.php$"
+RedirectMatch 404 "/galerij/beheer\.(html|js)$"
+RedirectMatch 404 "/php/(config[^/]*|catalogus)\.php$"
+
+# ------------------------------------------------------------
+# Taal-URL's (fase 4): / = Nederlands, /en/ = Engels, … — scripts/taal-render.php
+# index.php blijft het enige sjabloon; een taal bestaat zodra i18n/text.<taal>.json er is.
+# Zonder mod_rewrite werkt de site gewoon (alleen Nederlands + vertaling in de browser).
+# ------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # /en → /en/
+  RewriteRule ^[a-z]{2}$ %{REQUEST_URI}/ [R=301,L]
+  # Pagina's
+  RewriteRule ^(?:index\.php)?$ scripts/taal-render.php?taal=nl [QSA,END]
+  RewriteRule ^([a-z]{2})/(?:index\.php)?$ scripts/taal-render.php?taal=$1 [QSA,END]
+  # Vangnet: bestanden onder /en/ die naar de sitewortel wijzen (paden uit JS, data-attributen).
+  # Alleen statische bestandstypen: nooit PHP, nooit data, nooit verborgen bestanden.
+  RewriteRule ^[a-z]{2}/(?!\.|.*/\.)(.+\.(?:css|js|mjs|json|webmanifest|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|mp4|webm|mp3))$ $1 [END]
+</IfModule>

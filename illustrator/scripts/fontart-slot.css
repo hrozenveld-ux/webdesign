@@ -1,0 +1,270 @@
+/* ============================================================
+ * Font art in menubalk-slots (.fontart-hero + .fa-svg)
+ * fonts: ../multimedia/fonts/ (alleen fonts met weblicentie)  ·  schaal: 1em = balkhoogte
+ * ============================================================ */
+
+@font-face {
+  font-family: "FaAldrich";
+  src: url("../multimedia/fonts/Aldrich-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "FaElectrolize";
+  src: url("../multimedia/fonts/Electrolize-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "FaTomorrowSemiBold";
+  src: url("../multimedia/fonts/Tomorrow-SemiBold.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "FaQuanticoBold";
+  src: url("../multimedia/fonts/Quantico-Bold.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "FaAndika";
+  src: url("../multimedia/fonts/Andika-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "FaTomorrow";
+  src: url("../multimedia/fonts/Tomorrow-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "FaTomorrowMedium";
+  src: url("../multimedia/fonts/Tomorrow-Medium.ttf") format("truetype");
+  font-display: swap;
+}
+
+.fontart-hero {
+  --fa-font: "FaAldrich", system-ui, sans-serif;
+  --fa-size: 112px;
+  --fa-weight: 600;
+  --fa-spacing: 0.055em;
+  --fa-font-opacity: 1;
+  --fa-fill: #c9866f;
+  --fa-fill-opacity: 0.68;
+  --fa-edge: #ffffff;
+  --fa-edge-width: 1.7px;
+  --fa-edge-opacity: 0.92;
+  --fa-glow-rgba: rgb(240 196 168 / 0.58);
+  --fa-glow-radius: 8px;
+  --fa-facet-opacity: 0.42;
+  --fa-glass-opacity: 0.16;
+  --fa-glass-blur: 1px;
+  --fa-reflect: #fff4ea;
+  --fa-reflect-opacity: 0.62;
+  --fa-lightband-strength: 0.58;
+  --fa-prism-strength: 0.34;
+  --fa-bloom-rgba: rgb(190 225 255 / 0.2);
+  --fa-shimmer-strength: 0.7;
+  --fa-shimmer-speed: 7s;
+  --fa-sparkle-strength: 0.55;
+  --fa-sparkle-speed: 10s;
+  display: inline-flex;
+  align-items: center;
+  height: 1em;
+  max-height: 1em;
+  overflow: visible;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.fontart-hero .fa-svg {
+  display: block;
+  height: 1em;
+  width: auto;
+  max-width: 18em;
+  overflow: visible;
+}
+
+.fontart-hero .fa-svg text {
+  font-family: var(--fa-font);
+  font-size: var(--fa-size);
+  font-weight: var(--fa-weight);
+  letter-spacing: var(--fa-spacing);
+  text-anchor: middle;
+  fill: transparent;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.fontart-hero .fa-letter-layers {
+  opacity: var(--fa-font-opacity);
+}
+
+.fontart-hero .fa-prism-red,
+.fontart-hero .fa-prism-blue,
+.fontart-hero .fa-facet {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fontart-hero.has-prisma .fa-prism-red,
+.fontart-hero.has-prisma .fa-prism-blue {
+  opacity: 1;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--fa-edge-width) * 0.72);
+  paint-order: stroke fill;
+  mix-blend-mode: screen;
+}
+
+.fontart-hero.has-prisma .fa-prism-red {
+  stroke: #ff5faf;
+  stroke-opacity: calc(var(--fa-prism-strength) * 0.9);
+  transform: translate(calc(var(--fa-prism-strength) * -2.4px), calc(var(--fa-prism-strength) * 0.45px));
+  animation: fa-prisma-red var(--fa-sparkle-speed) ease-in-out infinite;
+}
+
+.fontart-hero.has-prisma .fa-prism-blue {
+  stroke: #5fcfff;
+  stroke-opacity: calc(var(--fa-prism-strength) * 0.92);
+  transform: translate(calc(var(--fa-prism-strength) * 2.2px), calc(var(--fa-prism-strength) * -0.38px));
+  animation: fa-prisma-blue var(--fa-sparkle-speed) ease-in-out infinite;
+}
+
+@keyframes fa-prisma-red {
+  0%, 100% { transform: translate(calc(var(--fa-prism-strength) * -2.8px), calc(var(--fa-prism-strength) * 0.5px)); }
+  50% { transform: translate(calc(var(--fa-prism-strength) * -1.2px), calc(var(--fa-prism-strength) * -0.25px)); }
+}
+@keyframes fa-prisma-blue {
+  0%, 100% { transform: translate(calc(var(--fa-prism-strength) * 2.6px), calc(var(--fa-prism-strength) * -0.45px)); }
+  50% { transform: translate(calc(var(--fa-prism-strength) * 1.1px), calc(var(--fa-prism-strength) * 0.3px)); }
+}
+
+.fontart-hero .fa-support {
+  stroke: var(--fa-reflect);
+  stroke-width: calc(var(--fa-edge-width) * 2.2);
+  opacity: calc(var(--fa-reflect-opacity) * 0.32);
+  filter: blur(0.7px);
+}
+
+.fontart-hero .fa-svg .fa-body {
+  fill-opacity: var(--fa-fill-opacity);
+  stroke: none;
+  filter:
+    drop-shadow(0 1.4px 0 rgb(0 0 0 / 0.38))
+    drop-shadow(0 -1px 0 rgb(255 255 255 / 0.3))
+    drop-shadow(0 0 calc(var(--fa-glow-radius) * 1.5) var(--fa-bloom-rgba));
+}
+
+.fontart-hero .fa-svg .fa-glass {
+  fill: var(--fa-reflect);
+  fill-opacity: calc(
+    var(--fa-glass-opacity) * var(--fa-fill-opacity) *
+    (1.08 - var(--fa-fill-opacity) * 0.52)
+  );
+  stroke: none;
+  filter: blur(var(--fa-glass-blur));
+  mix-blend-mode: screen;
+}
+
+.fontart-hero .fa-edge,
+.fontart-hero .fa-adaptive {
+  fill: none;
+  stroke-width: var(--fa-edge-width);
+  stroke-dasharray: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke fill;
+}
+
+.fontart-hero .fa-edge {
+  stroke: var(--fa-edge);
+  stroke-opacity: var(--fa-edge-opacity);
+  filter:
+    drop-shadow(0 0 var(--fa-glow-radius) var(--fa-glow-rgba))
+    drop-shadow(0 0 calc(var(--fa-glow-radius) * 2.1) var(--fa-bloom-rgba));
+}
+
+.fontart-hero.is-adaptive .fa-edge {
+  opacity: 0;
+}
+
+.fontart-hero .fa-adaptive {
+  stroke: var(--fa-edge);
+  stroke-opacity: var(--fa-edge-opacity);
+  mix-blend-mode: difference;
+  opacity: 0;
+  filter: drop-shadow(0 0 var(--fa-glow-radius) var(--fa-glow-rgba));
+}
+
+.fontart-hero.is-adaptive .fa-adaptive {
+  opacity: 1;
+}
+
+.fontart-hero.has-facet .fa-facet {
+  opacity: var(--fa-facet-opacity);
+  fill: none;
+  stroke-width: calc(var(--fa-edge-width) * 0.88);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: none;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.fontart-hero .fa-svg .fa-lightband {
+  stroke: none;
+  opacity: calc(0.12 + var(--fa-lightband-strength) * 0.78);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.fontart-hero .fa-svg .fa-sheen {
+  stroke: none;
+  opacity: calc(var(--fa-shimmer-strength) * 0.42);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  animation: fa-shimmer-fade var(--fa-shimmer-speed) ease-in-out infinite;
+}
+
+.fontart-hero .fa-sparkle {
+  color: #fff;
+  opacity: 0;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #bfe9ff99);
+  animation: fa-sparkle var(--fa-sparkle-speed) ease-in-out infinite;
+}
+
+.fontart-hero .fa-sparkle path {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: var(--fa-ray-width, 0.72);
+  stroke-linecap: round;
+}
+
+.fontart-hero .fa-sparkle circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+@keyframes fa-shimmer-fade {
+  0%, 100% { opacity: calc(var(--fa-shimmer-strength) * 0.18); }
+  45% { opacity: calc(var(--fa-shimmer-strength) * 0.38); }
+  55% { opacity: calc(var(--fa-shimmer-strength) * 0.42); }
+}
+
+@keyframes fa-sparkle {
+  0%, 55%, 92%, 100% { opacity: 0; }
+  66% { opacity: calc(var(--fa-sparkle-strength) * 0.35); }
+  74% { opacity: var(--fa-sparkle-strength); }
+  82% { opacity: calc(var(--fa-sparkle-strength) * 0.22); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fontart-hero .fa-sheen,
+  .fontart-hero .fa-sparkle,
+  .fontart-hero .fa-prism-red,
+  .fontart-hero .fa-prism-blue {
+    animation: none;
+  }
+}

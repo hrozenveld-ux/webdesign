@@ -1,0 +1,41 @@
+{
+  "naam": "galerij",
+  "label": "Galerij",
+  "versie": "1.1.0",
+  "omschrijving": "Tegelwand met overlay; items beheren via galerij/beheer.html (alleen lokaal).",
+  "uitleg": "code = wordt bij Bijwerken vervangen (met backup) · inhoud = alleen geplaatst als het ontbreekt · data = naar de data-map buiten de webroot, nooit overschreven · publiek = publieke kopie van data in de webroot (fallback zonder PHP), ververst bij Toevoegen/Bijwerken · i18n = alleen .nl. en .template. taalbladen, alleen als ze ontbreken · dev = niet publiceren · vereist = gedeelde scripts uit illustrator/scripts",
+  "code": [
+    "galerij.html",
+    "galerij/"
+  ],
+  "inhoud": [
+    "galerij/items/",
+    "galerij/data/"
+  ],
+  "data": {
+    "data/": "galerij/"
+  },
+  "publiek": {
+    "galerij/items.json": "galerij/data/items.json"
+  },
+  "i18n": "galerij",
+  "dev": [
+    "galerij/beheer.html",
+    "galerij/beheer.js",
+    "galerij/LEESMIJ.txt",
+    "galerij/php/config.voorbeeld.php"
+  ],
+  "vereist": [
+    "scripts/standaard.css",
+    "scripts/kern/dom.js",
+    "scripts/spiegel.js",
+    "scripts/gallery/gallery.js",
+    "scripts/data-pad.php",
+    "scripts/dev-veilig.php"
+  ],
+  "menu": {
+    "id": "MN-galerij",
+    "href": "galerij.html",
+    "tekst": "GALERIJ"
+  }
+}

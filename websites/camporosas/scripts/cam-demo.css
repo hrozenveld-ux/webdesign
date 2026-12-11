@@ -1,0 +1,80 @@
+/* Demo-huls rond CAM (menu-nav-gelaagd / menu-nav-glas) */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.uitleg {
+  margin: 0;
+  padding: 0.65rem 1.25rem;
+  background: #0a0c10;
+  color: #9aa3ae;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  border-bottom: 1px solid #222;
+}
+
+.uitleg strong {
+  color: #e6d08a;
+}
+
+.sectie {
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--rij-bg);
+  background-image: var(--rij-beeld, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--rij-inhoud);
+  padding: 0 1.25rem;
+}
+
+/* Extrusie-logo gebruikt --rij-titel / --rij-diepte (niet in elke CAT-export) */
+#s1 {
+  --rij-titel: #e6e9ef;
+  --rij-diepte: #8a6a12;
+}
+#s2 {
+  --rij-titel: #1a1510;
+  --rij-diepte: #6b5344;
+}
+#s3 {
+  --rij-titel: #eef2f8;
+  --rij-diepte: #4a5a72;
+}
+#s4 {
+  --rij-titel: #2c1810;
+  --rij-diepte: #a85a48;
+}
+
+.sectie .inhoud {
+  max-width: 40rem;
+  margin: 2rem auto 0;
+  padding-bottom: 4rem;
+}
+
+.sectie h2 {
+  font-size: 2rem;
+  margin: 0 0 1rem;
+  color: var(--rij-titel);
+}
+
+.sectie p {
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

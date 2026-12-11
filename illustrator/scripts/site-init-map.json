@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "description": "Welke feature-init hoort in websites/.../app.js (site) vs alleen examples.js (preview). Sites: home in index.php (backbone); examples past inject/css markers daarin.",
+  "inits": {
+    "initSpiegel": {
+      "module": "./spiegel.js",
+      "named": ["initSpiegel"],
+      "call": "initSpiegel();"
+    },
+    "initPwa": {
+      "module": "./pwa.js",
+      "named": ["initPwa"],
+      "call": "initPwa();"
+    },
+    "initPodiumHero": {
+      "module": "./hero.js",
+      "named": ["initPodiumHero"],
+      "call": "initPodiumHero();"
+    },
+    "refreshSpiegel": { "examplesOnly": true },
+    "initMenubalk": {
+      "module": "./menubalk.js",
+      "named": ["initMenubalk"],
+      "call": "initMenubalk();"
+    },
+    "initMenubalkSectie": {
+      "module": "./menubalk-sectie.js",
+      "named": ["initMenubalkSectie"],
+      "call": "initMenubalkSectie();"
+    },
+    "initParallax": {
+      "module": "./parallax.js",
+      "named": ["initParallax"],
+      "call": "initParallax();"
+    },
+    "syncParallaxModus": { "examplesOnly": true },
+    "initReelRotatie": {
+      "module": "./reel.js",
+      "named": ["initReelRotatie"],
+      "call": "initReelRotatie();"
+    },
+    "initGallery": {
+      "module": "./gallery/gallery.js",
+      "named": ["initGallery", "TEGELS_BEELD"],
+      "extraModules": [{ "module": "./kern/dom.js", "named": ["qa"] }],
+      "call": "qa(\"[data-gallery]\").forEach((bak) => initGallery(bak, { tegels: TEGELS_BEELD }));"
+    },
+    "initOverlay": {
+      "module": "./overlay.js",
+      "named": ["initOverlay"],
+      "call": "initOverlay();",
+      "note": "webshop/ — pad relatief indien gekopieerd naar scripts/ of webshop/"
+    },
+    "initMandje": {
+      "module": "./mandje.js",
+      "named": ["initMandje"],
+      "call": "initMandje();"
+    },
+    "initCamMenuLogoOnly": {
+      "module": "./cam-site-boot.js?v=4",
+      "named": ["initCamMenuLogoOnly"],
+      "call": "initCamMenuLogoOnly();"
+    },
+    "initCamMenuGelaagd": {
+      "module": "./cam-site-boot.js?v=4",
+      "named": ["initCamMenuGelaagd"],
+      "call": "void initCamMenuGelaagd();"
+    },
+    "initCamMenuGlas": {
+      "module": "./cam-site-boot.js?v=4",
+      "named": ["initCamMenuGlas"],
+      "call": "initCamMenuGlas();"
+    },
+    "syncSectieMenuModus": { "examplesOnly": true },
+    "syncTypografieModus": { "examplesOnly": true },
+    "syncFontlabModus": { "examplesOnly": true }
+  }
+}

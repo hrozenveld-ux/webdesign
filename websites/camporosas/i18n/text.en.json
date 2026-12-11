@@ -1,0 +1,114 @@
+{
+    "MN-logo-alt": {
+        "role": "menu",
+        "text": "Campo Rosas"
+    },
+    "MN-merk-alt": {
+        "role": "menu",
+        "text": "Campo Rosas"
+    },
+    "MN-home": {
+        "role": "menu",
+        "text": "HOME"
+    },
+    "MN-particulier": {
+        "role": "menu",
+        "text": "PRIVATE"
+    },
+    "MN-bruidswerk": {
+        "role": "menu",
+        "text": "Wedding flowers"
+    },
+    "MN-rouwwerk": {
+        "role": "menu",
+        "text": "Funeral flowers"
+    },
+    "MN-zakelijk": {
+        "role": "menu",
+        "text": "BUSINESS"
+    },
+    "MN-abonnementen": {
+        "role": "menu",
+        "text": "Subscriptions"
+    },
+    "MN-info": {
+        "role": "menu",
+        "text": "INFO"
+    },
+    "MN-contact": {
+        "role": "menu",
+        "text": "Contact"
+    },
+    "MN-over": {
+        "role": "menu",
+        "text": "About"
+    },
+    "PR1-tagline": {
+        "role": "ptxt",
+        "text": "Silk flowers for home, business and special moments"
+    },
+    "PR1-links-1": {
+        "role": "ptxt",
+        "text": "Silk with character\nFor the day you’ll never forget\nAtmosphere without worries\nDetails that make the space"
+    },
+    "PR1-rechts-1": {
+        "role": "ptxt",
+        "text": "We rent out bouquets, but we sell them too.\nBrowse our collections and subscriptions.\nOptionally make an appointment and come by."
+    },
+    "PR2-boven": {
+        "role": "sub",
+        "text": "For businesses"
+    },
+    "PR2-kop": {
+        "role": "kop",
+        "text": "Arrangements that move with your space"
+    },
+    "PR2-lead": {
+        "role": "txt",
+        "text": "Camporosas rents silk arrangements by subscription. Every month we swap them — without any effort on your side."
+    },
+    "PR2-s1-nr": {
+        "role": "kop",
+        "text": "01"
+    },
+    "PR2-s1-kop": {
+        "role": "kop",
+        "text": "Request"
+    },
+    "PR2-s1-txt": {
+        "role": "txt",
+        "text": "Choose a subscription that fits your locations and budget."
+    },
+    "PR2-s2-nr": {
+        "role": "kop",
+        "text": "02"
+    },
+    "PR2-s2-kop": {
+        "role": "kop",
+        "text": "Place"
+    },
+    "PR2-s2-txt": {
+        "role": "txt",
+        "text": "We deliver the first arrangement and set it in place."
+    },
+    "PR2-s3-nr": {
+        "role": "kop",
+        "text": "03"
+    },
+    "PR2-s3-kop": {
+        "role": "kop",
+        "text": "Swap"
+    },
+    "PR2-s3-txt": {
+        "role": "txt",
+        "text": "Every month a new composition. We take the previous piece with us."
+    },
+    "PR2-knop": {
+        "role": "txt",
+        "text": "View subscriptions"
+    },
+    "FT-colofon": {
+        "role": "txt",
+        "text": "Lettertype Anita NL: aangepaste versie (2026) van Anita semi-square door Gustavo Paz L., licentie CC BY-SA 4.0"
+    }
+}

@@ -1,0 +1,163 @@
+/* Campo Rosas — rij PR2, bedrijven / abonnement */
+
+#PR2.pr2 {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  align-self: stretch !important;
+  height: auto;
+  overflow: visible;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  border-left: none;
+  border-right: none;
+  /* WCAG 1.4.3: taupe en roze iets donkerder dan het origineel (var(--pr2-taupe) 3,7:1 / var(--pr2-roze) 3,2:1)
+     zodat alle tekst op #f0e8e0 minstens 4,5:1 haalt (taupe 4,8:1, roze 4,75:1, ook als knopachtergrond). */
+  --pr2-taupe: #6e635d;
+  --pr2-roze: #c80263;
+  background: #f0e8e0;
+  color: var(--pr2-taupe);
+}
+
+.pr2__binnen {
+  box-sizing: border-box;
+  width: calc(var(--xw) * 900);
+  max-width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--yh) * 28);
+  padding: calc(var(--yh) * 40) calc(var(--xw) * 36);
+}
+
+.pr2__kopblok {
+  max-width: calc(var(--xw) * 620);
+}
+
+.pr2__boven,
+.pr2__kop,
+.pr2__lead,
+.pr2__nr,
+.pr2__stapkop,
+.pr2__staptekst,
+.pr2__actie {
+  margin: 0;
+}
+
+.pr2__boven {
+  margin-bottom: calc(var(--yh) * 10);
+  font-size: calc(var(--fh) * 0.72);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--pr2-roze);
+}
+
+/* A2 (WCAG 1.4.3, akkoord Hendrik 11-12): PR2-boven houdt de ptxt-opmaak, maar in roze,
+   want de ptxt-kleur is gelijk aan de PR2-achtergrond (1:1). Roze op #f0e8e0 = 4,75:1. */
+#PR2 .pr2__boven [data-role="ptxt" i] {
+  color: var(--pr2-roze);
+  -webkit-text-fill-color: var(--pr2-roze);
+}
+
+.pr2__kop {
+  font-size: calc(var(--fh-presentatie) * 1.65);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--pr2-roze);
+}
+
+.pr2__lead {
+  margin-top: calc(var(--yh) * 12);
+  max-width: calc(var(--xw) * 560);
+  font-size: var(--fh);
+  line-height: 1.45;
+  color: var(--pr2-taupe);
+}
+
+.pr2__lijn {
+  width: calc(var(--xw) * 180);
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--pr2-taupe);
+}
+
+.pr2__stappen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--xw) * 16);
+}
+
+.pr2__stap {
+  min-width: 0;
+  padding-left: calc(var(--xw) * 20);
+  border-left: 1px solid var(--pr2-taupe);
+}
+
+.pr2__stap:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.pr2__nr {
+  margin-bottom: calc(var(--yh) * 8);
+  font-size: calc(var(--fh) * 2);
+  line-height: 1;
+  color: var(--pr2-roze);
+}
+
+.pr2__stapkop {
+  margin-bottom: calc(var(--yh) * 6);
+  font-size: calc(var(--fh) * 1.2);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pr2-roze);
+}
+
+.pr2__staptekst {
+  font-size: calc(var(--fh) * 0.92);
+  line-height: 1.4;
+  color: var(--pr2-taupe);
+}
+
+.pr2__knop {
+  display: inline-block;
+  padding: calc(var(--yh) * 12) calc(var(--xw) * 26);
+  background: var(--pr2-roze);
+  color: #f0e8e0;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.pr2__knop:focus-visible {
+  outline: 2px solid var(--pr2-taupe);
+  outline-offset: 3px;
+}
+
+@media (orientation: portrait) {
+  .pr2__stappen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pr2__stap {
+    padding-left: 0;
+    padding-top: calc(var(--yh) * 16);
+    border-left: none;
+    border-top: 1px solid var(--pr2-taupe);
+  }
+
+  .pr2__stap:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+}

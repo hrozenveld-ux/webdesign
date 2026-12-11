@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quora — Vergaderrapport</title>
+  <link rel="stylesheet" href="quorumz-base.css">
+</head>
+<body>
+  <div class="app app--notulen">
+    <header class="topbar">
+      <div class="topbar-left brand">
+        <a class="brand-name" href="quorumz-scherm1-vergaderingen.html">Quora</a>
+        <span class="brand-tag">Vergaderrapport</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-ghost" href="quorumz-scherm2-agenda-discussie.html">← Agenda &amp; discussie</a>
+        <button type="button" class="btn-primary" id="btn-pdf">Download PDF</button>
+      </div>
+    </header>
+
+    <main class="app-main notulen-main" id="notulen-print">
+      <header class="notulen-kop">
+        <h1 class="notulen-titel">Kwartaaloverleg Q2</h1>
+        <dl class="notulen-meta">
+          <div><dt>Vergadering</dt><dd>20260514</dd></div>
+          <div><dt>Voorzitter</dt><dd>H. de Vries</dd></div>
+          <div><dt>Deelnemers</dt><dd>A. Jansen, B. Bakker, C. Smit, D. Peters</dd></div>
+          <div><dt>Status</dt><dd>Concept — vergadering actief</dd></div>
+          <div><dt>Gegenereerd</dt><dd>20260515 14:00</dd></div>
+        </dl>
+        <p class="notulen-intro">
+          Concept vergaderrapport: publieke discussiepunten, besluiten en acties.
+          Privé-items en flits-inhoud zijn niet opgenomen (conform FO §9.1).
+          Na afsluiting door de voorzitter wordt dit de definitieve <strong>Notulen</strong>-PDF (per e-mail). Daarna verdwijnen alle entries van deze vergadering uit de database — geen vergadergeschiedenis in de app.
+        </p>
+      </header>
+
+      <section class="notulen-ap" data-notulen-ap="AP01">
+        <h2 class="notulen-ap-titel">AP01 — Budgetvoorstel subproject X</h2>
+        <p class="notulen-ap-eigenaar">Eigenaar: A. Jansen · Status: actief</p>
+
+        <h3 class="notulen-sub">Discussie (samengevat)</h3>
+        <ul class="notulen-lijst">
+          <li>Leverancier X opnieuw beoordelen voor Q3; budgetimpact ca. € 120k (A. Jansen).</li>
+          <li>Vergelijking met leverancier Y gewenst (B. Bakker).</li>
+          <li>Drie offertes ontvangen; vergelijking bijgevoegd (C. Smit).</li>
+          <li>Concept jaarcijfers Q1 door D. Peters (AP01-A02) — zie bijlage in discussie.</li>
+        </ul>
+
+        <h3 class="notulen-sub">Besluit</h3>
+        <p class="notulen-besluit">Budgetvoorstel subproject X goedgekeurd onder voorbehoud van definitieve offertevergelijking.</p>
+
+        <h3 class="notulen-sub">Acties</h3>
+        <ul class="notulen-acties">
+          <li><strong>AP01-A01</strong> — Offertes opvragen bij 3 leveranciers · A. Jansen · deadline 20260620 · <em>open</em></li>
+          <li><strong>AP01-A02</strong> — Jaarcijfers Q1 aanleveren · D. Peters · deadline 20260615 · <em>open</em></li>
+        </ul>
+      </section>
+
+      <section class="notulen-ap" data-notulen-ap="AP02">
+        <h2 class="notulen-ap-titel">AP02 — Personeelsplanning Q3</h2>
+        <p class="notulen-ap-eigenaar">Eigenaar: B. Bakker · Status: actief</p>
+        <h3 class="notulen-sub">Discussie (samengevat)</h3>
+        <ul class="notulen-lijst">
+          <li>Vakantieblokkades in juni vastleggen (B. Bakker).</li>
+        </ul>
+        <h3 class="notulen-sub">Acties</h3>
+        <ul class="notulen-acties">
+          <li><strong>AP02-A01</strong> — Rooster opstellen voor juli · C. Smit · deadline 20260630 · <em>in uitvoering</em></li>
+        </ul>
+      </section>
+
+      <section class="notulen-ap" data-notulen-ap="AP03">
+        <h2 class="notulen-ap-titel">AP03 — Communicatiestrategie extern</h2>
+        <p class="notulen-ap-eigenaar">Geen eigenaar · Status: open</p>
+        <p class="notulen-leeg">Nog geen publieke input of besluit.</p>
+      </section>
+
+      <footer class="notulen-slot">
+        <p>Vergadering nog niet afgesloten. Na afsluiting: definitieve Notulen (PDF) per e-mail; daarna verwijdering van alle vergaderdata in Quora. Archief op eigen netwerk van de organisatie.</p>
+      </footer>
+    </main>
+
+    <p class="demo-note">
+      Concept vergaderrapport (PDF-export mock).
+      <a href="quorumz-scherm2-agenda-discussie.html">Terug naar discussie</a>
+    </p>
+  </div>
+
+  <script src="quorumz-queue.js"></script>
+  <script src="quorumz-notulen.js"></script>
+  <script>
+    document.getElementById('btn-pdf').addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>

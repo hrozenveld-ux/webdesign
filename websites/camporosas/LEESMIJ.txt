@@ -1,0 +1,178 @@
+Backbone — blanco site-skelet
+=============================
+
+
+php opstarten: php -S localhost:8080
+
+
+
+Vervang blok:
+
+<!-- @examples-inject-start -->
+… alles wat hier staat …
+<!-- @examples-inject-end -->
+
+
+Hier staan je echte sites. Per klant of project één map. Elke map is een
+zelfstandige webroot: wat je online zet, moet hierin compleet zitten.
+
+
+Nieuw project
+-------------
+  cd methodiek/websites
+  cp -a ../backbone <naam>
+  # Bestaande site herstarten (voorbeeld Campo Rosas):
+  #   mv camporosas camporosas_oud && cp -a ../backbone camporosas
+
+Bewerk alleen websites/<naam>/ (niet backbone/).
+
+Optioneel na kopie
+------------------
+  Geen winkel of galerij? Verwijder webshop/ en/of galerij/
+  (plus bijbehorende HTML/menulinks). i18n/ blijft staan.
+
+Startpagina
+-----------
+  index.php     home (backbone-skelet; mag HTML zijn tot je PHP nodig hebt)
+  .htaccess     DirectoryIndex index.php index.html
+
+De werkplaats-demo staat in methodiek/index.html — dat is géén klantsite.
+Gridshell-referentie blijft die demo; jouw home staat in mijnsite/index.php.
+Menulink home: index.php of / (niet index.html).
+
+examples.html → Naar site past @examples-inject / @examples-css in index.php.
+
+
+CAM + hero (examples)
+---------------------
+Backbone bevat al cam.js, cat-config, hero.js en podium-rows.json.
+
+  - @examples-inject-start … end   ← markup (template + secties) via Naar site
+  - @examples-inject-end
+  - <div class="geen-leeg" data-podium-hero> …  ← vaste hero; examples laat dit met rust
+
+Workflow nieuwe site:
+  1. cd methodiek/websites && cp -a ../backbone mijnsite
+     (niet over een bestaande site heen kopiëren)
+  2. Hero-beelden: data-podium-hero-beelden of examples → multimedia
+  3. examples.html → website mijnsite → **logobalk + menubalk gelaagd**
+     → modus **Toevoegen** → Naar site
+     Logo/naam: velden Logo (menu) + Naam (uit multimedia/menu)
+  4. Extra rijen (stapel, collectie): opnieuw **Toevoegen**
+     Examples maakt daar **`.sectie` (s2, s3, …)** van — eigen menukopie,
+     rijst uit de rij-achtergrond. CSS/inits worden samengevoegd.
+     Footer blijft een voetrij (geen CAM-sectie).
+  5. Hero blijft buiten @examples-inject-end; eerste scherm = beeldvullend
+     + menu overlay; volgende podiumrij = nieuwe sectie met rijzen
+
+Kop-menu (menubalk--1, niet CAM)
+--------------------------------
+Standaard: **HOME** + **INFO**. Op telefoon: logo/naam links, hamburger rechts.
+Optionele modules **WEBSHOP** en **GALERIJ** staan links van de hamburger (niet in het paneel).
+examples.html → **Menubalk 1** → Naar site zet markup + `initMenubalk()`.
+`scripts/menubalk.js` zit in backbone; CSS in `standaard.css`.
+
+Zie backbone/modules.md voor bestandslijst.
+
+
+i18n (HTML-authoring + taal-JSON)
+---------------------------------
+  Bestanden (per module, in i18n/):
+    home.nl.html / home.en.html / home.template.html
+    galerij.*.html · webshop.*.html   (zelfde patroon)
+  INFO = menupaneel op home — géén aparte pagina/sheet.
+
+  Workflow:
+    Open backbone/i18n/home.nl.html (of andere module/taal)
+    → kies website → laadt slots uit site-markup + JSON
+    → Export schrijft websites/<site>/i18n/<module>.<lang>.json
+      (+ merge text.<lang>.json) en patcht id / data-tekst-for
+
+  Kolommen: Tekst-Id | Data-Role (select, default txt) | Tekst-Uitvoer (textarea)
+  Tekst-Id-prefix (locatie):
+    MN-     menu
+    PR#-    podiumrij (PR1-…, PR2-…) — site-breed doornummeren
+            (ook over INFO-secties; bv. landing PR1–PR4, INFO PR5–PR7)
+    FT-     footer
+  Markup: div.tekst-div met id="<Tekst-Id>" of data-tekst-for="<Tekst-Id>"
+          (span alleen voor inline in een zin).
+
+  Runtime-JSON: i18n/<module>.<lang>.json + i18n/text.<lang>.json
+  Shape: { "<Tekst-Id>": { "role": "kop|sub|txt|…", "text": "…" } }
+
+  Runtime: scripts/i18n-apply.js (app.js → initI18n)
+  Authoring: scripts/i18n-text.js + scripts/i18n-export.php (php -S in methodiek/).
+  Sheet-CSS blijft methodiek/scripts/i18n-text.css.
+
+
+Lettertypen (per site) + illustrator-catalogus
+---------------------------------------------
+  bron: backbone/multimedia/fonts/  →  websites/<naam>/multimedia/fonts/
+  (meekopiëren bij `cp -a ../backbone <naam>`; .ttf/.otf/.woff(2))
+
+  Illustrator (illustrator.html → #website):
+    1. websites/<site>/multimedia/fonts/manifest.json  (optioneel)
+    2. scan via illustrator-fonts-catalog.php?site=<id>
+    3. alleen als die map leeg/ontbreekt: fallback methodiek/fonts/
+       (fonts/manifest.json + fonts/catalog.php)
+
+  @font-face / font-role preview-URL’s → multimedia/fonts/ van de gekozen site.
+
+
+Autonoom
+--------
+De server kent geen methodiek/. Alles wat de bezoeker nodig heeft:
+
+  - HTML, scripts/, multimedia/ (incl. fonts/), webshop/, i18n/ (indien van toepassing)
+  - Relatieve paden binnen de map (bv. scripts/app.js, multimedia/hero1.jpg)
+  - manifest.webmanifest, sw.js, icons/ (PWA — standaard)
+  - app.js start alle modules die op je pagina staan (initSpiegel, initPwa, initI18n, …)
+
+Tijdens bouwen gebruik je ../examples.html en ../scripts/ als bron — kopieer
+naar binnen deze map. Verwijder daarna dev-links en placeholders uit index.php.
+
+
+Ontwikkelen
+-----------
+  cd websites/mijnsite
+  php -S localhost:8080
+
+Sjablonen: ../examples.html — kies website, sjabloon, **Naar site** (kopieert bestanden,
+past index + app.js aan). Vereist php -S in methodiek/. Demo-only sjablonen (iframe): handmatig.
+Registry: ../features.json.
+
+
+app.js
+------
+Kopiëren van menubalk.js (of gallery, parallax, …) is niet genoeg: zet in
+scripts/app.js de bijbehorende import en init-aanroep. Backbone begint met
+initSpiegel() en initPwa() (zie ../PWA.md).
+
+
+Publicatie (dist)
+-----------------
+  cp -a websites/mijnsite ../dist/input/mijnsite
+  cd .. && ./build.sh mijnsite
+
+Online gaat alleen dist/output/mijnsite/ — ook daar geen paden naar methodiek/.
+
+
+Vóór upload — checklist
+-----------------------
+  [ ] Site getest met php -S in websites/<naam>/ (niet vanuit methodiek-root)
+  [ ] Geen ../examples.html of ../methodiek/ in HTML of JS
+  [ ] Dev-tekst uit backbone-kop weg
+  [ ] Alle assets in deze projectmap (incl. i18n/*.json indien meertalig)
+  [ ] app.js compleet voor gebruikte features (initI18n bij taal-JSON)
+  [ ] manifest + iconen op klantnaam; PWA getest op https of localhost
+  [ ] PHP/config alleen wat de live host nodig heeft (zie BUILD.md)
+
+
+Structuur (onder methodiek/)
+----------------------------
+  backbone/       master-skelet (kopiebron)
+  websites/       jouw projecten ← hier werk je
+  examples.html   sjablonen (werkplaats)
+  scripts/        volledige speler (kopiebron)
+  dist/input/     bron voor build
+  dist/output/    upload deze map

@@ -1,0 +1,410 @@
+/* ============================================================
+ * CAM — logobalk + navbalk gelaagd (sticky per sectie, rijzen)
+ * leesbaar: vaste laag + schaduw (niet meer per --rij-bg / --rij-eind)
+ * markup:   .logobalk + .navbalk siblings in .sectie · TYPOGRAFIE.md / MENU-PER-SECTIE.md
+ * nav CAT:  body.cam--cat-nav + cat.css (.menu-glas); hoogte via --cat-nav-fh
+ * gebruikt: mil × --xw optioneel (standaard.css)
+ * ============================================================ */
+
+@property --d {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --k {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --stap: 0.015em;
+  --duur: 1.8s;
+  --duur-kleur: 0.9s;
+  --duur-kleur-vertraging: 0.9s;
+  --duur-weg: 0.8s;
+  --duur-fade: 1.2s;
+  --start: 1s;
+  --vertraging: 0s;
+  --logo-marge-top: 1rem;
+  --logo-h: clamp(3.5rem, 12vw, 5.5rem);
+  --logobalk-h: calc(var(--logo-marge-top) + var(--logo-h));
+  --nav-font: clamp(1.15rem, 3.2vw, 1.85rem);
+  --navbalk-h: calc(var(--nav-font) * 1.25);
+  --menu-vlak: #fff8ee;
+  --menu-laag: rgb(8 10 14 / 0.46);
+  --menu-schaduw: rgb(8 10 14 / 0.78);
+}
+
+.cam--cat-nav {
+  --navbalk-h: calc(var(--xw) * var(--cat-nav-fh, 26) * 1.35);
+}
+
+/* Podium: scroll in .podium__vulling; CAM luistert daarop (cam.js) */
+.podium__vulling:has(> .sectie) {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.podium__vulling:has(> .sectie) > .sectie {
+  min-height: 100%;
+  position: relative;
+  padding-inline: 0;
+  --rij-diepte: color-mix(in srgb, var(--rij-bg, #222) 50%, #000);
+}
+
+/* Vaste hero onder inject (buiten @examples-inject-end) + CAM-secties */
+.podium__vulling:has(> .geen-leeg[data-podium-hero]):has(> .sectie) {
+  position: relative;
+}
+
+.podium__vulling:has(> .geen-leeg[data-podium-hero]):has(> .sectie) > .geen-leeg[data-podium-hero] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  pointer-events: none;
+}
+
+.podium__vulling:has(> .geen-leeg[data-podium-hero]):has(> .sectie--hero-kop) > .sectie--hero-kop {
+  position: relative;
+  z-index: 3;
+  min-height: 100%;
+}
+
+.podium__vulling > .sectie:not(.sectie--hero-kop) {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  background-color: var(--rij-bg, var(--vlak, #fff));
+}
+
+.podium__vulling > .sectie:not(.sectie--hero-kop) > .gridshell,
+.podium__vulling > .sectie:not(.sectie--hero-kop) > .stapel-wrap {
+  min-height: 100%;
+}
+
+.podium__vulling:has(> .sectie--hero-kop) > .geen-footer,
+.podium__vulling:has(> .sectie--hero-kop) > footer {
+  position: relative;
+  z-index: 1;
+  background-color: var(--vlak, #fff);
+}
+
+.sectie--hero-kop {
+  min-height: 100%;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.sectie--hero-kop .inhoud {
+  padding-top: calc(var(--logobalk-h) + var(--navbalk-h) + 2rem);
+}
+
+/* Optionele hero-kopie over de foto (uit examples → Naar site) */
+.sectie--hero-kop .hero-paneel-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-rows: auto 1fr;
+  gap: calc(var(--xw) * 28) calc(var(--xw) * 40);
+  align-content: end;
+  padding:
+    calc(var(--logobalk-h, 0px) + var(--navbalk-h, 0px) + var(--xw) * 36)
+    calc(var(--xw) * 48)
+    calc(var(--xw) * 56);
+  pointer-events: none;
+  color: var(--rij-inhoud, #f5f1ea);
+  text-shadow: 0 calc(var(--yh) * 2) calc(var(--xw) * 14) rgb(8 10 14 / 0.55);
+}
+
+.sectie--hero-kop .hero-tagline {
+  grid-column: 1 / -1;
+  margin: 0;
+  max-width: 36ch;
+  font-size: calc(var(--fh-presentatie, var(--fh)) * 1.15);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sectie--hero-kop .hero-subpaneel {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(var(--fh) * 0.95);
+  line-height: 1.45;
+}
+
+.sectie--hero-kop .hero-subpaneel--links li + li,
+.sectie--hero-kop .hero-subpaneel--rechts p + p {
+  margin-top: calc(var(--fh) * 0.45);
+}
+
+.sectie--hero-kop .hero-subpaneel--rechts p {
+  margin: 0;
+  max-width: 32ch;
+}
+
+@media (max-width: 720px) {
+  .sectie--hero-kop .hero-paneel-stack {
+    grid-template-columns: 1fr;
+    align-content: end;
+    padding-inline: calc(var(--xw) * 28);
+  }
+}
+
+.logobalk {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  height: var(--logobalk-h);
+  isolation: isolate;
+}
+
+.logobalk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--menu-laag) 0%,
+    rgb(8 10 14 / 0.22) 72%,
+    transparent 100%
+  );
+}
+
+.logobalk__binnen {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 0.85rem;
+  height: 100%;
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-right: min(48vw, 26rem);
+}
+
+.logobalk__logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: var(--logo-marge-top);
+  flex: 0 0 auto;
+}
+
+.logobalk__naam {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: visible;
+}
+
+.logobalk__naam .rijz--tekst {
+  font-size: clamp(1.1rem, 3.2vw, 1.85rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.logobalk__naam .rijz--slot {
+  font-size: clamp(1.1rem, 3.2vw, 1.85rem);
+  line-height: 1;
+  overflow: visible;
+  max-width: none;
+}
+
+.logobalk__naam .rijz--beeld img {
+  height: calc(var(--logo-h) * 0.72);
+  max-width: min(48vw, 14rem);
+}
+
+.navbalk {
+  position: sticky;
+  top: calc((var(--logobalk-h) - var(--navbalk-h)) / 2);
+  z-index: 11;
+  width: 100%;
+  height: var(--navbalk-h);
+  margin-top: calc(-0.5 * (var(--logobalk-h) + var(--navbalk-h)));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.navbalk__binnen {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.navbalk ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.6rem;
+  justify-content: flex-end;
+}
+
+.navbalk li {
+  display: flex;
+  align-items: center;
+}
+
+.rijz {
+  display: inline-block;
+  text-decoration: none;
+  opacity: 0;
+  --d: 0;
+  --k: 0;
+  transform: translate(calc(var(--d) * var(--stap) * -7), calc(var(--d) * var(--stap) * -7));
+  transition:
+    --d var(--duur-weg) ease-in,
+    --k var(--duur-weg) ease-in,
+    opacity var(--duur-weg) ease,
+    filter var(--duur-weg) ease;
+  transition-delay: 0s;
+}
+
+.rijz--tekst {
+  font: 900 clamp(1.4rem, 4.5vw, 2.4rem) / 1 system-ui, sans-serif;
+  color: var(--menu-vlak);
+  padding: 0 0.05em 0.15em;
+  text-shadow:
+    0 0 2px var(--menu-schaduw),
+    0 1px 2px var(--menu-schaduw),
+    0 0 12px rgb(8 10 14 / 0.55),
+    calc(var(--d) * var(--stap) * 1) calc(var(--d) * var(--stap) * 1) 0 rgb(0 0 0 / 0.5),
+    calc(var(--d) * var(--stap) * 2) calc(var(--d) * var(--stap) * 2) 0 rgb(0 0 0 / 0.4),
+    calc(var(--d) * var(--stap) * 4) calc(var(--d) * var(--stap) * 4) 0 rgb(0 0 0 / 0.28),
+    calc(var(--d) * var(--stap) * 7) calc(var(--d) * var(--stap) * 7) 0 rgb(0 0 0 / 0.16);
+}
+
+.rijz--slot {
+  filter:
+    drop-shadow(0 1px 2px var(--menu-schaduw))
+    drop-shadow(0 0 10px rgb(8 10 14 / 0.45));
+}
+
+.rijz--beeld {
+  line-height: 0;
+  padding-bottom: 0.15em;
+}
+
+.rijz--beeld img {
+  display: block;
+  height: var(--logo-h);
+  width: auto;
+  max-width: min(40vw, 7rem);
+  object-fit: contain;
+  filter:
+    drop-shadow(0 1px 2px var(--menu-schaduw))
+    drop-shadow(0 0 10px rgb(8 10 14 / 0.45))
+    drop-shadow(calc(var(--d) * var(--stap) * 2) calc(var(--d) * var(--stap) * 2) 0 rgb(0 0 0 / 0.4))
+    drop-shadow(calc(var(--d) * var(--stap) * 5) calc(var(--d) * var(--stap) * 5) 0 rgb(0 0 0 / 0.22));
+}
+
+.navbalk .rijz--tekst {
+  font-size: var(--nav-font);
+  line-height: 1;
+  padding-bottom: 0.05em;
+}
+
+.navbalk .rijz--slot {
+  font-size: var(--nav-font);
+  line-height: 1;
+}
+
+.logobalk.is-up .rijz,
+.navbalk.is-up .rijz {
+  --d: 1;
+  --k: 1;
+  opacity: 1;
+  transition:
+    --d var(--duur) cubic-bezier(0.3, 0.1, 0.2, 1),
+    --k var(--duur-kleur) ease,
+    opacity 0.45s ease-out,
+    filter var(--duur) ease;
+  transition-delay:
+    calc(var(--start) + var(--i) * var(--vertraging)),
+    calc(var(--start) + var(--i) * var(--vertraging) + var(--duur-kleur-vertraging)),
+    calc(var(--start) + var(--i) * var(--vertraging)),
+    calc(var(--start) + var(--i) * var(--vertraging));
+}
+
+.logobalk.fade .rijz,
+.navbalk.fade .rijz {
+  transition: none !important;
+  --d: 1;
+  --k: 1;
+  animation: cam-fade-in var(--duur-fade) ease-in-out both;
+}
+
+@keyframes cam-fade-in {
+  from {
+    opacity: 0.05;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.logobalk.direct .rijz,
+.navbalk.direct .rijz {
+  transition: none !important;
+}
+
+.logobalk.is-up .rijz:hover,
+.navbalk.is-up .rijz:hover,
+.logobalk.is-up .rijz:focus-visible,
+.navbalk.is-up .rijz:focus-visible {
+  --d: 0.6;
+  outline: none;
+  transition-delay: 0s;
+  transition-duration: 0.25s;
+}
+
+.logobalk.is-up .rijz--tekst:focus-visible,
+.navbalk.is-up .rijz--tekst:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logobalk .rijz,
+  .navbalk .rijz,
+  .logobalk.is-up .rijz,
+  .navbalk.is-up .rijz,
+  .logobalk.fade .rijz,
+  .navbalk.fade .rijz {
+    transition: none !important;
+  }
+  .logobalk.fade .rijz,
+  .navbalk.fade .rijz {
+    animation: none;
+  }
+}

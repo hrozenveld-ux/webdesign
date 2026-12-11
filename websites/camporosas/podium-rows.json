@@ -1,0 +1,47 @@
+{
+    "version": 1,
+    "hint": "Campo Rosas: één item per scroll-sectie. id = HTML #id.",
+    "menuLabels": [
+        "Home",
+        "Voor bedrijven"
+    ],
+    "rows": [
+        {
+            "id": "PR1",
+            "label": "Hero",
+            "tabLabel": "Hero",
+            "rijTokens": {
+                "--rij-bg": "#f0e8e0",
+                "--rij-eind": "#81756d",
+                "--rij-inhoud": "#f0e8e0"
+            },
+            "foto": "multimedia/images/hero1.webp",
+            "fotoOverlay": "rgb(240 232 224 / 0.10)",
+            "defaults": {
+                "edgeColor": "#f0e8e0",
+                "edgeLight": "#ffffff",
+                "edgeOpacity": 0.6,
+                "fillColor": "#ffffff",
+                "fillOpacity": 0.15,
+                "glowColor": "#81756d"
+            }
+        },
+        {
+            "id": "PR2",
+            "label": "Voor bedrijven",
+            "tabLabel": "Bedrijven",
+            "rijTokens": {
+                "--rij-bg": "#f0e8e0",
+                "--rij-eind": "#fa027c",
+                "--rij-inhoud": "#81756d"
+            },
+            "foto": null,
+            "fotoOverlay": null,
+            "defaults": {
+                "edgeColor": "#fa027c",
+                "edgeOpacity": 0.7,
+                "glowColor": "#fa027c"
+            }
+        }
+    ]
+}

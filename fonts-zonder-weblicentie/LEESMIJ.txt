@@ -1,0 +1,12 @@
+Lettertypen ZONDER (aangetoonde) weblicentie — 11-12-2026, juridische check.
+
+Deze map staat buiten de websites en wordt nooit gepubliceerd. De illustrator toont ze in de
+lettertypelijst met "(alleen proef)", zodat je ermee kunt blijven experimenteren.
+De overzet naar een site weigert ze: een site laadt alleen fonts uit zijn eigen multimedia/fonts/.
+
+Wil je er een echt gebruiken? Koop de licentie voor webgebruik (webfont / commercial / desktop+web),
+zet het bestand in websites/<site>/multimedia/fonts/ en noteer het in LICENTIE.txt daar.
+
+Waarom hier: "personal use only" / "demo" / "all rights reserved" zonder licentiebewijs, of
+Microsoft-fonts (Calibri, Georgia) die je niet zelf op een webserver mag zetten.
+Herkomst: websites/camporosas/multimedia/fonts, backbone/multimedia/fonts, modules/webshop/webshop/partners.

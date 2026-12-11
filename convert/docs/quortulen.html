@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quorvm Notulen</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --sw: 100vw;
+    --sh: 100vh;
+    --fh: calc(var(--sh) * 0.014);
+    --xy: calc(var(--sw) * 0.001);
+    --blauw:      #1F4E79;
+    --midblauw:   #2E75B6;
+    --lichtblauw: #D6E4F0;
+    --grijs:      #F2F2F2;
+    --donker:     #1A1A1A;
+    --mid:        #404040;
+    --licht:      #888888;
+    --wit:        #FFFFFF;
+    --lijn:       #CCCCCC;
+    --dubbel:     #1F4E79;
+  }
+  * {
+      box-sizing: inherit;
+      margin: inherit;
+      padding: inherit;
+    }
+  html, body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: calc(var(--fh) * 1);
+    color: var(--donker);
+    background: var(--wit);
+    width: 100vw;
+  }
+  .fnt-mblue {
+    font-size: calc(var(--fh) * 1.5);
+    font-weight: 700;
+    color: var(--midblauw);
+  }
+  .fnt-dblue {
+    font-size: calc(var(--fh) * 1.5);
+    font-weight: 900;
+    color: var(--blauw);
+  }
+  .fnt-blue {
+    font-size: calc(var(--fh) * 1.2);
+    font-weight: 600;
+    color: var(--blauw);
+  }
+  .fnt-lblue {
+    font-size: calc(var(--fh) * 1);
+    font-weight: 500;
+    color: var(--midblauw);
+  }
+  .fnt-fat {
+   font-weight: 900;
+  }
+  a {
+   text-decoration: none;
+   text-align: left;
+  }
+  .legenda {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: calc(var(--fh) * 0.88);
+    color: var(--licht);
+    margin: calc(var(--xy) * 5) calc(var(--xy) * 20) calc(var(--xy) * 5) calc(var(--xy) * 20);
+  }
+  .sectietitel {
+    font-size: calc(var(--fh) * 1.25);
+    font-weight: 500;
+    color: var(--midblauw);
+    margin: calc(var(--xy) * 20) calc(var(--xy) * 40) calc(var(--xy) * 8) calc(var(--xy) * 20);
+    border-top: 2px solid var(--blauw);
+    border-bottom: 2px solid var(--blauw);
+  }
+  .vergadering {
+   display: grid;
+   grid-template-columns: calc(var(--xy) * 80) auto ;
+   margin-left: calc(var(--xy) * 10);
+   width: calc(var(--xy) * 960);
+  }
+  .center {
+   text-align: center;
+  }
+
+  .agenda {
+   display: grid;
+   grid-template-columns: calc(var(--xy) * 54) calc(var(--xy) * 30) calc(var(--xy) * 80) auto ;
+   border: 0px solid black;
+   margin-left: calc(var(--xy) * 10);
+   width: calc(var(--xy) * 960);
+  }
+
+  .agendapunt {
+    vertical-align: middle;
+  }
+  .actiepunt {
+   vertical-align: middle;
+   padding: 0px 0px 0px 15px;
+  }
+  .verslag {
+   display: grid;
+   grid-template-columns: calc(var(--xy) * 84) calc(var(--xy) * 80) auto ;
+   border: 0px solid black;
+   margin-left: calc(var(--xy) * 10);
+   width: calc(var(--xy) * 960);
+  }
+ .verslagactie {
+   vertical-align: middle;
+   text-align: left;
+   color: var(--midblauw);
+   font-weight: 500;
+   padding: 0px 0px 0px 15px;
+  }
+ .verslagitem {
+    vertical-align: middle;
+    text-align: left;
+    padding: 0px 0px 0px 30px;
+  }
+  .besluit {
+   font-weight: 500;
+  }
+
+  </style>
+</head>
+<body>
+
+<div class="vergadering">
+  <div class="fnt-mblue">20260514</div>
+  <div class="fnt-dblue">Kwartaaloverleg Q2</div>
+  <div class="">Voorzitter</div>
+  <div class="fnt-fat">H. de Vries</div>
+  <div class="">Deelnemers</div>
+  <div class="">A. Jansen, B. Bakker, C. Smit, D. Peters</div>
+</div>
+
+<div class="sectietitel">AGENDA</div>
+
+<div class="agenda">
+  <div class="agendapunt fnt-blue">AP01</div>
+  <div class="agendapunt center">1</div>
+  <div class="agendapunt">A. Jansen</div>
+  <div class="agendapunt"><a href="#AP01">Budgetvoorstel subproject X</a></div>
+
+  <div class="actiepunt fnt-lblue">AP01-A01</div>
+  <div class="agendapunt center">1</div>
+  <div class="agendapunt">A. Jansen</div>
+  <div class="agendapunt"><a href="#AP01-A01">Offertes opvragen bij 3 leveranciers</a></div>
+
+  <div class="actiepunt fnt-lblue">AP01-A02</div>
+  <div class="agendapunt center">0</div>
+  <div class="agendapunt">D. Peters</div>
+  <div class="agendapunt"><a href="#AP01-A02">Jaarcijfers Q1 aanleveren</a></div>
+
+  <div class="agendapunt fnt-blue">AP02</div>
+  <div class="agendapunt center">1</div>
+  <div class="agendapunt">B. Bakker</div>
+  <div class="agendapunt"><a href="#AP02">Personeelsplanning Q3</a></div>
+
+  <div class="actiepunt fnt-lblue">AP02-A01</div>
+  <div class="agendapunt center">1</div>
+  <div class="agendapunt">C. Smit</div>
+  <div class="agendapunt"><a href="#AP02-A01">Rooster opstellen voor juli</a></div>
+
+  <div class="agendapunt fnt-blue">AP03</div>
+  <div class="agendapunt center">0</div>
+  <div class="agendapunt">--</div>
+  <div class="agendapunt"><a href="#AP03">Communicatiestrategie extern</a></div>
+
+</div>
+
+
+<div class="legenda">0 = open &nbsp;&nbsp; 1 = actief &nbsp;&nbsp; 2 = gesloten</div>
+
+<div class="sectietitel">VERGADERVERSLAG</div>
+
+<div class="verslag fnt-blue">
+  <div id="AP01" class="agendapunt">AP01</div>
+  <div class="agendapunt"></div>
+  <div class="agendapunt">Budgetvoorstel subproject X</div>
+</div>
+<div class="verslag">
+  <div class="verslagitem">20260514 14:00</div>
+  <div class="agendapunt">A. Jansen</div>
+  <div class="agendapunt">Discussie-item 1</div>
+</div>
+<div id="AP01-A01" class="verslag fnt-lblue">
+  <div class="verslagactie">AP01-A01</div>
+  <div class="agendapunt"></div>
+  <div class="agendapunt">Offertes opvragen bij 3 leveranciers</div>
+</div>
+<div class="verslag">
+  <div class="verslagitem">20260514 14:30</div>
+  <div class="agendapunt">A. Jansen</div>
+  <div class="agendapunt">Discussie-item 2</div>
+</div>
+<div class="verslag">
+  <div class="verslagitem">20260514 14:35</div>
+  <div class="agendapunt fnt-lblue">Ext. overleg</div>
+  <div class="agendapunt">Telefonisch contact met H. Rozenveld. Uitkomst: ...</div>
+</div>
+<div class="verslag">
+  <div class="verslagitem">20260514 14:45</div>
+  <div class="agendapunt besluit">BESLUIT</div>
+  <div class="agendapunt">Beslissing</div>
+</div>
+<div id="AP02" class="verslag fnt-blue">
+  <div class="agendapunt">AP02</div>
+  <div class="agendapunt"></div>
+  <div class="agendapunt">Personeelsplanning Q3</div>
+</div>
+
+<div class="sectietitel">EINDE VERGADERING</div>
+
+<div class="verslag">
+  <div class="verslagitem">20260514 14:30</div>
+  <div class="agendapunt">H. de Vries</div>
+  <div class="agendapunt">Conclusie</div>
+</div>

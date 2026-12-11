@@ -1,0 +1,8 @@
+Data-mappen per site (ontwikkeling) — NIET publiceren als onderdeel van de webroot.
+  data/<site>/galerij/items.json        galerijbron (beheer)
+  data/<site>/webshop/*.sqlite          catalogus/voorraad
+  data/<site>/webshop/bestellingen/     bestellingen (persoonsgegevens!)
+  data/<site>/webshop/config.php        Mollie-sleutel (zie modules/webshop/webshop/php/config.voorbeeld.php)
+  data/<site>/modules.json              registratie van geadopteerde modules
+Op de server: <klant>/data/ naast public_html (of omgevingsvariabele SITE_DATA_DIR).
+Zie scripts/data-pad.php.

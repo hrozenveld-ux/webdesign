@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quora — Voorstellen</title>
+  <link rel="stylesheet" href="quorumz-base.css">
+</head>
+<body>
+  <div class="app app--scherm3">
+    <header class="topbar">
+      <div class="topbar-left brand">
+        <a class="brand-name" href="quorumz-scherm1-vergaderingen.html">Quora</a>
+        <select class="meeting-select" aria-label="Vergadering">
+          <option selected>20260514 — Kwartaaloverleg Q2</option>
+          <option>20260602 — Projectcommissie subproject X</option>
+        </select>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-ghost" href="quorumz-scherm2-agenda-discussie.html">← Agenda &amp; discussie</a>
+        <a class="btn-ghost" href="quorumz-scherm1-vergaderingen.html">Vergaderingen</a>
+      </div>
+    </header>
+
+    <div class="app-toast" id="queue-toast" hidden role="status"></div>
+
+    <div class="app-main">
+      <h1 class="sectietitel sectietitel--first">VOORSTELLEN</h1>
+      <p class="page-intro">
+        Centrale wachtrij voor actiepunt- en tekstvoorstellen. Actiepunten worden APxx-Ayy; tekstvoorstellen worden een gewoon discussie-item (zoals + Item). Bij afwijzing alleen e-mail naar de indiener.
+      </p>
+
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Filter voorstellen">
+          <button type="button" class="filter is-active" data-queue-filter="deze" role="tab" aria-selected="true">Deze vergadering</button>
+          <button type="button" class="filter" data-queue-filter="alle" role="tab" aria-selected="false">Alle vergaderingen</button>
+          <button type="button" class="filter" data-queue-filter="actiepunt" role="tab" aria-selected="false">Actiepunten</button>
+          <button type="button" class="filter" data-queue-filter="voorstel" role="tab" aria-selected="false">Tekst / verslag</button>
+        </div>
+        <span class="count" id="queue-count">2 open</span>
+      </div>
+
+      <div class="queue-layout">
+        <ul class="queue-list" id="queue-list" aria-label="Open voorstellen"></ul>
+        <aside class="queue-detail" id="queue-detail" aria-live="polite"></aside>
+      </div>
+
+      <p class="demo-note">
+        Scherm 3 — voorstellen-wachtrij. Terug:
+        <a href="quorumz-scherm2-agenda-discussie.html">Agenda &amp; discussie</a> ·
+        <a href="quorumz-notulen.html">Vergaderrapport</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="quorumz-queue.js"></script>
+  <script src="quorumz-scherm3.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* ============================================================
+ * illustrator-modules — paneel rechts bij een gekozen module (Galerij, Webshop, …)
+ * schaal: --xw / --fh (zie ai/docs/css-methodiek.txt)
+ * ============================================================ */
+
+.illustrator-module {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 8);
+  padding: calc(var(--xw) * 14);
+  border: var(--rd, 1px) solid var(--lijn);
+  border-radius: calc(var(--xw) * 6);
+  background: #fff;
+  color: var(--tekst);
+  font-size: calc(var(--fh) * 0.8);
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.illustrator-module[hidden],
+.illustrator-module [hidden] {
+  display: none !important;
+}
+
+.illustrator-module__titel {
+  margin: 0;
+  font-size: calc(var(--fh) * 1.05);
+  font-weight: 700;
+}
+
+.illustrator-module__omschrijving,
+.illustrator-module__systeem,
+.illustrator-module__status,
+.illustrator-module__meld,
+.illustrator-module__vraag-tekst {
+  margin: 0;
+}
+
+.illustrator-module__systeem {
+  font-size: calc(var(--fh) * 0.7);
+  opacity: 0.7;
+}
+
+.illustrator-module__status {
+  font-weight: 600;
+}
+
+.illustrator-module__lijst {
+  margin: 0;
+  padding-left: calc(var(--xw) * 18);
+  font-family: ui-monospace, monospace;
+  font-size: calc(var(--fh) * 0.7);
+}
+
+.illustrator-module__knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 8);
+}
+
+.illustrator-module__knop {
+  margin: 0;
+  padding: calc(var(--fh) * 0.3) calc(var(--xw) * 16);
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--xw) * 6);
+  background: #fff;
+  color: var(--tekst);
+  cursor: pointer;
+}
+
+.illustrator-module__knop:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.illustrator-module__knop:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.illustrator-module__knop--verwijderen:not(:disabled),
+.illustrator-module__knop--ja {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+.illustrator-module__vraag {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 6);
+  padding: calc(var(--xw) * 10);
+  border-radius: calc(var(--xw) * 6);
+  background: #fef3c7;
+}
+
+.illustrator-module__meld--fout {
+  color: #b91c1c;
+}

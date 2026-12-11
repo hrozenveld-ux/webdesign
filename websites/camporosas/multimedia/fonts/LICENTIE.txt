@@ -1,0 +1,46 @@
+Lettertypen in deze map worden gepubliceerd: alles hier moet een licentie hebben die webgebruik toestaat.
+Bijgewerkt 11-12-2026 (juridische check). Fonts zonder weblicentie staan in WebDesign/fonts-zonder-weblicentie/
+(alleen lokaal proberen in de illustrator; de overzet weigert ze).
+
+Nieuw lettertype? Zet het hier alleen neer als je de licentie kent, en vul deze lijst aan
+(bron, licentie, en bij een gekochte licentie: waar de factuur staat).
+
+Andika-Regular.woff2
+    Andika Regular — SIL International. SIL OFL 1.1 (OFL-Andika.txt). Vervangt Wence (geen weblicentie). Ingekort tot Latijnse tekens, woff2.
+Anita semi square.ttf
+    Anita semi-square — Gustavo Paz L. (http://terran-21.deviantart.com/). Creative Commons BY-SA 4.0. NAAMSVERMELDING VERPLICHT (staat in de colofon/footer).
+Carlito-Bold.woff2
+    Carlito Bold — idem.
+Carlito-Regular.woff2
+    Carlito Regular — tyPoland Łukasz Dziedzic. SIL OFL 1.1 (OFL-Carlito.txt). Vrije vervanger van Calibri met dezelfde maten. Ingekort tot Latijnse tekens, woff2.
+ExpletusSans-Italic-VariableFont_wght.ttf
+    Expletus Sans Italic — Designtown. SIL Open Font License 1.1 (Google Fonts).
+ExpletusSans-VariableFont_wght.ttf
+    Expletus Sans — Designtown. SIL Open Font License 1.1 (Google Fonts).
+FoglihtenNo03.otf
+    Foglihten No03 — gluk (glukfonts.pl). SIL Open Font License 1.1.
+
+# Anita-alternatieven (11-12-2026, om te bekijken in de illustrator; Google Fonts-repository)
+Aldrich-Regular.ttf
+    Aldrich — Matthew Desmond (MADType). SIL OFL 1.1 (OFL-Aldrich.txt). Alternatief voor Anita semi-square (meest gelijkend).
+Tomorrow-Regular.ttf
+    Tomorrow Regular — Tony de Marco & Monica Rizzolli. SIL OFL 1.1 (OFL-Tomorrow.txt). Anita-alternatief.
+Tomorrow-Medium.ttf
+    Tomorrow Medium — idem. Anita-alternatief (dikte het dichtst bij Anita).
+Tomorrow-SemiBold.ttf
+    Tomorrow SemiBold — idem.
+Quantico-Regular.ttf
+    Quantico Regular — Matthew Desmond (MADType). SIL OFL 1.1 (OFL-Quantico.txt). Anita-alternatief.
+Quantico-Bold.ttf
+    Quantico Bold — idem.
+ChakraPetch-SemiBold.ttf
+    Chakra Petch SemiBold — Cadson Demak. SIL OFL 1.1 (OFL-ChakraPetch.txt). Anita-alternatief.
+Electrolize-Regular.ttf
+    Electrolize — Cyreal. SIL OFL 1.1 (OFL-Electrolize.txt). Anita-alternatief (lichter).
+
+Anita NL semi square.ttf
+    Anita NL Semi-square — aangepaste versie (11-12-2026) van Anita semi-square door Gustavo Paz L.
+    Toegevoegd, opgebouwd uit tekens van het origineel: à â ä ã è ê ë ì î ï ò ô ö õ ù û (+ hoofdletters), ı, ‘ ’ – — …
+    Licentie: CC BY-SA 4.0 (verplicht, ShareAlike): het aangepaste font valt onder dezelfde licentie;
+    naamsvermelding van Gustavo Paz L. blijft verplicht, met de vermelding dat het font is aangepast.
+    Het origineel (Anita semi square.ttf) blijft ongewijzigd naast deze versie staan. Bouwscript: tools/eenmalig/anita-nl-bouw.py

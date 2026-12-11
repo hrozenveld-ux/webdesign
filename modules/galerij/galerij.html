@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Galerij</title>
+    <link rel="stylesheet" href="scripts/standaard.css?v=1" />
+    <link rel="stylesheet" href="galerij/galerij.css?v=1" />
+  </head>
+  <body>
+    <div class="podium">
+      <div></div>
+      <div class="podium__midden">
+        <div></div>
+        <main class="podium__vulling">
+          <div class="gridshell gridshell--g01">
+            <header class="cel cel--span kop-cel">
+              <div class="kop-cel__links">
+                <a class="kop-icoon" href="index.php" aria-label="Home">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 11.5 12 4l8 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M7 10.5V20h10v-9.5" fill="none" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                </a>
+                <div class="kop-cel__tekst">
+                  <h1 data-galerij-titel>Galerij</h1>
+                </div>
+              </div>
+              <a class="kop-icoon" href="galerij/beheer.html" aria-label="Beheer" title="Beheer (lokaal)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2" />
+                  <path d="M19.4 15a7.9 7.9 0 0 0 .1-1 7.9 7.9 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a8 8 0 0 0-1.7-1L15 3h-4l-.3 2.5a8 8 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.5a7.9 7.9 0 0 0-.1 1 7.9 7.9 0 0 0 .1 1l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 1.7 1L11 21h4l.3-2.5a8 8 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5z" fill="none" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </a>
+            </header>
+            <div class="cel cel--span kolom kolom--gallery gallery-kolom">
+              <div class="gallery-kolom__lijst">
+                <div
+                  class="gallery"
+                  role="group"
+                  data-module="galerij"
+                  data-hoogte="beeld"
+                  data-info="onder"
+                  aria-label="Galerij"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="overlay galerij-overlay" data-galerij-overlay hidden>
+            <button type="button" class="overlay__dim" data-galerij-dim aria-label="Sluiten"></button>
+            <div class="overlay__blad" data-galerij-blad></div>
+          </div>
+        </main>
+        <div></div>
+      </div>
+      <div></div>
+    </div>
+    <script type="module" src="galerij/galerij.js"></script>
+  </body>
+</html>

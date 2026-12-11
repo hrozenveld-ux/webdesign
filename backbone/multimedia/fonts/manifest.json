@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "hint": "Illustrator leest eerst websites/<site>/multimedia/fonts/ (+ manifest). Deze methodiek/fonts/ is fallback + font-generator. catalog.php scant deze map.",
+  "fonts": [
+    {
+      "id": "anita-semi-square",
+      "label": "Anita semi square",
+      "family": "LabAnitasemisquare",
+      "file": "Anita semi square.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "anita-nl-semi-square",
+      "label": "Anita NL semi square",
+      "family": "LabAnitanlsemisquare",
+      "file": "Anita NL semi square.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "aldrich-regular",
+      "label": "Aldrich Regular",
+      "family": "LabAldrichregular",
+      "file": "Aldrich-Regular.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "tomorrow-regular",
+      "label": "Tomorrow Regular",
+      "family": "LabTomorrowregular",
+      "file": "Tomorrow-Regular.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "tomorrow-medium",
+      "label": "Tomorrow Medium",
+      "family": "LabTomorrowmedium",
+      "file": "Tomorrow-Medium.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "tomorrow-semibold",
+      "label": "Tomorrow SemiBold",
+      "family": "LabTomorrowsemibold",
+      "file": "Tomorrow-SemiBold.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "quantico-regular",
+      "label": "Quantico Regular",
+      "family": "LabQuanticoregular",
+      "file": "Quantico-Regular.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "quantico-bold",
+      "label": "Quantico Bold",
+      "family": "LabQuanticobold",
+      "file": "Quantico-Bold.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "chakrapetch-semibold",
+      "label": "ChakraPetch SemiBold",
+      "family": "LabChakrapetchsemibold",
+      "file": "ChakraPetch-SemiBold.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "electrolize-regular",
+      "label": "Electrolize Regular",
+      "family": "LabElectrolizeregular",
+      "file": "Electrolize-Regular.ttf",
+      "weight": 400,
+      "style": "normal"
+    }
+  ]
+}

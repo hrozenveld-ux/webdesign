@@ -1,0 +1,3 @@
+Optioneel per item een submap, bv. items/werk-01/cover.jpg
+Zet in data/items.json: "beeld": "galerij/items/werk-01/cover.jpg"
+Zonder beeld: alleen hue (kleurvlak) in de tegelwand.

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharon Flowers — lettertype-voorbeelden (gold)</title>
+  <style>
+    @font-face {
+      font-family: 'Anoxic Light';
+      src: url('fonts/Anoxic-Light.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Ibiza Crystal';
+      src: url('fonts/Ibiza Crystal Personal Use.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+        --sw: 100dvw;
+        --sh: 100dvh;
+        --xw: calc(var(--sw) * 0.001);
+        --yh: calc(var(--sh) * 0.001);
+        --fh: calc(var(--sh) * 0.024 * var(--ui-scale));
+        --ui-scale: 1;
+        --btn-h-factor: 1;
+        --control-h: calc(var(--fh) * 2.75 * var(--btn-h-factor));
+    }
+
+    .container {
+        display: grid;
+        width: 100%;
+        grid-template-rows: auto auto;
+        background-color: transparent;
+        padding: 0px;
+        margin: 0px;
+    }
+
+    .gold__bg {
+      position: absolute;
+      inset: 0;
+      background-color: #5c4a38;
+      background-image: url('fonts/gold.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .platina__bg {
+      position: absolute;
+      inset: 0;
+      background-color: #5c4a38;
+      background-image: url('fonts/platina.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    </style>
+</head>
+<body data-plate="gold">
+
+  <div class="toolbar" role="group" aria-label="Achtergrondplaat">
+    <button type="button" class="is-active" data-plate="gold">Gold</button>
+    <button type="button" data-plate="platina">Platina</button>
+  </div>
+
+  <div class="grid" id="samples">
+    <article class="sample sample--favorite sample--combo">
+      <span class="sample__label">Sharon Flowers lockup<span class="sample__effect">Ibiza + Anoxic</span></span>
+      <div class="sample__frame">
+        <div class="sample__bg" aria-hidden="true"></div>
+        <div class="sample__copy">
+          <div class="sample__anchor sample__anchor--title">
+            <div class="sample__fit sample__fit--title">
+              <p class="sample__line sample__line--single sample__line--ibiza" data-base-ls="0.08">SHARON FLOWERS</p>
+            </div>
+          </div>
+          <div class="sample__anchor sample__anchor--tagline">
+            <div class="sample__fit sample__fit--tagline">
+              <p class="sample__line sample__line--multi sample__line--anoxic" data-base-ls="0.01" data-max-lines="3">MET LIEFDE VOOR SFEER IN HUIS</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

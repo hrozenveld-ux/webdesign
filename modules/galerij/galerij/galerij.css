@@ -1,0 +1,118 @@
+/* galerij-module — detail + beheer (schaal via --xw / --fh) */
+
+.galerij-detail__titel {
+  margin: calc(var(--fh) * 0.5) 0 calc(var(--fh) * 0.25);
+  font-size: calc(var(--fh-presentatie, var(--fh)) * 1.1);
+}
+
+.galerij-detail__regel {
+  margin: 0 0 calc(var(--fh) * 0.4);
+  color: var(--tekst-zacht);
+  font-size: calc(var(--fh) * 0.85);
+}
+
+.galerij-detail__tekst {
+  margin: 0 0 calc(var(--fh) * 0.6);
+  font-size: calc(var(--fh) * 0.9);
+  line-height: 1.45;
+  max-width: calc(var(--xw) * 560);
+}
+
+.galerij-detail__beeld {
+  display: block;
+  max-width: 100%;
+  border-radius: calc(var(--xw) * 6);
+  margin-bottom: calc(var(--fh) * 0.4);
+}
+
+.galerij-detail__sluit {
+  margin-top: calc(var(--fh) * 0.5);
+  padding: calc(var(--fh) * 0.35) calc(var(--xw) * 14);
+  font-size: calc(var(--fh) * 0.85);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--xw) * 6);
+  background: #fff;
+  cursor: pointer;
+}
+
+.galerij-beheer {
+  padding: calc(var(--xw) * 12) var(--cel-pad) calc(var(--xw) * 24);
+  max-width: calc(var(--xw) * 720);
+  margin: 0 auto;
+}
+
+.galerij-beheer__kop h1 {
+  margin: 0 0 calc(var(--fh) * 0.35);
+  font-size: calc(var(--fh-presentatie, var(--fh)) * 1.15);
+}
+
+.galerij-beheer__kop p {
+  margin: 0 0 calc(var(--fh) * 0.3);
+  font-size: calc(var(--fh) * 0.82);
+  color: var(--tekst-zacht);
+}
+
+.galerij-beheer__form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fh) * 0.45);
+  margin: calc(var(--fh) * 0.8) 0;
+}
+
+.galerij-beheer__form label {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fh) * 0.2);
+  font-size: calc(var(--fh) * 0.82);
+  font-weight: 600;
+}
+
+.galerij-beheer__form input,
+.galerij-beheer__form textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: calc(var(--fh) * 0.3) calc(var(--xw) * 8);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--xw) * 4);
+}
+
+.galerij-beheer__form button[type="submit"] {
+  align-self: flex-start;
+  padding: calc(var(--fh) * 0.35) calc(var(--xw) * 16);
+  font-weight: 600;
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--xw) * 6);
+  cursor: pointer;
+}
+
+.galerij-beheer__status {
+  min-height: calc(var(--fh) * 1.2);
+  font-size: calc(var(--fh) * 0.85);
+  color: var(--tekst-zacht);
+}
+
+.galerij-beheer__lijst {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.galerij-beheer__rij {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--xw) * 12);
+  padding: calc(var(--fh) * 0.35) 0;
+  border-bottom: 1px solid var(--lijn);
+  font-size: calc(var(--fh) * 0.85);
+}
+
+.galerij-beheer__verwijder {
+  flex-shrink: 0;
+  padding: calc(var(--fh) * 0.2) calc(var(--xw) * 10);
+  font-size: calc(var(--fh) * 0.78);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--xw) * 4);
+  background: #fff;
+  cursor: pointer;
+}

@@ -1,0 +1,38 @@
+{
+  "naam": "webshop",
+  "label": "Webshop",
+  "versie": "1.3.0",
+  "omschrijving": "Winkel met mandje en Mollie-betaling; catalogus uit sqlite in de data-map.",
+  "uitleg": "code = wordt bij Bijwerken vervangen (met backup) · inhoud = alleen geplaatst als het ontbreekt · data = naar de data-map buiten de webroot, nooit overschreven · publiek = publieke kopie van data in de webroot (fallback zonder PHP), ververst bij Toevoegen/Bijwerken · i18n = alleen .nl. en .template. taalbladen, alleen als ze ontbreken · dev = niet publiceren · vereist = gedeelde scripts uit illustrator/scripts",
+  "code": [
+    "webshop.html",
+    "webshop/"
+  ],
+  "inhoud": [
+    "webshop/artikelen/",
+    "webshop/partners/"
+  ],
+  "data": {
+    "data/": "webshop/"
+  },
+  "i18n": "webshop",
+  "dev": [
+    "webshop/php/config.voorbeeld.php"
+  ],
+  "vereist": [
+    "scripts/standaard.css",
+    "scripts/kern/dom.js",
+    "scripts/spiegel.js",
+    "scripts/gallery/gallery.js",
+    "scripts/data-pad.php"
+  ],
+  "systeem": [
+    "php: pdo_sqlite (of het sqlite3-programma)",
+    "php: curl (Mollie)"
+  ],
+  "menu": {
+    "id": "MN-webshop",
+    "href": "webshop.html",
+    "tekst": "WEBSHOP"
+  }
+}

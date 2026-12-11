@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Retourneren en herroepen | [Bedrijfsnaam]</title>
+    <link rel="stylesheet" href="scripts/standaard.css?v=1797030000" />
+  </head>
+  <!-- Sjabloon uit de backbone (juridische check 11-12-2026). Vul de [PLAATSHOUDERS] per klant in
+       en laat de tekst controleren; dit is een concept, geen juridisch advies. -->
+  <body class="tekstpagina-body">
+    <a class="skiplink" href="#inhoud"><span>Naar de inhoud</span></a>
+    <main class="tekstpagina" id="inhoud" tabindex="-1">
+      <p class="tekstpagina__terug"><a href="./">&larr; Terug naar de website</a></p>
+      <h1>Retourneren en herroepen</h1>
+      <p>Je mag een aankoop bij [Bedrijfsnaam] binnen 14 dagen na ontvangst zonder opgave van redenen ontbinden (herroepen). Dat kan direct hieronder, online, of met het modelformulier per e-mail of post.</p>
+
+      <h2>Online herroepen</h2>
+      <p>Houd je bestelnummer bij de hand; het staat in de bevestigingsmail van je bestelling.</p>
+      <div class="herroepen" data-herroepen data-mail="[e-mailadres]">
+        <button type="button" class="knop" data-herroepen-start aria-expanded="false" aria-controls="herroepen-form">Overeenkomst hier herroepen</button>
+        <form id="herroepen-form" class="herroepen__form" hidden novalidate>
+          <label class="veld"><span>Naam</span><input id="herroepen-naam" name="naam" type="text" autocomplete="name" required /></label>
+          <label class="veld"><span>E-mailadres (hierheen sturen we de bevestiging)</span><input id="herroepen-email" name="email" type="email" autocomplete="email" required /></label>
+          <label class="veld"><span>Bestelnummer</span><input id="herroepen-bestelling" name="bestelling" type="text" required /></label>
+          <label class="veld"><span>Toelichting of welke producten (niet verplicht)</span><textarea id="herroepen-toelichting" name="toelichting" rows="3"></textarea></label>
+          <label class="herroepen__honing" aria-hidden="true">Laat dit veld leeg <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          <p class="mandje__fout" id="herroepen-fout" role="alert" hidden></p>
+          <button type="submit" class="knop">Herroeping bevestigen</button>
+        </form>
+        <div class="herroepen__klaar" role="status" tabindex="-1" data-herroepen-klaar hidden></div>
+        <noscript><p>Online herroepen werkt met JavaScript. Je kunt ook het modelformulier hieronder mailen naar [e-mailadres].</p></noscript>
+      </div>
+
+      <h2>Hoe het verder gaat</h2>
+      <ul>
+        <li>Je krijgt direct een ontvangstbevestiging per e-mail, met datum en tijd.</li>
+        <li>Stuur de producten binnen 14 dagen daarna terug naar: [PLAATSHOUDER: retouradres]. De kosten van het terugsturen zijn voor [PLAATSHOUDER: jou / ons].</li>
+        <li>We betalen het hele bedrag, inclusief de standaard verzendkosten, binnen 14 dagen terug met dezelfde betaalmethode.</li>
+        <li>[PLAATSHOUDER: uitzonderingen, bijvoorbeeld producten die op maat voor je zijn gemaakt.]</li>
+      </ul>
+
+      <h2>Modelformulier voor herroeping</h2>
+      <p>Liever per e-mail of post? Kopieer dan dit formulier.</p>
+      <div class="tekstpagina__formulier">
+        <p>(dit formulier alleen invullen en terugzenden wanneer u de overeenkomst wilt herroepen)</p>
+        <p>— Aan: [Bedrijfsnaam], [adres], [e-mailadres]</p>
+        <p>— Ik/Wij* deel/delen* u hierbij mede, dat ik/wij* onze overeenkomst betreffende de verkoop van de volgende producten: [aanduiding product]* herroep/herroepen*</p>
+        <p>— Besteld op*/ontvangen op* [datum bestelling bij diensten of ontvangst bij producten]</p>
+        <p>— [Naam consument(en)]</p>
+        <p>— [Adres consument(en)]</p>
+        <p>— [Handtekening consument(en)] (alleen wanneer dit formulier op papier wordt ingediend)</p>
+        <p>— Datum (DD-MM-JJJJ):</p>
+        <p>* Doorhalen wat niet van toepassing is of invullen wat van toepassing is.</p>
+      </div>
+
+      <p class="tekstpagina__datum">Laatst bijgewerkt: [datum].</p>
+    </main>
+    <script type="module" src="scripts/herroepen.js?v=1"></script>
+  </body>
+</html>

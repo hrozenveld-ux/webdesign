@@ -1,0 +1,346 @@
+CSS SCHAAL SYSTEEM (e-kassa / web UI)
+
+Referentie-implementatie: `/var/www/html/`
+Breakpoint desktop kassa: `@media (min-width: 901px)`.
+
+Dit document is bedoeld om **dezelfde aanpak in andere workspaces** toe te passen: eerst canvas + eenheden + layout-tokens, daarna componenten die alleen tokens lezen.
+
+---
+
+Begrippen — lagen
+
+| Laag | Tokens | Doel |
+|------|--------|------|
+| **Canvas** | `--sw`, `--sh`, safe-area | Beschikbare paginaruimte |
+| **Eenheden** | `--xw`, `--yh`, `--fh` | Absoluut schalen (geen layout-`%` op flex/grid-kinderen) |
+| **Layout** | `--werk-w`, `--werk-h`, `--col-*`, `--layout-gap`, `--paneel-h` | Schermindeling (één plek per breakpoint) |
+| **Component** | `--control-h`, `--kassa-*`, panel-padding | UI; leest eenheden + layout-tokens |
+
+| Term    | CSS-basis              | Token  |
+|---------|------------------------|--------|
+| Breedte | `100dvw` (− safe l/r)  | `--sw` |
+| Hoogte  | `100dvh` (− safe t/b)  | `--sh` |
+
+**Groot vs klein scherm:** zelfde `--xw` / `--yh` / `--fh`; andere **layout-tokens** en grid/flex in `@media`.
+
+```css example
+body.kassa-app {
+  width: var(--sw);
+  min-height: var(--sh);
+  max-height: var(--sh);
+  overflow: hidden;
+}
+```
+
+---
+
+Canvas en eenheden
+
+```css
+:root {
+  --sw: 100dvw;
+  --sh: 100dvh;
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+
+  /* 1 eenheid = 0,1% van viewport (10 eenheden = 1% van die as) */
+  --xw: calc(var(--sw) * 0.001);
+  --yh: calc(var(--sh) * 0.001);
+  --fh: calc(var(--sh) * 0.024 * var(--ui-scale));
+
+  --ui-scale: 1;
+  --btn-h-factor: 1;
+  --control-h: calc(var(--fh) * 2.75 * var(--btn-h-factor));
+}
+```
+
+| Token | Gebruik |
+|-------|---------|
+| `--xw` | breedte, paddings, margins, radius, rijen, kolommen        |
+| `--yh` | layout-hoogte t.o.v. viewport (waar `--fh` te “zwaar” is)  |
+| `--fh` | font-size/height, sub-gaps                                 |
+
+---
+
+### 4.2 Geen layout-`%` (vuistregel)
+
+**Niet op flex/grid-kinderen:** `width: 60%`, `height: 96%`, `vh`/`cqh`/`cqw` als hoofdlayout.
+
+**Wel:**
+
+| Bedoeling              | Formule                          |
+|------------------------|----------------------------------|
+| N% van schermbreedte   | `calc(var(--xw) * N * 10)`       |
+| N% van schermhoogte    | `calc(var(--yh) * N * 10)`       |
+| N% van **werk-h**      | `calc(var(--werk-h) * (N / 100))`|
+
+**Uitzondering (tabel):** binnen `table-layout: fixed` mag één kolom `%` (bijv. code 21% = 14% × 1,5) als overige kolommen vaste `ch` / `--xw` hebben en de rest **`col-desc` zonder width** het remainder vult.
+
+---
+
+### 4.3 Component-vuistregels
+
+| Element              | Eenheid |
+|----------------------|---------|
+| width, padding L/R, margin-x, radius | `--xw` |
+| layout-hoogte (paneel, werk) | `--yh` of `--werk-h` |
+| padding T/B, margin-y, font-size, knophoogte | `--fh` / `--control-h` |
+
+`padding: calc(var(--fh) * A) calc(var(--xw) * B);`  
+Haarlijnen (`1px` border) mogen `px` blijven.
+
+**`calc()` met custom properties:** nooit `0` zonder eenheid in een som (bijv. `--pad: 0` → `calc(var(--a) + var(--pad))` wordt ongeldig). Gebruik `calc(var(--xw) * 0)` of `0px`.
+
+---
+
+### 4.4 Layoutbudget (laag 3) — huidige kassa desktop
+
+Menubalk + werkruimte; kolommen tellen op binnen `--werk-w`.
+
+```css
+:root {
+  --menubalk-pad-v: calc(var(--fh) * 0.45);
+  --menubalk-inhoud-h: var(--control-h);
+  --menubalk-h: calc(var(--menubalk-pad-v) * 2 + var(--menubalk-inhoud-h) + 2px);
+
+  --werk-w: calc(var(--sw) - var(--safe-l) - var(--safe-r));
+  --beschik-h: calc(var(--sh) - var(--safe-t) - var(--safe-b) - var(--menubalk-h));
+  --werk-h: var(--beschik-h);
+  --kassa-v-inset: calc(var(--beschik-h) * 0.02); /* ~2% boven/onder → ~96% paneelhoogte */
+
+  /* ~75% / ~25% content (via xw, niet %) */
+  --col-left: calc(var(--xw) * 720);
+  --col-right: calc(var(--xw) * 240);
+  /* Drie gelijke tussenruimtes: (werk-w − links − rechts) / 3 */
+  --layout-gap: calc((var(--werk-w) - var(--col-left) - var(--col-right)) / 3);
+
+  --paneel-h-factor: 0.96;
+  --paneel-h: calc(var(--beschik-h) * var(--paneel-h-factor));
+}
+```
+
+**Body:** header + main (geen vaste viewport-scroll op body).
+
+```css
+@media (min-width: 901px) {
+  body.kassa-app {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  body.kassa-app main.main-kassa {
+    grid-row: 2;
+    display: grid;
+    width: var(--werk-w);
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: var(--kassa-v-inset) 0;
+    box-sizing: border-box;
+    grid-template-columns:
+      var(--layout-gap)
+      var(--col-left)
+      var(--layout-gap)
+      var(--col-right)
+      var(--layout-gap);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .kassa-left.panel[data-view-panel="kassa"] { grid-column: 2; height: 100%; min-height: 0; }
+  .kassa-right-col[data-view-panel="kassa"] { grid-column: 4; height: 100%; min-height: 0; }
+}
+```
+
+---
+
+### 4.5 Linkerpaneel — flex subpanelen (form | lijst | totalen)
+
+Geen `margin-top: auto` op totalen (frite lege zone). Lijst krijgt resthoogte.
+
+```css
+.kassa-left.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  --kassa-left-sub-gap: calc(var(--fh) * 0.65);
+}
+
+#line-form.line-form { flex: 0 0 auto; margin-bottom: var(--kassa-left-sub-gap); }
+.kassa-list-scroll    { flex: 1 1 0; min-height: 0; overflow-y: auto; margin-bottom: var(--kassa-left-sub-gap); }
+.totals-sticky        { flex: 0 0 auto; }
+```
+
+Totalenblok desktop: **geen** negatieve margin `±16×--xw`; padding links/rechts gelijk aan lijst-scroll (`--kassa-sub-pad-r`).
+
+---
+
+### 4.6 Artikelregel — formulier + lijst (componentlaag)
+
+Tokens op **paneel** (`.kassa-left.panel`), zodat form, `#regel-table` en `.regel-totals` dezelfde maten delen.
+
+```css
+@media (min-width: 901px) {
+  .kassa-app .kassa-left.panel {
+    --kassa-sub-pad-r: calc(var(--xw) * 4);
+    --kassa-rail-w: calc(var(--xw) * 112);      /* rechter grid-kolom form (= qty + prijs) */
+    --kassa-incl-col-w: calc(var(--xw) * 112);  /* kolom Incl. BTW in tabel */
+    --kassa-col-seq-w: 3ch;                     /* volgnummer, 3 cijfers */
+    --kassa-col-code-w: 21%;                    /* was 14% × 1,5 */
+    --kassa-col-qty-w: calc(var(--xw) * 136);
+    --kassa-bedrag-pad-r: calc(var(--xw) * 2);
+  }
+
+  #line-form.line-form {
+    padding-left: var(--kassa-sub-pad-r);
+    padding-right: var(--kassa-sub-pad-r);
+    grid-template-columns: minmax(0, 1fr) var(--kassa-rail-w);
+    grid-template-areas:
+      "code qty"
+      "desc price";
+  }
+}
+```
+
+**Tabel:** `table-layout: fixed` + `<colgroup>` (`col-num`, `col-code`, `col-qty`, `col-desc`, `col-incl`, `col-act`).  
+Desktop: lege actiekolom **ingeklapt** (`col-act` width 0) — geen dode ruimte rechts van bedragen.
+
+| Kolom | Uitlijning / gedrag |
+|-------|---------------------|
+| `#` | `text-align: right`, `tabular-nums`, `3ch` |
+| Code | normaal links |
+| Aantal | kop **center**; cel `cart-qty-cell` **center** (niet `.num` rechts!) |
+| Omschrijving | `vertical-align: middle`, wrap (`overflow-wrap: break-word`) |
+| Incl. BTW | `td.regel-bedrag` rechts, `padding-right: var(--kassa-bedrag-pad-r)` |
+
+**Bedraglijn (form → lijst → totalen):**
+
+1. Lijst `.regel-bedrag` = referentie (rechts in `col-incl`).
+2. Prijsveld: `padding-right: var(--kassa-bedrag-pad-r)` (veld vult `--kassa-rail-w`; geen aparte act-skip meer als act-kolom 0 is).
+3. Totalen `.totals-incl`:zelfde `padding-right` als lijst.
+4. **Geen** `transform: translateX` op `<td>` — verschuift per ongeluk elke cel met class `.num` (ook aantal).
+
+**Compacte regels + aantalhoogte:**
+
+```css
+.kassa-list-scroll .regel-table th,
+.kassa-list-scroll .regel-table td {
+  padding-top: calc(var(--fh) * 0.22);
+  padding-bottom: calc(var(--fh) * 0.22);
+}
+
+td.cart-qty-cell {
+  --kassa-cart-qty-h: calc(var(--control-h) * 0.82);
+}
+.cart-qty-control { align-items: stretch; }
+.cart-qty-input,
+.cart-qty-control .line-qty-step {
+  height: var(--kassa-cart-qty-h);
+  min-height: var(--kassa-cart-qty-h);
+  box-sizing: border-box;
+}
+/* Override globale input { min-height: var(--control-h) } in lijst-context */
+```
+
+**Specificiteit:** globale `.regel-table td.num { text-align: right }` raakt ook `td.num.cart-qty-cell` — desktop: `td.cart-qty-cell { text-align: center !important; }`.
+
+---
+
+### 4.7 Breakpoints
+
+**Kassa-layout:** desktop-grid alleen `@media (min-width: 901px) and (min-aspect-ratio: 1/1)`; telefoon-kassa = `@media not ((min-width: 901px) and (min-aspect-ratio: 1/1))`. Overige schermen (bonnen, dag, …) blijven `@media (max-width: 900px)` vs `(min-width: 901px)`.
+
+```css
+@media (min-width: 901px) {
+  :root {
+    --btn-h-factor: 0.8;
+    /* herbereken afgeleiden: --control-h, --menubalk-h, --beschik-h, --paneel-h */
+  }
+  /* desktop grid + component tokens hier */
+}
+
+@media (max-width: 900px) {
+  :root {
+    --btn-h-factor: 1;
+    --control-h: calc(var(--fh) * 2.75 * var(--btn-h-factor));
+    --menubalk-h: … /* herbereken */
+    --layout-gap: calc(var(--xw) * 16);
+    --mobile-segment-inset: calc(var(--xw) * 5.6);
+    --mobile-segment-gap: calc(var(--fh) * 0.3) calc(var(--xw) * 4.8);
+    --mobile-touch-h: calc(var(--fh) * 3.1);
+    --mobile-icon-btn: var(--mobile-touch-h); /* vierkant */
+    --mobile-btn-icon: calc(var(--mobile-touch-h) * 0.8);
+    --mobile-control-gap: calc(var(--xw) * 10);
+  }
+  body.kassa-app { height: auto; overflow: auto; }
+  main.main-kassa { display: flex; flex-direction: column; height: auto; }
+}
+```
+
+Mobiel en desktop **delen** `:root`-eenheden; **niet** dezelfde layout-tokens forceren.
+
+---
+
+### 4.11 Telefoon-kassa (`body.kassa-mobile-kassa-view`)
+
+**PC-kassa** alleen als `(min-width: 901px) and (min-aspect-ratio: 1/1)` — breed genoeg **en** landscape (breedte ≥ hoogte).
+
+**Telefoon-kassa** anders: CSS `@media not ((min-width: 901px) and (min-aspect-ratio: 1/1))`; JS zet `kassa-mobile-kassa-view` op `body` alleen bij view `kassa` **en** geen PC-layout (luistert op `matchMedia` + `orientationchange` via `change`).
+
+| Token | Gebruik |
+|-------|---------|
+| `--mobile-segment-inset` | Horizontale padding `main` / header |
+| `--mobile-segment-gap` | Verticale segment-gap in linkerpaneel |
+| `--mobile-touch-h` | Header-knoppen, formuliervelden, checkout-dock |
+| `--mobile-icon-btn` | = `--mobile-touch-h` (hamburger, scan, +/-, sluiten, …) |
+| `--mobile-btn-icon` | 80% van `--mobile-touch-h` — SVG/glyphs in icon-knoppen |
+| `--mobile-control-gap` | Gelijke flex-gap: hamburger ↔ Afrekenen ↔ barcode ↔ scan |
+| `--mobile-checkout-dock-gap` | Grid-gap betaaldock |
+
+**Shell:** `body` = `height: var(--sh)`, flex-kolom; `main` = `flex: 1`, `min-height: 0`; geen pagina-scroll.
+
+**Linkerpaneel (flex-kolom, order):** scan-msg → **lijst** (`flex: 1`, scroll) → **line-form** (onderaan). Totalen desktop verborgen.
+
+**Telefoon-kassa kaart:** één visuele kaart = **header** (`.header-kassa-mobile-bar` + optioneel HTTPS-hint) **+** `section.kassa-left.panel` (afgeronde onderhoeken, geen bovenrand); `--mobile-shell-gap` (~`2.4 xw`) tussen viewport en kaart; lijst zonder nested box; `#line-form` alleen scheidingslijn boven. Regel: qty · omschrijving · prijs op één rij.
+
+**Checkout:** `.kassa-right-col` fullscreen sheet bij `.kassa-checkout-open`; anders `width/height: 0`. Betaaldock: `margin-top: auto`, safe-area onder.
+
+**Qty in lijst:** op `.kassa-left.panel` zelfde `--kassa-cart-qty-h` als desktop; override globale `input { min-height: var(--control-h) }` in lijst-context.
+
+**Geen `rem`/`em` voor layout** in `app.css` — alleen `--xw` / `--fh` / `--control-h` (+ `px` voor 1px borders).
+
+---
+
+### 4.8 Overnemen in een andere workspace (checklist)
+
+1. **`:root`** — `--sw`, `--sh`, safe-area, `--xw`, `--yh`, `--fh`, `--control-h`.
+2. **Layout** — `--werk-w`, `--beschik-h`, kolombreedtes in `--xw` (of `--layout-gap`-formule), geen `%` op panelen.
+3. **Shell** — `body` grid `auto 1fr`; `main` vult hoogte, `min-height: 0`, `overflow: hidden`.
+4. **Paneel** — flex-kolom: vaste kop + form, `flex: 1` scrollgebied, vaste footer/totalen.
+5. **Subpanel-gaps** — één token (`--…-sub-gap` in `--fh`), geen ad-hoc margins.
+6. **Form + tabel** — gedeelde tokens op paneel-ancestor; `colgroup` widths = form rail waar bedragen moeten lijnen.
+7. **Bedragen** — één `--…-bedrag-pad-r`; lijst leidend; geen transform op table cells.
+8. **Tabellen** — compacte `--fh`-padding; qty control met gedeelde `--…-qty-h`.
+9. **Breakpoint** — desktop-kassa `(min-width: 901px) and (min-aspect-ratio: 1/1)`; telefoon-kassa = complement + `body.kassa-mobile-kassa-view`; overige views `@media (max-width: 900px)`.
+10. **Mobiel** — layout-tokens op `:root` in ≤900px; touch-hoogtes `--mobile-touch-h`; geen `rem` in `app.css`.
+11. **Test** — Chrome + Firefox, hard refresh; desktop: bedraglijn; telefoon: lijst + dock + form onderaan schalen mee met dvh/dvw.
+
+---
+
+### 4.9 Samenvatting
+
+1. Canvas: `--sw` / `--sh` = `100dvw` / `100dvh`; safe area in `--werk-*`.
+2. Eenheden: **`--xw`**, **`--yh`**, **`--fh`** — geen layout-`%` op flex/grid-kinderen.
+3. Layout: **`--werk-w`**, **`--col-left` / `--col-right`**, **`--layout-gap`**, volledige hoogte via grid + `min-height: 0`.
+4. Componenten: tokens op paneel; form-grid + tabel-`colgroup` op één bedrag-rail; lijst flex-vullend.
+5. Valkuilen: `calc(+ 0)` zonder eenheid; `.num` op verkeerde `<td>`; `transform` op tabelcellen; totalen-`padding: 20×--xw` vs lijst `4×--xw`; globale `input min-height` vs compacte qty.
+
+---
+
+### 4.10 Bestanden sync
+
+- Master (over workspaces): `/var/www/html/css_scaling.txt`
+- Projectkopie: `/var/www/html/e-kassa.local/md/css_scaling.txt` — bij wijzigingen gelijk trekken.

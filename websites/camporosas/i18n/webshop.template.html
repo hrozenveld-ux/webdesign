@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="xx">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webshop — Teksten TAAL</title>    <link rel="stylesheet" href="../scripts/i18n-text.css?v=6" />
+</head>
+  <body>
+    <main class="i18n-text-page" data-i18n-lang="xx" data-i18n-module="webshop">
+<div class="i18n-text-page__toolbar">
+        <button type="button" id="i18n-export-json" class="i18n-text-page__export">
+          Exporteer naar i18n/
+        </button>
+        <p id="i18n-export-status" class="i18n-text-page__export-status" role="status" aria-live="polite" hidden></p>
+</div>
+      <div class="i18n-text-table-wrap">
+      <table class="i18n-text-table">
+        <colgroup>
+          <col class="i18n-text-table__col-id" />
+          <col class="i18n-text-table__col-role" />
+          <col class="i18n-text-table__col-uitvoer" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Tekst-Id</th>
+            <th scope="col">data-role</th>
+            <th scope="col">Tekst-Uitvoer</th>
+          </tr>
+        </thead>
+                <tbody>
+          <tr>
+            <td colspan="3" class="i18n-text-table__status">Teksten laden…</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </main>
+    <script type="module" src="../scripts/i18n-text.js?v=107"></script>
+  </body>
+</html>

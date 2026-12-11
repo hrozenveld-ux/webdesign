@@ -1,0 +1,92 @@
+/* Font lab export — tokens op .sectie (mil × --xw); glyphs: scripts/cat.css */
+:root {
+  --lab-font-family: "LabTomorrowsemibold";
+  --lab-fh: 26;
+  --lab-edge-w: 0.22;
+  --lab-edge-opacity: 0.72;
+  --lab-mist-w: 0.2;
+  --lab-glow-r: 2.4;
+  --lab-letter-spacing: 0.04em;
+  --lab-fill-color: #e8f4ff;
+  --lab-fill-opacity: 0.22;
+}
+
+/* Rij 1 — donker · sectie #s1 */
+#s1 {
+--rij-bg: #1c1f26;
+--rij-eind: #f5c542;
+--rij-inhoud: #c8cdd6;
+--rij-beeld: radial-gradient(ellipse 80% 50% at 20% 0%, rgb(255 255 255 / 0.06), transparent 55%);
+--lab-font-family: "LabTomorrowsemibold";
+--lab-fh: 26;
+--lab-edge-w: 0.22;
+--lab-edge-color: #f5c542;
+--lab-edge-opacity: 0.82;
+--lab-edge-light: #ffffff;
+--lab-fill-color: #fff8e6;
+--lab-fill-opacity: 0.22;
+--lab-mist-w: 0.2;
+--lab-glow-r: 2.4;
+--lab-glow-color: #b8edff;
+--lab-letter-spacing: 0.04em;
+}
+
+/* Rij 2 — licht · sectie #s2 */
+#s2 {
+--rij-bg: #f3efe6;
+--rij-eind: #1a1510;
+--rij-inhoud: #3d342c;
+--rij-beeld: radial-gradient(ellipse 70% 45% at 70% 0%, rgb(0 0 0 / 0.05), transparent 55%);
+--lab-font-family: "LabTomorrowsemibold";
+--lab-fh: 26;
+--lab-edge-w: 0.22;
+--lab-edge-color: #000000;
+--lab-edge-opacity: 0.48;
+--lab-edge-light: #ffffff;
+--lab-fill-color: #e8f4ff;
+--lab-fill-opacity: 0.22;
+--lab-mist-w: 0.2;
+--lab-glow-r: 2.4;
+--lab-glow-color: #b8edff;
+--lab-letter-spacing: 0.04em;
+}
+
+/* Rij 3 — foto · sectie #s3 */
+#s3 {
+--rij-bg: #152238;
+--rij-eind: #e8dcc8;
+--rij-inhoud: #b8c4d6;
+  /* foto: multimedia/hero1.jpg + overlay rgb(21 34 56 / 0.38) via background op .sectie */
+--lab-font-family: "LabTomorrowsemibold";
+--lab-fh: 26;
+--lab-edge-w: 0.22;
+--lab-edge-color: #e8dcc8;
+--lab-edge-opacity: 0.78;
+--lab-edge-light: #ffffff;
+--lab-fill-color: #ffffff;
+--lab-fill-opacity: 0.18;
+--lab-mist-w: 0.2;
+--lab-glow-r: 2.4;
+--lab-glow-color: #b8edff;
+--lab-letter-spacing: 0.04em;
+}
+
+/* Rij 4 — licht warm · sectie #s4 */
+#s4 {
+--rij-bg: #faf6f1;
+--rij-eind: #8b3a2a;
+--rij-inhoud: #4a3a32;
+  /* foto: multimedia/hero2.png + overlay rgb(250 246 241 / 0.28) via background op .sectie */
+--lab-font-family: "LabTomorrowsemibold";
+--lab-fh: 26;
+--lab-edge-w: 0.22;
+--lab-edge-color: #2c1810;
+--lab-edge-opacity: 0.88;
+--lab-edge-light: #ffffff;
+--lab-fill-color: #3d2a22;
+--lab-fill-opacity: 0.28;
+--lab-mist-w: 0.18;
+--lab-glow-r: 2.4;
+--lab-glow-color: #b8edff;
+--lab-letter-spacing: 0.04em;
+}

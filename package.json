@@ -1,0 +1,16 @@
+{
+  "name": "methodiek-codeshield-build",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Lokale minify/obfuscate-build: dist/input → dist/output",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:light": "node build.mjs --light",
+    "serve": "php -S 127.0.0.1:8765 -t ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "javascript-obfuscator": "^4.1.1"
+  }
+}

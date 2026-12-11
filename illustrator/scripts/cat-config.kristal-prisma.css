@@ -1,0 +1,152 @@
+/* CAT-config → CSS (sectie #s1… + --lab-*) */
+:root {
+  --cat-nav-fh: 26;
+  --cat-render: svg;
+}
+
+@font-face {
+  font-family: "LabAldrichregular";
+  src: url("../multimedia/fonts/Aldrich-Regular.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Rij 1 — donker */
+#s1 {
+  --rij-bg: #1c1f26;
+  --rij-eind: #f5c542;
+  --rij-inhoud: #c8cdd6;
+  --rij-beeld: radial-gradient(ellipse 80% 50% at 20% 0%, rgb(255 255 255 / 0.06), transparent 55%);
+  --lab-font-family: "LabAldrichregular", system-ui, sans-serif;
+  --lab-font-weight: 500;
+  --lab-fh: 26;
+  --lab-edge-w: 0.16;
+  --lab-edge-stroke: rgb(255 255 255 / 0.58);
+  --lab-halo-strength: 0.62;
+  --lab-edge-light-stroke: rgb(255 255 255 / 0.527);
+  --lab-mist-stroke: rgb(255 255 255 / 0.682);
+  --lab-fill-color: #e8f4ff;
+  --lab-fill-opacity: 0.04;
+  --lab-mist-w: 0.12;
+  --lab-mist-blur: 3.2;
+  --lab-glow-r: 2;
+  --lab-glow-strength: 0.48;
+  --lab-glow-color: rgb(212 240 255 / 0.1536);
+  --lab-glow-color-zacht: rgb(212 240 255 / 0.1056);
+  --lab-letter-spacing: 0.05em;
+  --lab-text-transform: uppercase;
+  --lab-spark-strength: 0.42;
+  --lab-spark-dur: 10s;
+  --lab-spark-core: rgb(255 255 255 / 0.72);
+  --lab-spark-stroke: rgb(255 255 255 / 0.45);
+  --lab-prism-strength: 0.44;
+  --lab-glint-strength: 0.32;
+  --lab-bloom-strength: 0.28;
+}
+
+/* Rij 2 — licht */
+#s2 {
+  --rij-bg: #f3efe6;
+  --rij-eind: #1a1510;
+  --rij-inhoud: #3d342c;
+  --rij-beeld: radial-gradient(ellipse 70% 45% at 70% 0%, rgb(0 0 0 / 0.05), transparent 55%);
+  --lab-font-family: "LabAldrichregular", system-ui, sans-serif;
+  --lab-font-weight: 500;
+  --lab-fh: 26;
+  --lab-edge-w: 0.16;
+  --lab-edge-stroke: rgb(255 255 255 / 0.58);
+  --lab-halo-strength: 0.62;
+  --lab-edge-light-stroke: rgb(255 255 255 / 0.527);
+  --lab-mist-stroke: rgb(255 255 255 / 0.682);
+  --lab-fill-color: #e8f4ff;
+  --lab-fill-opacity: 0.04;
+  --lab-mist-w: 0.12;
+  --lab-mist-blur: 3.2;
+  --lab-glow-r: 2;
+  --lab-glow-strength: 0.48;
+  --lab-glow-color: rgb(212 240 255 / 0.1536);
+  --lab-glow-color-zacht: rgb(212 240 255 / 0.1056);
+  --lab-letter-spacing: 0.05em;
+  --lab-text-transform: uppercase;
+  --lab-spark-strength: 0.42;
+  --lab-spark-dur: 10s;
+  --lab-spark-core: rgb(255 255 255 / 0.72);
+  --lab-spark-stroke: rgb(255 255 255 / 0.45);
+  --lab-prism-strength: 0.44;
+  --lab-glint-strength: 0.32;
+  --lab-bloom-strength: 0.28;
+}
+
+/* Rij 3 — foto */
+#s3 {
+  --rij-bg: #152238;
+  --rij-eind: #e8dcc8;
+  --rij-inhoud: #b8c4d6;
+  --lab-font-family: "LabAldrichregular", system-ui, sans-serif;
+  --lab-font-weight: 500;
+  --lab-fh: 26;
+  --lab-edge-w: 0.16;
+  --lab-edge-stroke: rgb(255 255 255 / 0.58);
+  --lab-halo-strength: 0.62;
+  --lab-edge-light-stroke: rgb(255 255 255 / 0.527);
+  --lab-mist-stroke: rgb(255 255 255 / 0.682);
+  --lab-fill-color: #e8f4ff;
+  --lab-fill-opacity: 0.04;
+  --lab-mist-w: 0.12;
+  --lab-mist-blur: 3.2;
+  --lab-glow-r: 2;
+  --lab-glow-strength: 0.48;
+  --lab-glow-color: rgb(212 240 255 / 0.1536);
+  --lab-glow-color-zacht: rgb(212 240 255 / 0.1056);
+  --lab-letter-spacing: 0.05em;
+  --lab-text-transform: uppercase;
+  --lab-spark-strength: 0.42;
+  --lab-spark-dur: 10s;
+  --lab-spark-core: rgb(255 255 255 / 0.72);
+  --lab-spark-stroke: rgb(255 255 255 / 0.45);
+  --lab-prism-strength: 0.44;
+  --lab-glint-strength: 0.32;
+  --lab-bloom-strength: 0.28;
+  background-image: linear-gradient(rgb(21 34 56 / 0.38), rgb(21 34 56 / 0.38)), url("multimedia/hero1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Rij 4 — licht warm */
+#s4 {
+  --rij-bg: #faf6f1;
+  --rij-eind: #8b3a2a;
+  --rij-inhoud: #4a3a32;
+  --lab-font-family: "LabAldrichregular", system-ui, sans-serif;
+  --lab-font-weight: 500;
+  --lab-fh: 26;
+  --lab-edge-w: 0.16;
+  --lab-edge-stroke: rgb(255 255 255 / 0.58);
+  --lab-halo-strength: 0.62;
+  --lab-edge-light-stroke: rgb(255 255 255 / 0.527);
+  --lab-mist-stroke: rgb(255 255 255 / 0.682);
+  --lab-fill-color: #e8f4ff;
+  --lab-fill-opacity: 0.04;
+  --lab-mist-w: 0.18;
+  --lab-mist-blur: 3.2;
+  --lab-glow-r: 2;
+  --lab-glow-strength: 0.48;
+  --lab-glow-color: rgb(212 240 255 / 0.1536);
+  --lab-glow-color-zacht: rgb(212 240 255 / 0.1056);
+  --lab-letter-spacing: 0.05em;
+  --lab-text-transform: uppercase;
+  --lab-spark-strength: 0.42;
+  --lab-spark-dur: 10s;
+  --lab-spark-core: rgb(255 255 255 / 0.72);
+  --lab-spark-stroke: rgb(255 255 255 / 0.45);
+  --lab-prism-strength: 0.44;
+  --lab-glint-strength: 0.32;
+  --lab-bloom-strength: 0.28;
+  background-image: linear-gradient(rgb(250 246 241 / 0.28), rgb(250 246 241 / 0.28)), url("multimedia/hero2.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+

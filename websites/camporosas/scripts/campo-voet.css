@@ -1,0 +1,33 @@
+/* Campo Rosas — footer (bedrijfsgegevens + juridische links). Kleuren uit PR2, maten in --xw/--fh. */
+
+.site-voet.geen-footer {
+  min-height: 0;
+  border: none;
+  border-top: 1px solid #6e635d;
+  background: #f0e8e0;
+}
+
+.site-voet .geen-footer__binnen {
+  width: calc(var(--xw) * 900);
+  max-width: 100%;
+  margin-inline: auto;
+  padding: calc(var(--yh) * 24) calc(var(--xw) * 36);
+  color: #6e635d; /* 4,8:1 op #f0e8e0 */
+}
+
+.site-voet .geen-footer__binnen p + p {
+  margin-top: calc(var(--fh) * 0.2);
+}
+
+.site-voet a {
+  color: #6e635d;
+}
+
+.site-voet a:hover {
+  color: #c80263;
+}
+
+/* Ruimte onder de footer, zodat de vaste voorleesknop linksonder niets afdekt. */
+.site-voet .geen-footer__binnen {
+  padding-bottom: calc(var(--fh) * 3.5);
+}

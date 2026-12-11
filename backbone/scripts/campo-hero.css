@@ -1,0 +1,91 @@
+/* Campo Rosas — één glaspaneel, plek en tekst per hero-beeld */
+
+@font-face {
+  font-family: "Andika";
+  src: url("../multimedia/fonts/Andika-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.podium-hero.podium-hero > .hero-paneel {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  width: max-content;
+  max-width: calc(100% - 2.5rem);
+  margin: 0;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.hero-paneel__glas {
+  display: none;
+  margin: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.9rem 1.15rem;
+  font-family: "Andika", "Carlito", "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.7vw, 1.2rem);
+  line-height: 1.4;
+  color: #f0e8e0;
+  background: rgb(18 12 16 / 0.58);
+  backdrop-filter: blur(3px) saturate(1.1);
+  -webkit-backdrop-filter: blur(3px) saturate(1.1);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  border-radius: 0.5rem;
+}
+
+.hero-paneel__tagline {
+  display: block;
+}
+
+.hero-paneel--1 > [data-hero-blok="1"],
+.hero-paneel--2 > [data-hero-blok="2"] {
+  display: block;
+  width: 0;
+  min-width: 100%;
+  white-space: normal;
+}
+
+.hero-paneel__extra .tekst-div {
+  white-space: pre-line;
+}
+
+/* hero1 iets rechts en omhoog · hero2 linksboven · hero3 rechts, net onder midden */
+.hero-paneel--0 {
+  top: 46%;
+  left: 58%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+
+.hero-paneel--1 {
+  top: 1.25rem;
+  left: 1.25rem;
+  right: auto;
+  bottom: auto;
+  transform: none;
+}
+
+.hero-paneel--2 {
+  top: 54%;
+  left: auto;
+  right: 2rem;
+  bottom: auto;
+  transform: none;
+}
+
+/* Laptop: tagline één regel, breedte volgt die tekst. Extra panelen even breed. */
+@media (min-width: 1024px) {
+  .hero-paneel__tagline {
+    white-space: nowrap;
+  }
+}

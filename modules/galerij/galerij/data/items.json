@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "titel": "Galerij",
+  "hoogte": "beeld",
+  "info": "onder",
+  "items": [
+    {
+      "id": "werk-01",
+      "naam": "Compositie I",
+      "regel": "Mixed media · 2024",
+      "hue": 218
+    },
+    {
+      "id": "werk-02",
+      "naam": "Ochtendlicht",
+      "regel": "Fotografie · 2025",
+      "hue": 42
+    },
+    {
+      "id": "werk-03",
+      "naam": "Serie Z",
+      "regel": "Installatie · 2023",
+      "hue": 152
+    }
+  ]
+}

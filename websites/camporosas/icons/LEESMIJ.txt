@@ -1,0 +1,4 @@
+PWA-iconen
+==========
+Vervang icon-192.png en icon-512.png door het klantlogo (vierkant, transparant of op --letterbox #1e293b).
+Vierkant PNG; pas daarna name/short_name/theme_color in manifest.webmanifest aan.

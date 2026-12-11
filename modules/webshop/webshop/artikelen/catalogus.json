@@ -1,0 +1,161 @@
+{
+    "titel": "Winkel",
+    "hoogte": "beeld",
+    "info": "onder",
+    "categorieen": [
+        {
+            "id": "alles",
+            "naam": "Alles"
+        },
+        {
+            "id": "verkoop",
+            "naam": "Verkoop"
+        }
+    ],
+    "producten": [
+        {
+            "id": "DHL-ROS",
+            "naam": "Dahliaboeket",
+            "regel": "Volle bloemen, late zomer.",
+            "prijsCent": 2750,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/DHL-ROS/DHL-ROS.jpg",
+            "beelden": [
+                "webshop/artikelen/DHL-ROS/DHL-ROS.jpg"
+            ],
+            "infoTekst": ""
+        },
+        {
+            "id": "KRS-GLD",
+            "naam": "Gouden kaars",
+            "regel": "Kaars in gouden pot.",
+            "prijsCent": 1250,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/KRS-GLD/KRS-GLD.png",
+            "beelden": [
+                "webshop/artikelen/KRS-GLD/KRS-GLD.png"
+            ],
+            "infoTekst": ""
+        },
+        {
+            "id": "POT-GRN",
+            "naam": "Kamerplant",
+            "regel": "Groen blad, weinig onderhoud.",
+            "prijsCent": 2200,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/POT-GRN/POT-GRN.jpg",
+            "beelden": [
+                "webshop/artikelen/POT-GRN/POT-GRN.jpg",
+                "webshop/artikelen/POT-GRN/extra.jpg"
+            ],
+            "infoTekst": ""
+        },
+        {
+            "id": "VAS-CRT",
+            "naam": "Keramische vaas",
+            "regel": "Handgemaakte vaas van keramiek.",
+            "prijsCent": 1895,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/VAS-CRT/VAS-CRT.png",
+            "beelden": [
+                "webshop/artikelen/VAS-CRT/VAS-CRT.png",
+                "webshop/artikelen/VAS-CRT/extra.jpg"
+            ],
+            "infoTekst": "Keramische vaas, gedraaid en geglazuurd.\n\nElk stuk is iets anders in tint en rand.\nGeschikt voor korte en lange stelen."
+        },
+        {
+            "id": "ORC-PHL",
+            "naam": "Orchidee",
+            "regel": "Phalaenopsis in sierpot.",
+            "prijsCent": 3495,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/ORC-PHL/ORC-PHL.jpg",
+            "beelden": [
+                "webshop/artikelen/ORC-PHL/ORC-PHL.jpg",
+                "webshop/artikelen/ORC-PHL/extra.jpg"
+            ],
+            "infoTekst": "Phalaenopsis, één tak.\n\nZet helder, niet in de volle zon.\nGeef spaarzaam water."
+        },
+        {
+            "id": "BQT-ROZ",
+            "naam": "Rozenboeket",
+            "regel": "Standaard boeket rode rozen.",
+            "prijsCent": 2995,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/BQT-ROZ/BQT-ROZ.png",
+            "beelden": [
+                "webshop/artikelen/BQT-ROZ/BQT-ROZ.png",
+                "webshop/artikelen/BQT-ROZ/extra.jpg"
+            ],
+            "infoTekst": ""
+        },
+        {
+            "id": "TLP-MIX",
+            "naam": "Tulpenmix",
+            "regel": "Gemengde kleuren, bos van tien.",
+            "prijsCent": 1650,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/TLP-MIX/TLP-MIX.jpg",
+            "beelden": [
+                "webshop/artikelen/TLP-MIX/TLP-MIX.jpg"
+            ],
+            "infoTekst": ""
+        },
+        {
+            "id": "LEL-WIT",
+            "naam": "Witte lelies",
+            "regel": "Lange stelen, helder wit.",
+            "prijsCent": 2495,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/LEL-WIT/LEL-WIT.jpg",
+            "beelden": [
+                "webshop/artikelen/LEL-WIT/LEL-WIT.jpg",
+                "webshop/artikelen/LEL-WIT/extra.jpg"
+            ],
+            "infoTekst": "Witte lelies, lang houdbaar.\n\nStevige stelen, geschikt voor een hoge vaas.\nHoud het water helder."
+        },
+        {
+            "id": "KRS-WIT",
+            "naam": "Witte stompkaars",
+            "regel": "Brandduur circa 40 uur.",
+            "prijsCent": 895,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/KRS-WIT/KRS-WIT.jpg",
+            "beelden": [
+                "webshop/artikelen/KRS-WIT/KRS-WIT.jpg"
+            ],
+            "infoTekst": ""
+        },
+        {
+            "id": "ZRB-01",
+            "naam": "Zijde rozenbos",
+            "regel": "Zijden rozen, klaar voor de vaas.",
+            "prijsCent": 4995,
+            "categorie": "verkoop",
+            "beeld": "webshop/artikelen/ZRB-01/ZRB-01.png",
+            "beelden": [
+                "webshop/artikelen/ZRB-01/ZRB-01.png",
+                "webshop/artikelen/ZRB-01/extra.jpg"
+            ],
+            "infoTekst": "Zijden rozenbos, met de hand gebonden.\n\nDe stelen staan stevig in de vaas. Geen water nodig.\nBewaar droog, uit de zon."
+        }
+    ],
+    "partners": [
+        {
+            "id": "partner1",
+            "thema": "gold",
+            "naam": "SILKY FLOWERS",
+            "regel": "voor sfeer in huis",
+            "url": "https://example.com/gold",
+            "beeld": "webshop/partners/gold.png"
+        },
+        {
+            "id": "partner2",
+            "thema": "platina",
+            "naam": "Intertoys",
+            "regel": "enjoy life while you can",
+            "url": "https://www.intertoys.nl/",
+            "beeld": "webshop/partners/platina.png"
+        }
+    ]
+}

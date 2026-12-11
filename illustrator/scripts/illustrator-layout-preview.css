@@ -1,0 +1,87 @@
+/* Layout preview: podiumrij-shell + stapel (k1+gap+k2) gecentreerd H+V */
+.illustrator-layout-preview__stage {
+  --podium-mil: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  height: calc(var(--xw) * var(--layout-podium-rij-h-mil, 0));
+  min-height: calc(var(--xw) * var(--layout-podium-rij-h-mil, 0));
+  overflow: auto;
+  border: var(--rd, 1px) dashed var(--lijn, #94a3b8);
+  background: #fff;
+}
+
+.illustrator-layout-preview__stage > .stapel-wrap {
+  display: flex;
+  flex: 1 1 auto;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.illustrator-layout-preview__stage .stapel-wrap .gridshell--g01 {
+  flex: 0 0 auto;
+  width: calc(var(--xw) * var(--stapel-context-mil, 1000));
+  max-width: 100%;
+  height: calc(var(--xw) * var(--g01-rij-inhoud-h, 0));
+  min-height: calc(var(--xw) * var(--g01-rij-inhoud-h, 0));
+  margin-inline: calc(var(--xw) * max(0, var(--stapel-rand-mil, 0)));
+  box-sizing: border-box;
+}
+
+.illustrator-layout-preview__stage .gridshell--g01 > .cel.kolom {
+  min-height: 100%;
+  border: var(--rd, 1px) solid var(--lijn, #c5cad3);
+  box-sizing: border-box;
+}
+
+.illustrator-layout-preview__stage .gridshell--g01:not(:has(> .kop-cel)) {
+  grid-template-columns: var(--g01-kolommen) !important;
+  grid-template-rows: var(--g01-rijen) !important;
+  gap: var(--g01-gap) !important;
+}
+
+.illustrator-layout-preview__stage .geen-leeg,
+.illustrator-layout-preview__stage .geen-gecentreerd {
+  flex: 0 0 auto;
+  align-self: center;
+  height: calc(var(--xw) * var(--rij-h-mil, var(--g01-rij-inhoud-h, 0)));
+  min-height: calc(var(--xw) * var(--rij-h-mil, var(--g01-rij-inhoud-h, 0)));
+}
+
+.illustrator-layout-preview__stage .geen-gecentreerd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lijn, #94a3b8);
+  box-sizing: border-box;
+}
+
+.illustrator-layout-preview__stage > .menubalk--1 {
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.illustrator-layout-preview__stage > .geen-footer {
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.illustrator-layout-preview__stage .geen-footer[data-footer-layout="3k"] .geen-footer__blok {
+  border: var(--rd, 1px) dashed var(--lijn, #c5cad3);
+  box-sizing: border-box;
+  min-height: calc(var(--xw) * 48);
+}

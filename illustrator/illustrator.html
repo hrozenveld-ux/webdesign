@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- illustrator-build: modulair-27 -->
+<html lang="nl" data-illustrator-build="modulair-27">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Methodiek — Illustrator</title>
+    <link rel="stylesheet" href="scripts/standaard.css?v=modulair-27" />
+    <link rel="stylesheet" href="scripts/illustrator-shell.css?v=modulair-27" />
+    <link rel="stylesheet" href="scripts/illustrator.css?v=modulair-27" />
+    <link rel="stylesheet" href="scripts/illustrator-font-role.css?v=modulair-27" />
+    <link rel="stylesheet" href="scripts/illustrator-modules.css?v=modulair-27" />
+    <!-- @importmap-start — één URL per module (één instantie), versie = data-illustrator-build -->
+    <script type="importmap">
+    {
+      "imports": {
+        "./scripts/cat-config.kristal.js":                   "./scripts/cat-config.kristal.js?v=modulair-27",
+        "./scripts/cat-crystal.js":                          "./scripts/cat-crystal.js?v=modulair-27",
+        "./scripts/cat-effect-phase.js":                     "./scripts/cat-effect-phase.js?v=modulair-27",
+        "./scripts/effect-decorator.js":                     "./scripts/effect-decorator.js?v=modulair-27",
+        "./scripts/cat-glyphs.js":                           "./scripts/cat-glyphs.js?v=modulair-27",
+        "./scripts/cat-rows.js":                             "./scripts/cat-rows.js?v=modulair-27",
+        "./scripts/cat-svg.js":                              "./scripts/cat-svg.js?v=modulair-27",
+        "./scripts/cat-tokens.js":                           "./scripts/cat-tokens.js?v=modulair-27",
+        "./scripts/font-role-schaal.js":                    "./scripts/font-role-schaal.js?v=modulair-27",
+        "./scripts/font-role-standaard.js":                  "./scripts/font-role-standaard.js?v=modulair-27",
+        "./scripts/hero.js":                                 "./scripts/hero.js?v=modulair-27",
+        "./scripts/illustrator-apply.js":                    "./scripts/illustrator-apply.js?v=modulair-27",
+        "./scripts/illustrator-dom.js":                      "./scripts/illustrator-dom.js?v=modulair-27",
+        "./scripts/illustrator-font-manifest.js":            "./scripts/illustrator-font-manifest.js?v=modulair-27",
+        "./scripts/illustrator-font-role-actions.js":        "./scripts/illustrator-font-role-actions.js?v=modulair-27",
+        "./scripts/illustrator-font-role-cat.js":            "./scripts/illustrator-font-role-cat.js?v=modulair-27",
+        "./scripts/illustrator-font-role-colors.js":         "./scripts/illustrator-font-role-colors.js?v=modulair-27",
+        "./scripts/illustrator-font-role-export.js":         "./scripts/illustrator-font-role-export.js?v=modulair-27",
+        "./scripts/illustrator-font-role-opacity.js":        "./scripts/illustrator-font-role-opacity.js?v=modulair-27",
+        "./scripts/illustrator-font-role-picks.js":          "./scripts/illustrator-font-role-picks.js?v=modulair-27",
+        "./scripts/illustrator-font-role-preset-catalog.js": "./scripts/illustrator-font-role-preset-catalog.js?v=modulair-27",
+        "./scripts/illustrator-font-role-preview.js":        "./scripts/illustrator-font-role-preview.js?v=modulair-27",
+        "./scripts/illustrator-font-role-props.js":          "./scripts/illustrator-font-role-props.js?v=modulair-27",
+        "./scripts/illustrator-font-role-select.js":         "./scripts/illustrator-font-role-select.js?v=modulair-27",
+        "./scripts/illustrator-font-role-site-sync.js":      "./scripts/illustrator-font-role-site-sync.js?v=modulair-27",
+        "./scripts/illustrator-font-role-typo.js":           "./scripts/illustrator-font-role-typo.js?v=modulair-27",
+        "./scripts/illustrator-font-roles.js":               "./scripts/illustrator-font-roles.js?v=modulair-27",
+        "./scripts/illustrator-layout-preview.js":           "./scripts/illustrator-layout-preview.js?v=modulair-27",
+        "./scripts/illustrator-layout-props.js":               "./scripts/illustrator-layout-props.js?v=modulair-27",
+        "./scripts/illustrator-layout-select.js":              "./scripts/illustrator-layout-select.js?v=modulair-27",
+        "./scripts/illustrator-layout.js":                     "./scripts/illustrator-layout.js?v=modulair-27",
+        "./scripts/illustrator-modules.js":                  "./scripts/illustrator-modules.js?v=modulair-27",
+        "./scripts/illustrator-notities.js":                   "./scripts/illustrator-notities.js?v=modulair-27",
+        "./scripts/illustrator-panelen.js":                  "./scripts/illustrator-panelen.js?v=modulair-27",
+        "./scripts/illustrator-picker.js":                   "./scripts/illustrator-picker.js?v=modulair-27",
+        "./scripts/illustrator-podium-row-refs.js":          "./scripts/illustrator-podium-row-refs.js?v=modulair-27",
+        "./scripts/illustrator-preview-props.js":            "./scripts/illustrator-preview-props.js?v=modulair-27",
+        "./scripts/illustrator-preview-row-content.js":      "./scripts/illustrator-preview-row-content.js?v=modulair-27",
+        "./scripts/illustrator-preview-row-hydrate.js":      "./scripts/illustrator-preview-row-hydrate.js?v=modulair-27",
+        "./scripts/illustrator-preview-row-voorbeeld.js":    "./scripts/illustrator-preview-row-voorbeeld.js?v=modulair-27",
+        "./scripts/illustrator-right-pane.js":               "./scripts/illustrator-right-pane.js?v=modulair-27",
+        "./scripts/illustrator-row-preview-extract.js":      "./scripts/illustrator-row-preview-extract.js?v=modulair-27",
+        "./scripts/illustrator-sites.js":                    "./scripts/illustrator-sites.js?v=modulair-27",
+        "./scripts/illustrator-site-style.js":               "./scripts/illustrator-site-style.js?v=modulair-27",
+        "./scripts/illustrator-sjablonen.js":                "./scripts/illustrator-sjablonen.js?v=modulair-27",
+        "./scripts/illustrator-tekst-preview.js":            "./scripts/illustrator-tekst-preview.js?v=modulair-27",
+        "./scripts/illustrator-tekst.js":                    "./scripts/illustrator-tekst.js?v=modulair-27",
+        "./scripts/illustrator-url.js":                      "./scripts/illustrator-url.js?v=modulair-27",
+        "./scripts/kern/dom.js":                             "./scripts/kern/dom.js?v=modulair-27",
+        "./scripts/panel-ui.js":                             "./scripts/panel-ui.js?v=modulair-27",
+        "./scripts/spiegel.js":                              "./scripts/spiegel.js?v=modulair-27",
+        "./scripts/tekst-effect.js":                        "./scripts/tekst-effect.js?v=modulair-27",
+        "./scripts/text-roles.js":                           "./scripts/text-roles.js?v=modulair-27"
+      }
+    }
+    </script>
+    <!-- @importmap-end -->
+  </head>
+  <body>
+    <div
+      id="illustrator-server-banner"
+      class="illustrator-server-banner"
+      role="alert"
+      hidden
+    >
+      <strong>PHP-backend niet bereikbaar</strong>
+      <span id="illustrator-server-hint" class="illustrator-server-banner__hint"></span>
+    </div>
+    <div class="podium">
+      <div></div>
+      <div class="podium__midden">
+        <div></div>
+        <div class="podium__vulling">
+          <div class="gridshell gridshell--illustrator illustrator-shell">
+            <div class="cel illustrator-shell__controls voorbeeld-meta">
+              <div class="voorbeeld-meta__rij illustrator-meta__rij--site">
+                <select id="website" aria-label="Website"></select>
+                <select id="onderdeel" aria-label="Onderdeel">
+                  <option value="">— eerst website —</option>
+                </select>
+              </div>
+              <div class="voorbeeld-meta__rij illustrator-meta__rij--sjabloon">
+                <select id="sjabloon" aria-label="Sectiesjabloon" data-pane="layout"></select>
+                <button type="button" id="toevoegen" class="voorbeeld-meta__code-knop">Toevoegen</button>
+              </div>
+              <div class="voorbeeld-meta__rij illustrator-meta__rij--tekst">
+                <select id="tekst-sjabloon" aria-label="Tekstsjabloon" data-pane="tekst">
+                  <option value="">— tekst —</option>
+                </select>
+                <button type="button" id="toevoegen-tekst" class="voorbeeld-meta__code-knop">Toevoegen</button>
+              </div>
+              <div class="voorbeeld-meta__rij illustrator-meta__rij--font-role">
+                <select id="font-role" aria-label="Data-role" data-pane="font" disabled>
+                  <option value="">— eerst website —</option>
+                </select>
+              </div>
+              <div class="voorbeeld-meta__rij illustrator-meta__rij--font-role-tekst">
+                <label class="illustrator-font-role-tekst__label" for="font-role-tekst">Tekst voor rol</label>
+                <input id="font-role-tekst" type="text" autocomplete="off" spellcheck="true" value="Voorbeeld tekst 357" placeholder="Typ tekst…" data-pane="font" data-pane-keuze="font-role" disabled />
+              </div>
+              <p class="illustrator-i18n-link">
+                <a id="illustrator-i18n-link" href="../websites/" target="_blank">Teksten per taal (HTML)</a>
+              </p>
+              <p id="illustrator-status" class="voorbeeld-meta__status" role="status" aria-live="polite" hidden></p>
+              <div class="illustrator-notities">
+                <label class="illustrator-preview-props__label" for="illustrator-notities-veld">Notities</label>
+                <textarea
+                  id="illustrator-notities-veld"
+                  class="illustrator-notities__veld"
+                  placeholder="Schrijf je notities hier…"
+                  spellcheck="true"
+                ></textarea>
+              </div>
+            </div>
+
+            <div id="illustrator-right" class="illustrator-shell__right illustrator-shell__right--empty-mode">
+              <p id="illustrator-right-empty" class="illustrator-pane illustrator-pane--empty illustrator-right-empty">— kies sectiesjabloon, tekst of data-role —</p>
+              <div id="illustrator-layout-preview-stack" class="illustrator-pane illustrator-pane--layout illustrator-layout-preview-stack" hidden>
+                <div id="illustrator-layout-props" class="illustrator-layout-props" hidden></div>
+                <div id="illustrator-layout-preview" class="illustrator-layout-preview" aria-label="Sectiesjabloon voorbeeld"></div>
+              </div>
+              <div id="illustrator-tekst-preview-stack" class="illustrator-pane illustrator-pane--tekst illustrator-tekst-preview-stack" hidden>
+                <div id="illustrator-preview-props" class="illustrator-preview-props" hidden></div>
+                <div class="cel illustrator-shell__preview" id="illustrator-preview" aria-label="Voorbeeld">
+                  <p class="illustrator-preview__placeholder">— tekst —</p>
+                </div>
+              </div>
+              <div id="illustrator-font-role-preview-stack" class="illustrator-pane illustrator-pane--font illustrator-font-role-preview-stack" hidden>
+                <div id="illustrator-font-role-preview" class="illustrator-font-role-preview" aria-label="Data-role voorbeeld"></div>
+                <div id="illustrator-font-role-props" class="illustrator-preview-props illustrator-font-role-props" aria-label="Data-role instellingen"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+      <div></div>
+    </div>
+    <script type="module" src="scripts/illustrator.js?v=modulair-27"></script>
+  </body>
+</html>

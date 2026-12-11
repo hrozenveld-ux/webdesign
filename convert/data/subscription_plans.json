@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "name": "Maandelijks",
+        "slug": "maandelijks",
+        "description": "Elke maand een nieuw boeket. Het oude boeket nemen we gratis mee terug.",
+        "price_per_month": 29.95,
+        "swap_interval_months": 1,
+        "is_popular": true,
+        "sort_order": 1
+    },
+    {
+        "id": 2,
+        "name": "Tweemaandelijks",
+        "slug": "tweemaandelijks",
+        "description": "Om de twee maanden een nieuw boeket. Ideaal voor wie graag wat vaker wisselt.",
+        "price_per_month": 24.95,
+        "swap_interval_months": 2,
+        "is_popular": false,
+        "sort_order": 2
+    },
+    {
+        "id": 3,
+        "name": "Per kwartaal",
+        "slug": "per-kwartaal",
+        "description": "Elke drie maanden een nieuw boeket. Een voordelige optie met seizoenswisseling.",
+        "price_per_month": 19.95,
+        "swap_interval_months": 3,
+        "is_popular": false,
+        "sort_order": 3
+    }
+]

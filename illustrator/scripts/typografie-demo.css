@@ -1,0 +1,167 @@
+/* ============================================================
+ * bestand:   scripts/typografie-demo.css
+ * doel:      fonts + sierletter + demo-layout voor examples-sjablonen
+ * doc:       TYPOGRAFIE.md
+ * schaal:    §7 — --xw / --fh
+ * ============================================================ */
+
+@font-face {
+  font-family: "Aldrich";
+  src: url("../multimedia/fonts/Aldrich-Regular.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TomorrowSemiBold";
+  src: url("../multimedia/fonts/Tomorrow-SemiBold.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Electrolize";
+  src: url("../multimedia/fonts/Electrolize-Regular.ttf") format("truetype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+.typografie-demo {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: calc(var(--xw) * 28) calc(var(--xw) * 24);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 36);
+  background:
+    linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.35)),
+    radial-gradient(ellipse 80% 55% at 25% 35%, #3d5a40, transparent 55%),
+    radial-gradient(ellipse 65% 45% at 85% 75%, #6b3a22, transparent 50%),
+    linear-gradient(145deg, #141c28, #1a1210 55%, #0c1410);
+  color: rgb(220 220 220 / 0.75);
+  -webkit-font-smoothing: antialiased;
+}
+
+.typografie-demo__blok {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--xw) * 12);
+}
+
+.typografie-demo__label {
+  margin: 0;
+  font-size: calc(var(--fh) * 0.7);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.4);
+  font-family: system-ui, sans-serif;
+}
+
+.typografie-demo__menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 8) calc(var(--xw) * 18);
+}
+
+.typografie-demo__menu a {
+  text-decoration: none;
+  font-family: "Aldrich", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: calc(var(--xw) * 28);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #f5c542;
+  text-shadow:
+    0 calc(var(--xw) * 0.4) 0 #8a6a12,
+    0 calc(var(--xw) * 0.8) 0 #5c450c,
+    0 calc(var(--xw) * 1.2) 0 #2e2206,
+    0 calc(var(--xw) * 1.6) calc(var(--xw) * 0.8) rgb(0 0 0 / 0.45);
+}
+
+.typografie-demo__display {
+  margin: 0;
+  font-family: "TomorrowSemiBold", serif;
+  font-size: calc(var(--xw) * 32);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: #e8d5a3;
+  text-shadow:
+    0 calc(var(--xw) * 0.5) 0 #8a6a12,
+    0 calc(var(--xw) * 1) 0 #5c450c,
+    0 calc(var(--xw) * 1.5) calc(var(--xw) * 0.6) rgb(0 0 0 / 0.5);
+}
+
+/* Sierletter — subtiele verticale diepte */
+.typografie-demo__sier {
+  --d: 1;
+  --stap: 0.011em;
+  --g-0: #edd9a0;
+  --g-1: #d4b45c;
+  --g-2: #c09a38;
+  --g-3: #9a7a28;
+  --g-4: #6e5620;
+  --g-5: #3d3014;
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: "Electrolize", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: calc(var(--xw) * 22);
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.typografie-demo__sier-diepte,
+.typografie-demo__sier-vlak {
+  display: block;
+}
+
+.typografie-demo__sier-diepte {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: transparent;
+  transform: translateY(calc(var(--d) * var(--stap) * -4));
+  text-shadow:
+    0 calc(var(--d) * var(--stap) * 1) 0 var(--g-3),
+    0 calc(var(--d) * var(--stap) * 2) 0.2px var(--g-4),
+    0 calc(var(--d) * var(--stap) * 3) 0.35px var(--g-4),
+    0 calc(var(--d) * var(--stap) * 4) 0.45px var(--g-5),
+    0 calc(var(--d) * var(--stap) * 5) 0.55px var(--g-5),
+    0 calc(var(--d) * var(--stap) * 6) calc(var(--d) * 0.06em) rgb(0 0 0 / 0.55);
+  pointer-events: none;
+  user-select: none;
+}
+
+.typografie-demo__sier-vlak {
+  position: relative;
+  transform: translateY(calc(var(--d) * var(--stap) * -4));
+  background-image: linear-gradient(180deg, var(--g-0) 0%, var(--g-1) 35%, var(--g-2) 70%, var(--g-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.typografie-demo__sier--zilver {
+  --g-0: #dde2e8;
+  --g-1: #c2c8d0;
+  --g-2: #9aa3ae;
+  --g-3: #6d7582;
+  --g-4: #454c56;
+  --g-5: #22262c;
+}
+
+#voorbeeld-inhoud > .typografie-demo {
+  align-self: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.podium--typografie #voorbeeld-inhoud {
+  overflow: auto;
+  padding: 0;
+}

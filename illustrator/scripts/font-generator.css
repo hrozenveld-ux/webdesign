@@ -1,0 +1,1296 @@
+/* ============================================================
+ * font-generator.css — lab UI + kristal-preview (mil × --xw)
+ * ============================================================ */
+
+/* standaard.css: body overflow:hidden — lab-pagina mag scrollen (volledig scherm) */
+html.fontlab-page,
+html.fontlab-page body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fontlab__leeg {
+  margin: calc(var(--xw) * 12);
+  padding: calc(var(--xw) * 12) calc(var(--xw) * 14);
+  border-radius: calc(var(--xw) * 6);
+  background: var(--vlak, #f4f5f7);
+  color: #475569;
+  font-size: calc(var(--xw) * 12);
+  line-height: 1.5;
+}
+
+.fontlab {
+  --fontlab-ui-bg: #0c0e12;
+  --fontlab-ui-panel: #14181f;
+  --fontlab-ui-border: #2a313c;
+  --fontlab-ui-text: #c5cdd8;
+  --fontlab-ui-muted: #7a8494;
+  --fontlab-ui-accent: #e6c86a;
+  min-height: 100%;
+  color: var(--fontlab-ui-text);
+  font-family: system-ui, sans-serif;
+  font-size: calc(var(--xw) * 14);
+  line-height: 1.45;
+  background: var(--fontlab-ui-bg);
+}
+
+.fontlab__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: calc(var(--xw) * 12);
+  padding: calc(var(--xw) * 14);
+  max-width: calc(var(--xw) * 980);
+  margin-inline: auto;
+  align-items: start;
+  box-sizing: border-box;
+}
+
+.fontlab__kop {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: calc(var(--xw) * 10) calc(var(--xw) * 16);
+  padding-bottom: calc(var(--xw) * 8);
+  border-bottom: 1px solid var(--fontlab-ui-border);
+}
+
+.fontlab__titel {
+  margin: 0;
+  font-size: calc(var(--xw) * 20);
+  font-weight: 600;
+  color: #eef1f6;
+}
+
+.fontlab__sub {
+  margin: calc(var(--xw) * 4) 0 0;
+  color: var(--fontlab-ui-muted);
+  font-size: calc(var(--xw) * 13);
+  flex: 1 1 100%;
+}
+
+.fontlab__veld {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 4);
+  min-width: calc(var(--xw) * 140);
+}
+
+.fontlab__veld label {
+  font-size: calc(var(--xw) * 12);
+  color: var(--fontlab-ui-muted);
+}
+
+.fontlab__veld select,
+.fontlab__veld input[type="text"] {
+  font: inherit;
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 8);
+  border-radius: calc(var(--xw) * 4);
+  border: 1px solid var(--fontlab-ui-border);
+  background: var(--fontlab-ui-panel);
+  color: inherit;
+}
+
+.fontlab__bron {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--xw) * 10);
+  margin-bottom: calc(var(--xw) * 12);
+  padding-bottom: calc(var(--xw) * 10);
+  border-bottom: 1px solid var(--fontlab-ui-border);
+}
+
+@media (max-width: 36rem) {
+  .fontlab__bron {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fontlab__paneel {
+  background: var(--fontlab-ui-panel);
+  border: 1px solid var(--fontlab-ui-border);
+  border-radius: calc(var(--xw) * 8);
+  padding: calc(var(--xw) * 12);
+}
+
+.fontlab__paneel select {
+  position: relative;
+  z-index: 2;
+}
+
+.fontlab__paneel-titel {
+  margin: 0 0 calc(var(--xw) * 10);
+  font-size: calc(var(--xw) * 13);
+  font-weight: 600;
+  color: var(--fontlab-ui-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fontlab__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 6);
+  margin-bottom: calc(var(--xw) * 10);
+}
+
+.fontlab__tab {
+  font: inherit;
+  font-size: calc(var(--xw) * 12);
+  padding: calc(var(--xw) * 5) calc(var(--xw) * 10);
+  border-radius: calc(var(--xw) * 20);
+  border: 1px solid var(--fontlab-ui-border);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.fontlab__tab[aria-selected="true"] {
+  border-color: var(--fontlab-ui-accent);
+  color: #fff8e0;
+  background: rgb(230 200 106 / 0.12);
+}
+
+.fontlab__schuif {
+  margin-bottom: calc(var(--xw) * 10);
+}
+
+.fontlab__schuif-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: calc(var(--xw) * 4);
+  font-size: calc(var(--xw) * 12);
+}
+
+.fontlab__schuif-head output {
+  font-variant-numeric: tabular-nums;
+  color: var(--fontlab-ui-muted);
+}
+
+.fontlab__schuif input[type="range"] {
+  width: 100%;
+  accent-color: var(--fontlab-ui-accent);
+}
+
+.fontlab__kleuren-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--xw) * 8);
+  margin-bottom: calc(var(--xw) * 10);
+}
+
+@media (max-width: 36rem) {
+  .fontlab__kleuren-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.fontlab__kleur {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--xw) * 4);
+  min-width: 0;
+}
+
+.fontlab__kleur label {
+  font-size: calc(var(--xw) * 10);
+  color: var(--fontlab-ui-muted);
+  line-height: 1.25;
+}
+
+.fontlab__kleur input[type="color"] {
+  width: 100%;
+  height: calc(var(--xw) * 32);
+  padding: 0;
+  border: 1px solid var(--fontlab-ui-border);
+  border-radius: calc(var(--xw) * 4);
+  background: none;
+  cursor: pointer;
+}
+
+.fontlab__glow-vrij {
+  width: 100%;
+  margin-bottom: calc(var(--xw) * 10);
+}
+
+.fontlab__check {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--xw) * 8);
+  margin-bottom: calc(var(--xw) * 8);
+  font-size: calc(var(--xw) * 12);
+}
+
+.fontlab__check input {
+  accent-color: var(--fontlab-ui-accent);
+}
+
+.fontlab__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 6);
+  margin-bottom: calc(var(--xw) * 10);
+}
+
+.fontlab__preset-knop {
+  font: inherit;
+  font-size: calc(var(--xw) * 11);
+  padding: calc(var(--xw) * 4) calc(var(--xw) * 8);
+  border-radius: calc(var(--xw) * 4);
+  border: 1px solid var(--fontlab-ui-border);
+  background: #1a2029;
+  color: inherit;
+  cursor: pointer;
+}
+
+.fontlab__preset-knop:hover {
+  border-color: var(--fontlab-ui-accent);
+}
+
+.fontlab__rijen {
+  /* Smalle lab-kolom: voorkom te kleine --xw → microscopische glyphs */
+  --fontlab-xw: max(var(--xw), 0.88px);
+}
+
+.fontlab__rijen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--xw) * 10);
+  align-content: start;
+}
+
+.fontlab__rijen--focus {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+  min-height: 100%;
+}
+
+.fontlab__rijen--focus > :not(.fontlab-preview--expanded) {
+  display: none !important;
+}
+
+.fontlab__rijen--focus > .fontlab-preview--expanded {
+  grid-column: 1 / -1;
+  min-height: min(70vh, 100%);
+  align-self: stretch;
+}
+
+.fontlab-rij--span-breed {
+  grid-column: 1 / -1;
+}
+
+.fontlab-rij {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--fontlab-rij-h, calc(var(--xw) * 190));
+  border-radius: calc(var(--xw) * 8);
+  overflow: hidden;
+  background-color: var(--rij-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: calc(var(--xw) * 8) calc(var(--xw) * 12);
+  border: 1px solid rgb(255 255 255 / 0.06);
+  cursor: pointer;
+  transition:
+    min-height 0.25s ease,
+    padding 0.25s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.fontlab-rij.fontlab-preview--expanded {
+  height: auto;
+  min-height: 70vh;
+  padding: calc(var(--xw) * 14) calc(var(--xw) * 16);
+}
+
+.fontlab-rij.fontlab-preview--expanded .fontlab-rij__inhoud {
+  width: 100%;
+  max-width: 100%;
+  gap: calc(var(--xw) * 14);
+}
+
+.fontlab-rij--actief {
+  border-color: var(--fontlab-ui-accent);
+  box-shadow: 0 0 0 calc(var(--xw) * 1.5) rgb(230 200 106 / 0.2);
+}
+
+.fontlab-rij__opslaan {
+  position: absolute;
+  top: calc(var(--xw) * 10);
+  right: calc(var(--xw) * 10);
+  z-index: 2;
+  font: inherit;
+  font-size: calc(var(--xw) * 10);
+  padding: calc(var(--xw) * 4) calc(var(--xw) * 8);
+  border-radius: calc(var(--xw) * 4);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(0 0 0 / 0.45);
+  color: #f0f4f8;
+  cursor: pointer;
+}
+
+.fontlab-rij__opslaan:hover {
+  border-color: var(--fontlab-ui-accent);
+}
+
+.fontlab-rij__label {
+  margin: 0 0 calc(var(--xw) * 8);
+  font-size: calc(var(--xw) * 11);
+  color: color-mix(in srgb, var(--rij-inhoud) 70%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.fontlab-menu-balk {
+  grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--rij-bg, var(--vlak, #f3efe6));
+  color: var(--rij-inhoud, #3d342c);
+  --fontlab-menu-compact: 0.58;
+  min-height: calc(var(--xw) * 36);
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 12);
+  border-radius: calc(var(--xw) * 6);
+  border: 1px solid color-mix(in srgb, var(--rij-inhoud, #3d342c) 12%, transparent);
+  box-shadow: 0 calc(var(--xw) * 1) calc(var(--xw) * 2) rgb(15 23 42 / 0.06);
+  cursor: pointer;
+  transition:
+    min-height 0.25s ease,
+    padding 0.25s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fontlab-menu-balk--actief,
+.fontlab-menu-balk.fontlab-preview--expanded {
+  border-color: var(--fontlab-ui-accent);
+  box-shadow: 0 0 0 calc(var(--xw) * 1) rgb(230 200 106 / 0.18);
+}
+
+.fontlab-menu-balk__label {
+  margin: 0 0 calc(var(--xw) * 6);
+  font-size: calc(var(--xw) * 10);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--rij-inhoud, #3d342c) 65%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.fontlab-menu-balk__site {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto;
+  align-items: center;
+  column-gap: calc(var(--xw) * 10);
+  min-height: calc(var(--xw) * 30);
+}
+
+.fontlab-menu-balk__site > [data-part="logo"] {
+  grid-column: 1;
+}
+
+.fontlab-menu-balk__site > [data-part="naam"] {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.fontlab-menu-balk__site > [data-part="menu"] {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.fontlab-menu-balk .fontlab-deel {
+  transform: scale(var(--fontlab-menu-compact));
+  transform-origin: left center;
+}
+
+.fontlab-menu-balk__site > [data-part="menu"].fontlab-deel {
+  transform-origin: right center;
+}
+
+.fontlab-menu-balk .fontlab-deel__logo-plaat {
+  min-width: calc(var(--fontlab-xw, var(--xw)) * 14);
+  min-height: calc(var(--fontlab-xw, var(--xw)) * 14);
+  font-size: calc(var(--fontlab-xw, var(--xw)) * 5);
+}
+
+.fontlab-menu-balk.fontlab-preview--expanded {
+  --fontlab-menu-compact: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--xw) * 12) calc(var(--xw) * 16);
+  min-height: min(70vh, 100%);
+}
+
+.fontlab-menu-balk.fontlab-preview--expanded .fontlab-menu-balk__site {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--xw) * 8);
+  align-items: center;
+  min-height: 0;
+}
+
+.fontlab-menu-balk.fontlab-preview--expanded .fontlab-menu-balk__site > [data-part="logo"] {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: start;
+  align-self: center;
+}
+
+.fontlab-menu-balk.fontlab-preview--expanded .fontlab-menu-balk__site > [data-part="naam"] {
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: start;
+  align-self: center;
+  width: 100%;
+}
+
+.fontlab-menu-balk.fontlab-preview--expanded .fontlab-menu-balk__site > [data-part="menu"] {
+  grid-row: 3;
+  grid-column: 1;
+  justify-self: start;
+  align-self: center;
+  width: 100%;
+}
+
+.fontlab-menu-balk.fontlab-preview--expanded .fontlab-deel {
+  transform: scale(1);
+  transform-origin: center left;
+}
+
+.fontlab-menu-balk.fontlab-preview--expanded .fontlab-rij__menu {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.fontlab-menu-balk .fontlab-deel__badge {
+  color: #94a3b8;
+}
+
+.fontlab-menu-balk .fontlab-deel__logo-plaat {
+  border-color: rgb(30 41 59 / 0.2);
+  color: #334155;
+}
+
+.fontlab-footer-balk {
+  grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--rij-bg, var(--vlak-donker, #e2e5ea));
+  color: var(--rij-inhoud, #6b7280);
+  --fontlab-footer-compact: 0.58;
+  min-height: calc(var(--xw) * 32);
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 12);
+  border-radius: calc(var(--xw) * 6);
+  border: 1px solid color-mix(in srgb, var(--rij-inhoud, #6b7280) 12%, transparent);
+  box-shadow: 0 calc(var(--xw) * 1) calc(var(--xw) * 2) rgb(15 23 42 / 0.06);
+  cursor: pointer;
+  transition:
+    min-height 0.25s ease,
+    padding 0.25s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fontlab-footer-balk--actief,
+.fontlab-footer-balk.fontlab-preview--expanded {
+  border-color: var(--fontlab-ui-accent);
+  box-shadow: 0 0 0 calc(var(--xw) * 1) rgb(230 200 106 / 0.18);
+}
+
+.fontlab-footer-balk__label {
+  margin: 0 0 calc(var(--xw) * 6);
+  font-size: calc(var(--xw) * 10);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--rij-inhoud, #6b7280) 65%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.fontlab-footer-balk__site {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto;
+  align-items: center;
+  column-gap: calc(var(--xw) * 10);
+  min-height: calc(var(--xw) * 28);
+}
+
+.fontlab-footer-balk__site > [data-part="voetLinks"] {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.fontlab-footer-balk__site > [data-part="voetMidden"] {
+  grid-column: 2;
+  justify-self: center;
+  text-align: center;
+}
+
+.fontlab-footer-balk__site > [data-part="voetRechts"] {
+  grid-column: 3;
+  justify-self: end;
+  text-align: right;
+}
+
+.fontlab-footer-balk .fontlab-deel {
+  transform: scale(var(--fontlab-footer-compact));
+  transform-origin: left center;
+}
+
+.fontlab-footer-balk__site > [data-part="voetMidden"].fontlab-deel {
+  transform-origin: center center;
+}
+
+.fontlab-footer-balk__site > [data-part="voetRechts"].fontlab-deel {
+  transform-origin: right center;
+}
+
+.fontlab-footer-balk.fontlab-preview--expanded {
+  --fontlab-footer-compact: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--xw) * 12) calc(var(--xw) * 16);
+  min-height: min(70vh, 100%);
+}
+
+.fontlab-footer-balk.fontlab-preview--expanded .fontlab-footer-balk__site {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--xw) * 8);
+  align-items: center;
+  min-height: 0;
+}
+
+.fontlab-footer-balk.fontlab-preview--expanded .fontlab-footer-balk__site > [data-part="voetLinks"] {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: start;
+  align-self: center;
+  text-align: left;
+}
+
+.fontlab-footer-balk.fontlab-preview--expanded .fontlab-footer-balk__site > [data-part="voetMidden"] {
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: start;
+  align-self: center;
+  text-align: left;
+  width: 100%;
+}
+
+.fontlab-footer-balk.fontlab-preview--expanded .fontlab-footer-balk__site > [data-part="voetRechts"] {
+  grid-row: 3;
+  grid-column: 1;
+  justify-self: start;
+  align-self: center;
+  text-align: left;
+  width: 100%;
+}
+
+.fontlab-footer-balk.fontlab-preview--expanded .fontlab-deel {
+  transform: scale(1);
+  transform-origin: center left;
+}
+
+.fontlab-footer-balk .fontlab-deel__badge {
+  color: #94a3b8;
+}
+
+.fontlab-rij__chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--xw) * 8) calc(var(--xw) * 12);
+}
+
+.fontlab-rij__inhoud {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 92%;
+  gap: calc(var(--xw) * 4);
+  container-type: size;
+}
+
+.fontlab-rij__inhoud > .fontlab-deel {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.fontlab-rij__inhoud > .fontlab-deel .fontlab-glyph {
+  font-size: min(calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 96)), 26cqh);
+}
+
+.fontlab-rij__inhoud > .fontlab-deel .fontlab-crystal__svg {
+  height: min(calc(var(--lab-fh, 96) * var(--fontlab-xw, var(--xw, 1px)) * 2.55), 31cqh);
+}
+
+.fontlab-deel {
+  position: relative;
+  cursor: pointer;
+  border-radius: calc(var(--xw) * 4);
+  outline: 1px dashed transparent;
+  outline-offset: calc(var(--xw) * 2);
+  transition: outline-color 0.15s ease;
+}
+
+.fontlab-deel:hover {
+  outline-color: rgb(230 200 106 / 0.45);
+}
+
+.fontlab-deel__badge {
+  position: absolute;
+  top: calc(var(--xw) * -2);
+  left: 0;
+  font-size: calc(var(--xw) * 8);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(230 200 106 / 0.85);
+  pointer-events: none;
+}
+
+.fontlab-deel--kop .fontlab-deel__badge {
+  color: rgb(255 220 140 / 0.9);
+}
+
+.fontlab-deel--subkop .fontlab-deel__badge {
+  color: rgb(180 220 255 / 0.85);
+}
+
+.fontlab-deel--txt .fontlab-deel__badge {
+  color: rgb(200 200 200 / 0.75);
+}
+
+.fontlab-deel__logo-plaat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 48) * 0.55);
+  min-height: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 48) * 0.55);
+  font-size: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 48) * 0.22);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: calc(var(--xw) * 4);
+  color: var(--rij-inhoud, #fff);
+}
+
+.fontlab-rij--eigen-stijl .fontlab-rij__label::after {
+  content: " · eigen stijl";
+  font-weight: normal;
+  opacity: 0.75;
+}
+
+.fontlab__rollen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 6);
+  margin-bottom: calc(var(--xw) * 6);
+}
+
+.fontlab__rol {
+  font: inherit;
+  font-size: calc(var(--xw) * 11);
+  padding: calc(var(--xw) * 4) calc(var(--xw) * 10);
+  border-radius: calc(var(--xw) * 6);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: rgb(0 0 0 / 0.25);
+  color: var(--fontlab-ui-fg, #e8ecf0);
+  cursor: pointer;
+}
+
+.fontlab__rol.is-actief {
+  border-color: var(--fontlab-ui-accent);
+  box-shadow: 0 0 0 calc(var(--xw) * 1) rgb(230 200 106 / 0.25);
+}
+
+.fontlab__rol-hint {
+  margin: 0 0 calc(var(--xw) * 8);
+  font-size: calc(var(--xw) * 10);
+  color: var(--fontlab-ui-muted);
+  line-height: 1.45;
+}
+
+.fontlab__huisstijl-acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 6);
+  margin-bottom: calc(var(--xw) * 12);
+}
+
+.fontlab__huisstijl-acties .fontlab__preset-knop:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fontlab__tab--menu.is-actief,
+.fontlab__tab--menu[aria-selected="true"],
+.fontlab__tab--footer.is-actief,
+.fontlab__tab--footer[aria-selected="true"] {
+  border-color: var(--fontlab-ui-accent);
+}
+
+.fontlab-rij__menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 6) calc(var(--xw) * 14);
+  justify-content: flex-end;
+}
+
+.fontlab-deel[data-part="menu"] {
+  margin-left: auto;
+}
+
+/* —— glyph lagen (zelfde tactiek als glas-menu, vars van JS) —— */
+
+.fontlab-glyph {
+  position: relative;
+  display: inline-flex;
+  font-family: var(--lab-font-family, system-ui);
+  font-size: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 96));
+  font-weight: var(--lab-font-weight, 500);
+  letter-spacing: var(--lab-letter-spacing, 0);
+  text-transform: var(--lab-text-transform, none);
+  line-height: 1;
+  isolation: isolate;
+  /* Buitengloed: reageert duidelijk op --lab-glow-r (mil) */
+  filter: drop-shadow(
+      0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * (0.4 + var(--lab-glow-strength, 0.7)))
+      var(--lab-glow-color, transparent)
+    )
+    drop-shadow(
+      0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 2 * (0.35 + var(--lab-glow-strength, 0.7)))
+      var(--lab-glow-color-zacht, transparent)
+    );
+}
+
+.fontlab-glyph__vlak,
+.fontlab-glyph__rand,
+.fontlab-glyph__mist,
+.fontlab-glyph__shimmer,
+.fontlab-glyph__glint {
+  display: block;
+  white-space: nowrap;
+}
+
+.fontlab-glyph__rand,
+.fontlab-glyph__mist,
+.fontlab-glyph__shimmer,
+.fontlab-glyph__glint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Onder: doorzichtig lichaam (foto schijnt) — boven: contour + kristal-halo */
+.fontlab-glyph__vlak {
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--lab-fill-color, #fff) calc(var(--lab-fill-opacity, 0) * 35%), transparent),
+    color-mix(in srgb, var(--lab-fill-color, #fff) calc(var(--lab-fill-opacity, 0) * 85%), transparent) 45%,
+    color-mix(in srgb, var(--lab-fill-color, #fff) calc(var(--lab-fill-opacity, 0) * 30%), transparent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fontlab-glyph__rand {
+  z-index: 2;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-edge-w, 0.26)) var(--lab-edge-stroke, rgb(0 0 0 / 0.55));
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 0.85) var(--lab-glow-color, transparent),
+    0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 1.75) var(--lab-glow-color-zacht, transparent);
+}
+
+.fontlab-glyph--blend .fontlab-glyph__rand {
+  mix-blend-mode: difference;
+}
+
+.fontlab-glyph__mist {
+  z-index: 3;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-mist-w, 0.14)) var(--lab-mist-stroke, rgb(255 255 255 / 0.5));
+  filter: drop-shadow(0 calc(var(--xw) * -0.35) calc(var(--xw) * 0.55) var(--lab-edge-light-stroke, rgb(255 255 255 / 0.45)));
+  text-shadow: 0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 0.5) var(--lab-glow-color-zacht, transparent);
+  opacity: calc(0.35 + var(--lab-halo-strength, 0.5) * 0.65);
+}
+
+.fontlab-glyph__shimmer {
+  z-index: 4;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-edge-w, 0.22) * 0.45) var(--lab-spark-stroke, transparent);
+  paint-order: stroke fill;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 36%,
+    var(--lab-spark-core, rgb(255 255 255 / 0.5)) 50%,
+    transparent 64%,
+    transparent 100%
+  );
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: var(--lab-spark-strength, 0);
+  mix-blend-mode: screen;
+  filter: blur(calc(var(--xw) * 0.12));
+}
+
+.fontlab-glyph--shimmer .fontlab-glyph__shimmer {
+  animation: cat-edge-shimmer calc(var(--lab-spark-dur, 10s) * 3.6) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-shimmer, var(--cat-svg-phase, 0)) * var(--lab-spark-dur, 10s) * -3.6);
+}
+
+.fontlab-glyph--shimmer .fontlab-glyph__mist {
+  animation: cat-mist-glimpse calc(var(--lab-spark-dur, 10s) * 3.1) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-mist, 0) * var(--lab-spark-dur, 10s) * -3.1);
+}
+
+@keyframes cat-edge-shimmer {
+  0%,
+  78% {
+    background-position: 115% 50%;
+    opacity: 0.35;
+  }
+  86% {
+    background-position: 50% 50%;
+    opacity: calc(var(--lab-spark-strength, 0.5) * 0.85);
+  }
+  94%,
+  100% {
+    background-position: -15% 50%;
+    opacity: 0.35;
+  }
+}
+
+@keyframes cat-mist-glimpse {
+  0%,
+  87%,
+  100% {
+    opacity: calc(0.34 + var(--lab-halo-strength, 0.5) * 0.58);
+  }
+  92% {
+    opacity: calc(0.37 + var(--lab-halo-strength, 0.5) * 0.64);
+  }
+  96% {
+    opacity: calc(0.35 + var(--lab-halo-strength, 0.5) * 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fontlab-glyph--shimmer .fontlab-glyph__shimmer,
+  .fontlab-glyph--shimmer .fontlab-glyph__mist,
+  .fontlab-glyph--prisma .fontlab-glyph__glint,
+  .fontlab-glyph--prisma .fontlab-glyph__vlak {
+    animation: none !important;
+  }
+}
+
+.fontlab__export {
+  min-height: 0;
+  margin-top: calc(var(--xw) * 10);
+  border: 1px solid var(--fontlab-ui-border);
+  border-radius: calc(var(--xw) * 6);
+  background: var(--fontlab-ui-panel);
+}
+
+.fontlab__export-sum {
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 10);
+  font-size: calc(var(--xw) * 12);
+  font-weight: 600;
+  color: var(--fontlab-ui-accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fontlab__export-sum::-webkit-details-marker {
+  display: none;
+}
+
+.fontlab__export-inhoud {
+  padding: 0 calc(var(--xw) * 10) calc(var(--xw) * 10);
+}
+
+.fontlab__export-json-label {
+  display: block;
+  margin-top: calc(var(--xw) * 10);
+}
+
+html.fontlab-page .fontlab__export[open] .fontlab__export-inhoud {
+  max-height: min(28vh, calc(var(--xw) * 200));
+  overflow: auto;
+}
+
+.fontlab__export textarea {
+  width: 100%;
+  min-height: calc(var(--xw) * 72);
+  max-height: calc(var(--xw) * 120);
+  font-family: ui-monospace, monospace;
+  font-size: calc(var(--xw) * 11);
+  padding: calc(var(--xw) * 10);
+  border-radius: calc(var(--xw) * 6);
+  border: 1px solid var(--fontlab-ui-border);
+  background: #0a0c10;
+  color: #b8c4d4;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.fontlab__export-hint {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--fontlab-muted, #6b7280);
+}
+
+.fontlab__export-hint code {
+  font-size: 0.78rem;
+}
+
+.fontlab__export-preset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin: 0 0 0.75rem;
+}
+
+.fontlab__export-preset label {
+  font-size: 0.82rem;
+  color: var(--fontlab-muted, #6b7280);
+}
+
+.fontlab__export-preset input {
+  flex: 1 1 8rem;
+  min-width: 7rem;
+  max-width: 14rem;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  font-size: 0.88rem;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.9);
+}
+
+.fontlab__sync-cat {
+  font-weight: 600;
+  border-color: rgb(56 120 170 / 0.55);
+  background: rgb(56 120 170 / 0.12);
+}
+
+.fontlab__sync-cat:hover {
+  background: rgb(56 120 170 / 0.22);
+}
+
+.fontlab__export-acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 8);
+  margin-top: calc(var(--xw) * 8);
+}
+
+.fontlab__export-acties button {
+  font: inherit;
+  font-size: calc(var(--xw) * 12);
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 12);
+  border-radius: calc(var(--xw) * 4);
+  border: 1px solid var(--fontlab-ui-border);
+  background: #1e2633;
+  color: #e8ecf2;
+  cursor: pointer;
+}
+
+.fontlab__export-acties button:hover {
+  border-color: var(--fontlab-ui-accent);
+}
+
+.fontlab__toast {
+  position: fixed;
+  bottom: calc(var(--xw) * 16);
+  right: calc(var(--xw) * 16);
+  padding: calc(var(--xw) * 8) calc(var(--xw) * 14);
+  background: #243040;
+  border: 1px solid var(--fontlab-ui-accent);
+  border-radius: calc(var(--xw) * 6);
+  font-size: calc(var(--xw) * 12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.fontlab__toast.is-zichtbaar {
+  opacity: 1;
+}
+
+.fontlab-rij-modal[hidden] {
+  display: none;
+}
+
+.fontlab-rij-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--xw) * 16);
+}
+
+.fontlab-rij-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgb(0 0 0 / 0.65);
+  cursor: pointer;
+}
+
+.fontlab-rij-modal__venster {
+  position: relative;
+  width: min(100%, calc(var(--xw) * 700));
+  max-height: min(85vh, calc(var(--xw) * 520));
+  display: flex;
+  flex-direction: column;
+  background: var(--fontlab-ui-panel);
+  border: 1px solid var(--fontlab-ui-border);
+  border-radius: calc(var(--xw) * 8);
+  box-shadow: 0 calc(var(--xw) * 20) calc(var(--xw) * 50) rgb(0 0 0 / 0.45);
+}
+
+.fontlab-rij-modal__kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--xw) * 10) calc(var(--xw) * 12);
+  border-bottom: 1px solid var(--fontlab-ui-border);
+  font-weight: 600;
+  color: #eef1f6;
+}
+
+.fontlab-rij-modal__sluit {
+  font-size: calc(var(--xw) * 22);
+  line-height: 1;
+  border: none;
+  background: none;
+  color: var(--fontlab-ui-muted);
+  cursor: pointer;
+}
+
+.fontlab-rij-modal__inhoud {
+  flex: 1 1 auto;
+  min-height: calc(var(--xw) * 200);
+  margin: calc(var(--xw) * 10) calc(var(--xw) * 12);
+  font-family: ui-monospace, monospace;
+  font-size: calc(var(--xw) * 11);
+  padding: calc(var(--xw) * 10);
+  border-radius: calc(var(--xw) * 6);
+  border: 1px solid var(--fontlab-ui-border);
+  background: #0a0c10;
+  color: #b8c4d4;
+  resize: vertical;
+}
+
+.fontlab-rij-modal__acties {
+  padding: 0 calc(var(--xw) * 12) calc(var(--xw) * 12);
+}
+
+.fontlab__fout {
+  margin: calc(var(--xw) * 12);
+  padding: calc(var(--xw) * 10);
+  max-width: 40rem;
+  line-height: 1.5;
+  color: #7f1d1d;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: calc(var(--xw) * 4);
+}
+
+/* —— iframe / examples: één viewport, parameters links | previews rechts —— */
+html.fontlab-page.fontlab--ingebouwd,
+html.fontlab-page.fontlab--ingebouwd body {
+  height: 100%;
+  max-height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab {
+  height: 100%;
+  max-height: 100dvh;
+  min-height: 0;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__shell {
+  height: 100%;
+  min-height: 0;
+  max-width: none;
+  padding: calc(var(--xw) * 8);
+  gap: calc(var(--xw) * 8);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "paneel rijen";
+  align-items: stretch;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__paneel {
+  grid-area: paneel;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__rijen {
+  grid-area: rijen;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--xw) * 8);
+  align-content: start;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__rijen--focus {
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__rijen--focus > .fontlab-preview--expanded {
+  min-height: 100%;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab-rij {
+  --fontlab-rij-h: calc(var(--xw) * 150);
+  padding: calc(var(--xw) * 12) calc(var(--xw) * 14);
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab-menu-balk,
+html.fontlab-page.fontlab--ingebouwd .fontlab-footer-balk {
+  overflow: hidden;
+}
+
+html.fontlab-page.fontlab--ingebouwd .fontlab__schuif {
+  margin-bottom: calc(var(--xw) * 6);
+}
+
+@media (max-width: 52rem) {
+  html.fontlab-page.fontlab--ingebouwd .fontlab__shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "paneel"
+      "rijen";
+    grid-template-rows: minmax(0, 38vh) minmax(0, 1fr);
+  }
+
+  html.fontlab-page.fontlab--ingebouwd .fontlab__rijen {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* —— Sierletter (sierletter-model) —— */
+.fontlab-sier {
+  --d: 1;
+  --stap: 0.011em;
+  --g-0: #edd9a0;
+  --g-1: #d4b45c;
+  --g-2: #c09a38;
+  --g-3: #9a7a28;
+  --g-4: #6e5620;
+  --g-5: #3d3014;
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--lab-font-family, system-ui);
+  font-weight: var(--lab-font-weight, 300);
+  font-size: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 96));
+  line-height: 1.35;
+  letter-spacing: var(--lab-letter-spacing, 0.05em);
+  text-transform: var(--lab-text-transform, uppercase);
+  filter: none;
+}
+
+.fontlab-sier__diepte,
+.fontlab-sier__vlak {
+  display: block;
+}
+
+.fontlab-sier__diepte {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: transparent;
+  transform: translateY(calc(var(--d) * var(--stap) * -4));
+  text-shadow:
+    0 calc(var(--d) * var(--stap) * 1) 0 var(--g-3),
+    0 calc(var(--d) * var(--stap) * 2) 0.2px var(--g-4),
+    0 calc(var(--d) * var(--stap) * 3) 0.35px var(--g-4),
+    0 calc(var(--d) * var(--stap) * 4) 0.45px var(--g-5),
+    0 calc(var(--d) * var(--stap) * 5) 0.55px var(--g-5),
+    0 calc(var(--d) * var(--stap) * 6) calc(var(--d) * 0.06em) rgb(0 0 0 / 0.55);
+  pointer-events: none;
+  user-select: none;
+}
+
+.fontlab-sier__vlak {
+  position: relative;
+  transform: translateY(calc(var(--d) * var(--stap) * -4));
+  background-image: linear-gradient(180deg, var(--g-0) 0%, var(--g-1) 35%, var(--g-2) 70%, var(--g-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fontlab-sier--zilver {
+  --g-0: #dde2e8;
+  --g-1: #c2c8d0;
+  --g-2: #9aa3ae;
+  --g-3: #6d7582;
+  --g-4: #454c56;
+  --g-5: #22262c;
+}
+
+.fontlab-rij__menu .fontlab-sier {
+  font-size: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 96) * 0.38);
+  letter-spacing: 0.08em;
+}
+
+/* Bron-HTML met data-role="kop|sub|txt": lettertype volgt de rolstijl (vars via text-roles.js) */
+[data-role="kop"]:not(.fontlab-deel),
+[data-role="sub"]:not(.fontlab-deel),
+[data-role="subkop"]:not(.fontlab-deel),
+[data-role="txt"]:not(.fontlab-deel) {
+  font-family: var(--lab-font-family, inherit);
+  font-weight: var(--lab-font-weight, inherit);
+  letter-spacing: var(--lab-letter-spacing, inherit);
+  text-transform: var(--lab-text-transform, inherit);
+}

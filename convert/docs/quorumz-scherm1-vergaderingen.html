@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quora — Actuele vergaderingen</title>
+  <link rel="stylesheet" href="quorumz-base.css?v=20260520-comm">
+  <!-- meeting-dialog-layout: table-v6 -->
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-name">Quora</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-primary" id="btn-new-meeting" title="Nieuwe vergadering">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          Nieuwe vergadering
+        </button>
+      </div>
+    </header>
+
+    <div class="app-toast" id="toast-afgesloten" hidden role="status">
+      <strong>Vergadering afgesloten.</strong> De Notulen (PDF) zijn per e-mail verstuurd; alle gegevens zijn uit Quora verwijderd.
+    </div>
+
+    <div class="app-main">
+      <h1 class="sectietitel sectietitel--first">ACTUELE VERGADERINGEN</h1>
+      <p class="page-intro">
+        Lopend werk: filter op <strong>actief</strong> of <strong>concept</strong>. Na afsluiting: definitieve Notulen (PDF) per e-mail; daarna worden alle gegevens van die vergadering uit Quora verwijderd. Bewaar de notulen op het eigen netwerk van de organisatie.
+      </p>
+
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Status">
+          <button type="button" class="filter is-active" data-filter="actief" role="tab" aria-selected="true">Actief</button>
+          <button type="button" class="filter" data-filter="concept" role="tab" aria-selected="false">Concept</button>
+        </div>
+        <span class="count" id="count">2 actief</span>
+      </div>
+
+      <ul class="meetings" id="list-actief" data-filter-panel="actief">
+        <li data-meeting-id="20260514">
+          <a class="meeting" href="quorumz-scherm2-agenda-discussie.html?meeting=20260514">
+            <span class="meeting-date">20260514</span>
+            <div class="meeting-body">
+              <h2>Kwartaaloverleg Q2</h2>
+              <p class="meeting-meta">Voorzitter H. de Vries · 4 deelnemers</p>
+            </div>
+            <div class="meeting-right">
+              <span class="badge badge--actief">Actief</span>
+              <span class="proposals"><strong>2</strong> open voorstellen</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="meeting" href="quorumz-scherm2-agenda-discussie.html?meeting=20260602">
+            <span class="meeting-date">20260602</span>
+            <div class="meeting-body">
+              <h2>Projectcommissie subproject X</h2>
+              <p class="meeting-meta">Voorzitter A. Jansen · 3 deelnemers</p>
+            </div>
+            <div class="meeting-right">
+              <span class="badge badge--actief">Actief</span>
+              <span class="proposals"><strong>1</strong> open voorstel</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+
+      <ul class="meetings" id="list-concept" data-filter-panel="concept" hidden>
+        <li>
+          <a class="meeting" href="#">
+            <span class="meeting-date">20260815</span>
+            <div class="meeting-body">
+              <h2>Kwartaaloverleg Q3</h2>
+              <p class="meeting-meta">Nog in voorbereiding · geen deelnemers</p>
+            </div>
+            <div class="meeting-right">
+              <span class="badge badge--concept">Concept</span>
+              <span class="proposals proposals--muted">Nog niet gestart</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+
+  <dialog class="qz-dialog qz-dialog--item" id="dialog-new-meeting" aria-labelledby="dialog-new-meeting-title">
+    <div class="qz-dialog-inner">
+      <header class="qz-dialog-head">
+        <h2 class="qz-dialog-title" id="dialog-new-meeting-title">Nieuwe vergadering</h2>
+      </header>
+      <form id="form-new-meeting" class="qz-dialog-form" novalidate>
+        <table class="qz-new-meeting-layout" style="width:100%;border-collapse:collapse;border-spacing:0">
+          <tbody>
+            <tr>
+              <td style="width:11.5rem;vertical-align:bottom;padding:0 1rem 0 0">
+                <span class="qz-field-label">Datum</span>
+              </td>
+              <td style="vertical-align:bottom;padding:0">
+                <span class="qz-field-label" style="display:inline;margin:0 0.25rem;font-weight:600">Deelnemers</span>
+                <span style="display:inline;margin:0 0.35em">·</span>
+                <span class="qz-invite-summary" id="new-meeting-invite-summary" style="display:inline;font-size:0.9em;color:#888">Nog geen deelnemers toegevoegd.</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="width:11.5rem;vertical-align:top;padding:0 1rem 0.75rem 0">
+                <label class="qz-field qz-field--date" style="display:block;margin:0">
+                  <input type="date" id="new-meeting-date" name="date" required aria-label="Datum vergadering">
+                </label>
+              </td>
+              <td style="vertical-align:top;padding:0 0 0.75rem 0">
+                <div class="qz-new-meeting-participant-actions">
+                  <button type="button" class="btn-secondary" id="btn-add-participants">Deelnemers toevoegen</button>
+                  <button type="button" class="btn-secondary" id="btn-send-invites-meeting" disabled title="Eerst opslaan als concept, agenda opstellen en daarna uitnodigen">Uitnodigen</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="width:11.5rem;vertical-align:bottom;padding:0 1rem 0 0">
+                <label class="qz-field qz-field--chair" style="display:block;margin:0">
+                  <span class="qz-field-label">Voorzitter</span>
+                  <select id="new-meeting-chair" name="chair" required></select>
+                </label>
+              </td>
+              <td style="vertical-align:bottom;padding:0">
+                <label class="qz-field qz-field--title" style="display:block;margin:0">
+                  <span class="qz-field-label">Titel</span>
+                  <input type="text" id="new-meeting-title" name="title" required placeholder="Bijv. Kwartaaloverleg Q3" autocomplete="off">
+                </label>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="qz-dialog-actions qz-dialog-actions--split">
+          <button type="button" class="btn-secondary" data-dialog-cancel>Annuleren</button>
+          <div class="qz-dialog-actions-end">
+            <button type="button" class="btn-secondary" id="btn-save-concept">Opslaan als concept</button>
+            <button type="button" class="btn-apply" id="btn-save-active" hidden>Opslaan als actief</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="qz-dialog qz-dialog--item" id="dialog-invite-members" aria-labelledby="dialog-invite-members-title">
+    <div class="qz-dialog-inner">
+      <header class="qz-dialog-head">
+        <h2 class="qz-dialog-title" id="dialog-invite-members-title">Deelnemers toevoegen</h2>
+      </header>
+      <form id="form-invite-members" class="qz-dialog-form" novalidate>
+        <div class="qz-invite-members-block">
+          <span class="qz-field-label">Ledenlijst</span>
+          <ul class="qz-invite-members-list" id="invite-members-list" aria-label="Uit te nodigen leden"></ul>
+          <p class="qz-invite-members-empty" id="invite-members-empty">Nog geen leden in de lijst.</p>
+          <div class="qz-invite-add-row">
+            <label class="qz-field qz-field--grow">
+              <span class="qz-field-label">Naam</span>
+              <input type="text" id="invite-add-name" name="addName" placeholder="Bijv. A. Jansen" autocomplete="name">
+            </label>
+            <label class="qz-field qz-field--grow">
+              <span class="qz-field-label">E-mail</span>
+              <input type="email" id="invite-add-email" name="addEmail" placeholder="naam@organisatie.nl" autocomplete="email">
+            </label>
+            <button type="button" class="btn-secondary" id="btn-invite-add-member">Toevoegen</button>
+          </div>
+        </div>
+        <div id="invite-panel-send" class="qz-invite-panel-send" hidden>
+          <label class="qz-field qz-field--grow">
+            <span class="qz-field-label">Onderwerp</span>
+            <input type="text" id="invite-subject" name="subject" required placeholder="Bijv. Kwartaaloverleg Q3" autocomplete="off">
+          </label>
+          <label class="qz-field qz-field--deadline">
+            <span class="qz-field-label">Deadline</span>
+            <input type="date" id="invite-deadline" name="deadline" required aria-label="Deadline reactie">
+          </label>
+          <div class="qz-field qz-field--preview">
+            <span class="qz-field-label">Bericht</span>
+            <pre class="qz-invite-preview" id="invite-preview" aria-live="polite"></pre>
+          </div>
+        </div>
+        <div class="qz-dialog-actions qz-dialog-actions--split">
+          <button type="button" class="btn-secondary" data-dialog-cancel>Annuleren</button>
+          <button type="button" class="btn-apply" id="btn-invite-members-done" hidden>Gereed</button>
+          <button type="button" class="btn-apply" id="btn-send-invites" hidden>Uitnodiging versturen</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="app-toast" id="toast-invites-sent" hidden role="status"></div>
+
+  <script src="quorumz-queue.js?v=20260520-comm"></script>
+  <script src="quorumz-scherm1.js?v=20260520-comm"></script>
+</body>
+</html>

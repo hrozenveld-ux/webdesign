@@ -1,0 +1,206 @@
+{
+    "HD-titel": {
+        "role": "txt",
+        "text": "Campo Rosas"
+    },
+    "HD-omschrijving": {
+        "role": "txt",
+        "text": "Zijdebloemen voor thuis, bedrijf en bijzondere momenten"
+    },
+    "MN-logo-alt": {
+        "role": "menu",
+        "text": "Campo Rosas"
+    },
+    "MN-merk-alt": {
+        "role": "menu",
+        "text": "Campo Rosas"
+    },
+    "MN-home": {
+        "role": "menu",
+        "text": "HOME"
+    },
+    "MN-particulier": {
+        "role": "menu",
+        "text": "PARTICULIER"
+    },
+    "MN-bruidswerk": {
+        "role": "menu",
+        "text": "Bruidswerk"
+    },
+    "MN-rouwwerk": {
+        "role": "menu",
+        "text": "Rouwwerk"
+    },
+    "MN-zakelijk": {
+        "role": "menu",
+        "text": "ZAKELIJK"
+    },
+    "MN-abonnementen": {
+        "role": "menu",
+        "text": "Abonnementen"
+    },
+    "MN-info": {
+        "role": "menu",
+        "text": "INFO"
+    },
+    "MN-contact": {
+        "role": "menu",
+        "text": "Contact"
+    },
+    "MN-over": {
+        "role": "menu",
+        "text": "Over"
+    },
+    "PR1-tagline": {
+        "role": "ptxt",
+        "text": "ZIJDEBLOEMEN VOOR THUIS, BEDRIJF EN BIJZONDERE MOMENTEN"
+    },
+    "PR1-links-1": {
+        "role": "ptxt",
+        "text": "Zijde met karakter\nVoor de dag die je nooit vergeet\nSfeer zonder zorgen\nDetails die de ruimte maken"
+    },
+    "PR1-rechts-1": {
+        "role": "ptxt",
+        "text": "Wij verhuren boeketten, maar wij verkopen ze ook.\nBekijk onze collecties en de abonnementen.\nMaak eventueel een afspraak en kom langs."
+    },
+    "PR2-boven": {
+        "role": "ptxt",
+        "text": "Voor bedrijven"
+    },
+    "PR2-kop": {
+        "role": "kop",
+        "text": "Bloemstukken die meebewegen met jullie ruimte"
+    },
+    "PR2-lead": {
+        "role": "txt",
+        "text": "Camporosas verhuurt zijden bloemstukken per abonnement. Elke maand wisselen we — zonder omkijken voor jullie."
+    },
+    "PR2-s1-nr": {
+        "role": "mtxt",
+        "text": "01"
+    },
+    "PR2-s1-kop": {
+        "role": "sub",
+        "text": "Aanvragen"
+    },
+    "PR2-s1-txt": {
+        "role": "txt",
+        "text": "Kies een abonnement dat past bij jullie locaties en budget."
+    },
+    "PR2-s2-nr": {
+        "role": "mtxt",
+        "text": "02"
+    },
+    "PR2-s2-kop": {
+        "role": "sub",
+        "text": "Plaatsen"
+    },
+    "PR2-s2-txt": {
+        "role": "txt",
+        "text": "Wij leveren het eerste bloemstuk en zetten het stijlvol neer."
+    },
+    "PR2-s3-nr": {
+        "role": "mtxt",
+        "text": "03"
+    },
+    "PR2-s3-kop": {
+        "role": "sub",
+        "text": "Wisselen"
+    },
+    "PR2-s3-txt": {
+        "role": "txt",
+        "text": "Elke maand een nieuwe compositie. Het vorige stuk nemen we mee."
+    },
+    "PR2-knop": {
+        "role": "txt",
+        "text": "Bekijk abonnementen"
+    },
+    "AR-hoofdmenu": {
+        "role": "txt",
+        "text": "Hoofdmenu"
+    },
+    "AR-hoofdnavigatie": {
+        "role": "txt",
+        "text": "Hoofdnavigatie"
+    },
+    "AR-particulier": {
+        "role": "txt",
+        "text": "Particulier"
+    },
+    "AR-zakelijk": {
+        "role": "txt",
+        "text": "Zakelijk"
+    },
+    "AR-info": {
+        "role": "txt",
+        "text": "Info"
+    },
+    "AR-menu-openen": {
+        "role": "txt",
+        "text": "Menu openen"
+    },
+    "AR-hero": {
+        "role": "txt",
+        "text": "Welkom bij Campo Rosas"
+    },
+    "VL-welkom": {
+        "role": "txt",
+        "text": "Welkom, klik op een tekst om deze te beluisteren"
+    },
+    "VL-uit": {
+        "role": "txt",
+        "text": "Voorlezen staat aan. Klik hier om te stoppen"
+    },
+    "MN-naar-inhoud": {
+        "role": "",
+        "text": "Naar de inhoud"
+    },
+    "MN-toegankelijkheid": {
+        "role": "menu",
+        "text": "Toegankelijkheid"
+    },
+    "AR-voet": {
+        "role": "",
+        "text": "Bedrijfsgegevens"
+    },
+    "AR-voetlinks": {
+        "role": "",
+        "text": "Voorwaarden en informatie"
+    },
+    "FT-adres": {
+        "role": "txt",
+        "text": "[Straat en huisnummer], [postcode] [plaats]"
+    },
+    "FT-contact": {
+        "role": "txt",
+        "text": "[e-mailadres] · [telefoonnummer]"
+    },
+    "FT-kvk": {
+        "role": "txt",
+        "text": "KvK [nummer] · btw-id [nummer]"
+    },
+    "FT-privacy": {
+        "role": "txt",
+        "text": "Privacy"
+    },
+    "FT-voorwaarden": {
+        "role": "txt",
+        "text": "Algemene voorwaarden"
+    },
+    "FT-herroepen": {
+        "role": "txt",
+        "text": "Retourneren en herroepen"
+    },
+    "FT-toegankelijkheid": {
+        "role": "txt",
+        "text": "Toegankelijkheid"
+    },
+    "FT-naam": {
+        "role": "txt",
+        "text": "Campo Rosas"
+    },
+    "FT-colofon": {
+        "role": "txt",
+        "text": "Lettertype Anita NL: aangepaste versie (2026) van Anita semi-square door Gustavo Paz L., licentie CC BY-SA 4.0"
+    }
+}

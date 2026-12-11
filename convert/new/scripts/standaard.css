@@ -1,0 +1,1164 @@
+/* ============================================================
+ * bestand:   scripts/standaard.css
+ * doel:      schaal, podium, gridshell, paneel, gallery, overlay
+ * INDEX
+ *   [1] parameters
+ *   [2] reset
+ *   [3] podium
+ *   [4] grid & cel
+ *   [5] paneel
+ *   [6] gallery
+ *   [7] overlay, product, mandje
+ *   [8] winkel (shop)
+ * ============================================================ */
+
+@layer standaard;
+
+@layer standaard {
+  /* [1] PARAMETERS */
+  :root {
+    --sw: 100dvw;
+    --sh: 100dvh;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
+
+    --ideal: 1.75;
+    --max: 2.25;
+    --stage-w: min(var(--sw), calc(var(--sh) / var(--ideal)));
+    --stage-h: min(var(--sh), calc(var(--sw) * var(--max)));
+
+    --ui-scale: 1;
+    --xw: calc(var(--stage-w) * 0.001);
+    --yh: calc(var(--stage-h) * 0.001);
+    --fh: calc(var(--stage-h) * 0.024 * var(--ui-scale));
+    --fh-presentatie: calc(var(--stage-h) * 0.028 * var(--ui-scale));
+    --rd: 1px;
+    --hr: calc(var(--xw) * 8);
+
+    --vlak: #f4f5f7;
+    --vlak-donker: #e2e5ea;
+    --tekst: #1a1a1a;
+    --tekst-zacht: #4a5568;
+    --accent: #2563eb;
+    --lijn: #c5cad3;
+    --letterbox: #1e293b;
+
+    --g01-kop-h: calc(var(--yh) * 90);
+    --g01-kol-links: calc(var(--xw) * 320);
+    --g01-gap: calc(var(--xw) * 12);
+    --g01-kolommen: var(--g01-kol-links) minmax(0, 1fr);
+    --g01-rijen: var(--g01-kop-h) minmax(0, 1fr);
+    --sub-gap: calc(var(--fh) * 0.65);
+    --cel-pad: calc(var(--xw) * 16);
+    --gallery-gap: calc(var(--xw) * 8);
+    --gallery-hoogte: verhouding; /* verhouding | beeld */
+    --gallery-verhouding: 8 / 5;
+    --gallery-info: onder; /* onder | over */
+    --gallery-info-pad: calc(var(--fh) * 0.4) calc(var(--xw) * 10);
+    --gallery-info-bg: #fff;
+    --gallery-info-kleur: var(--tekst);
+    --gallery-info-over-bg: rgb(0 0 0 / 0.55);
+    --gallery-info-over-kleur: #fff;
+    --gallery-kolommen-min: 2;
+    --gallery-kolommen-max: 6;
+    --gallery-tegel-min: 160px;
+    --overlay-dim: rgb(15 23 42 / 0.48);
+    --overlay-blur: calc(var(--xw) * 8);
+    --overlay-radius: calc(var(--hr) * 1.75);
+    --overlay-schaduw: 0 calc(var(--yh) * 16) calc(var(--xw) * 40) rgb(15 23 42 / 0.32);
+    --overlay-glas-bg: rgb(0 0 0 / 0.42);
+    --overlay-glas-blur: calc(var(--xw) * 14);
+    --overlay-rand-kleur: #2e1065;
+    --overlay-rand-neon: #3b0764;
+    --overlay-rand-gloed: #c084fc;
+    --overlay-rand-gloed-zacht: #a855f7;
+    --product-sluit: #ef4444;
+    --product-sluit-neon: #f87171;
+    --product-hoek-ruimte: calc(var(--xw) * 10);
+    --product-knop-inset: calc(var(--overlay-rand-binnen) + var(--product-hoek-ruimte));
+    --product-kolom-gap: calc(var(--xw) * 24);
+    --overlay-rand-inset: calc(var(--xw) * 10);
+    --overlay-rand-buiten: calc(var(--xw) * 3);
+    --overlay-rand-binnen: calc(var(--xw) * 1.5);
+    --overlay-rand-tussen: calc(var(--xw) * 1.5);
+    --shop-blad-w: calc(var(--xw) * 620);
+    --shop-cat-w: calc(var(--xw) * 260);
+    --shop-cat-h: calc(var(--fh) * 3.8);
+    --knop-h: calc(var(--fh) * 2.2);
+  }
+
+  @media (orientation: landscape) {
+    :root {
+      --stage-w: min(var(--sw), calc(var(--sh) * var(--max)));
+      --stage-h: min(var(--sh), calc(var(--sw) / var(--ideal)));
+    }
+  }
+
+  @media (orientation: portrait) {
+    :root {
+      --g01-kolommen: minmax(0, 1fr);
+      --g01-rijen: var(--g01-kop-h) calc(var(--yh) * 240) minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 2000px) {
+    :root {
+      --gallery-kolommen-max: 8;
+    }
+  }
+
+  @supports not (height: 100dvh) {
+    :root {
+      --sw: 100vw;
+      --sh: 100vh;
+    }
+  }
+
+  /* [2] */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+    font-size: var(--fh);
+    line-height: 1.35;
+    color: var(--tekst);
+    background: var(--letterbox);
+  }
+
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  input {
+    cursor: text;
+  }
+
+  /* [3] */
+  .podium {
+    display: grid;
+    width: var(--sw);
+    height: var(--sh);
+    grid-template-columns: minmax(0, 1fr) var(--stage-w) minmax(0, 1fr);
+    background: var(--letterbox);
+  }
+
+  .podium__midden {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr) var(--stage-h) minmax(0, 1fr);
+  }
+
+  .podium__vulling {
+    position: relative;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    background: var(--vlak);
+    overflow: hidden;
+  }
+
+  /* [4] */
+  .gridshell {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    gap: var(--g01-gap);
+    padding: var(--cel-pad);
+  }
+
+  .gridshell--g01 {
+    grid-template-columns: var(--g01-kolommen);
+    grid-template-rows: var(--g01-rijen);
+  }
+
+  .gridshell--g02 {
+    padding: 0;
+    gap: calc(var(--g01-gap) * 0.75);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .cel {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: var(--rd) solid var(--lijn);
+    background: #fff;
+  }
+
+  .cel--span {
+    grid-column: 1 / -1;
+  }
+
+  .cel--nest {
+    border: 0;
+    background: transparent;
+  }
+
+  .cel__label {
+    font-size: calc(var(--fh) * 0.72);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .cel__hint {
+    margin-top: calc(var(--fh) * 0.25);
+    font-size: calc(var(--fh) * 0.72);
+    color: var(--tekst-zacht);
+  }
+
+  /* [5] */
+  .paneel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    padding: var(--cel-pad);
+  }
+
+  .paneel__kop,
+  .paneel__voet {
+    flex: 0 0 auto;
+  }
+
+  .paneel__lijst {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    margin: var(--sub-gap) 0;
+    padding: calc(var(--fh) * 0.4) calc(var(--xw) * 12);
+    list-style: none;
+    border: var(--rd) solid var(--vlak-donker);
+    border-radius: var(--hr);
+    background: var(--vlak);
+  }
+
+  .paneel__lijst li {
+    padding: calc(var(--fh) * 0.32) 0;
+    border-bottom: 1px solid var(--vlak-donker);
+  }
+
+  .paneel__lijst a {
+    color: var(--accent);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .paneel__lijst a[aria-current="page"] {
+    color: var(--tekst);
+  }
+
+  .paneel__voet {
+    font-size: calc(var(--fh) * 0.8);
+    color: var(--tekst-zacht);
+  }
+
+  @font-face {
+    font-family: PartnerCrystal;
+    src: url("../webshop/partners/crystal.ttf") format("truetype");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: PartnerAnoxic;
+    src: url("../webshop/partners/anoxic.ttf") format("truetype");
+    font-display: swap;
+  }
+
+  /* [6] */
+  .kop-cel,
+  .info-cel,
+  .gallery-cel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    padding: var(--cel-pad);
+  }
+
+  .kop-cel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--xw) * 16);
+    background: #eef4ff;
+  }
+
+  .kop-cel__tekst {
+    min-width: 0;
+  }
+
+  .kop-cel__links {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--xw) * 12);
+    min-width: 0;
+  }
+
+  .kop-icoon {
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--knop-h);
+    height: var(--knop-h);
+    border: 1px solid var(--lijn);
+    border-radius: var(--hr);
+    background: #fff;
+    color: var(--tekst);
+    text-decoration: none;
+  }
+
+  .kop-icoon svg {
+    width: calc(var(--fh) * 1.15);
+    height: calc(var(--fh) * 1.15);
+  }
+
+  .kop-cel h1 {
+    font-size: calc(var(--fh-presentatie) * 0.9);
+  }
+
+  .info-cel {
+    justify-content: center;
+    background: var(--vlak-donker);
+  }
+
+  .info-cel strong {
+    font-weight: 650;
+  }
+
+  .gallery + .cel__label {
+    margin-top: var(--sub-gap);
+  }
+
+  .gallery {
+    --gallery-spoor: min(
+      calc((100% - var(--gallery-gap) * calc(var(--gallery-kolommen-min) - 1)) / var(--gallery-kolommen-min)),
+      max(
+        var(--gallery-tegel-min),
+        calc((100% - var(--gallery-gap) * calc(var(--gallery-kolommen-max) - 1)) / var(--gallery-kolommen-max))
+      )
+    );
+    display: grid;
+    flex: 1 1 0;
+    height: 0;
+    min-height: 0;
+    margin-top: var(--sub-gap);
+    gap: var(--gallery-gap);
+    align-content: start;
+    overflow-y: auto;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--gallery-spoor)), 1fr));
+  }
+
+  .cel.gallery-cel:has([data-hoogte="beeld"]) {
+    overflow-y: auto;
+  }
+
+  .gallery[data-hoogte="beeld"] {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    column-width: var(--gallery-tegel-min);
+    column-count: var(--gallery-kolommen-max);
+    column-gap: var(--gallery-gap);
+  }
+
+  .gallery[data-hoogte="beeld"] .gallery__tegel {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    margin-bottom: var(--gallery-gap);
+    break-inside: avoid;
+    background: transparent;
+  }
+
+  .gallery__tegel {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: var(--gallery-verhouding);
+    padding: calc(var(--fh) * 0.45) calc(var(--xw) * 10);
+    border-radius: var(--hr);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    background: hsl(var(--tegel-h, 210) 62% 48%);
+  }
+
+  .gallery__tegel:has(img) {
+    padding: 0;
+  }
+
+  .gallery__tegel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+
+  .gallery[data-hoogte="beeld"] .gallery__tegel img {
+    height: auto;
+    object-fit: unset;
+  }
+
+  .gallery__tegel--partner {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    contain: inline-size;
+    cursor: alias;
+    color: #1a1408;
+  }
+
+  .gallery[data-info="onder"] .gallery__tegel--partner,
+  .gallery[data-hoogte="beeld"] .gallery__tegel--partner {
+    display: block;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .gallery__tegel--partner[data-thema="platina"] {
+    color: #161616;
+  }
+
+  .partner-tegel {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .partner-tegel img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: unset;
+    border-radius: inherit;
+  }
+
+  .partner-tegel__laag {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    overflow: hidden;
+    pointer-events: none;
+    padding: 8%;
+  }
+
+  .partner-tegel__naam,
+  .partner-tegel__regel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0 4%;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+
+  .partner-tegel__naam {
+    font-family: PartnerCrystal, serif;
+    font-weight: 400;
+  }
+
+  .partner-tegel__fit {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: calc(var(--fh) * 1.35);
+    line-height: 1;
+    transform-origin: center center;
+  }
+
+  .partner-tegel__regel {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-family: PartnerAnoxic, sans-serif;
+    font-size: calc(var(--fh) * 0.9);
+    font-weight: 400;
+  }
+
+  .gallery__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--fh) * 0.15);
+    padding: var(--gallery-info-pad);
+    background: var(--gallery-info-bg);
+    color: var(--gallery-info-kleur);
+    text-align: left;
+  }
+
+  .gallery__naam {
+    font-weight: 650;
+  }
+
+  .gallery__regel,
+  .gallery__prijs {
+    font-size: calc(var(--fh) * 0.85);
+    font-weight: 500;
+  }
+
+  .gallery[data-info="over"] .gallery__tegel {
+    position: relative;
+  }
+
+  .gallery[data-info="over"] .gallery__info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gallery-info-over-bg);
+    color: var(--gallery-info-over-kleur);
+    border-radius: 0 0 var(--hr) var(--hr);
+  }
+
+  .gallery[data-info="onder"] .gallery__tegel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: calc(var(--fh) * 0.28);
+    aspect-ratio: auto;
+    height: auto;
+    overflow: visible;
+    background: transparent;
+    color: var(--gallery-info-kleur);
+  }
+
+  .gallery[data-info="onder"] .gallery__tegel img {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    object-fit: unset;
+    border-radius: var(--hr);
+  }
+
+  .gallery[data-info="onder"] .gallery__info {
+    position: static;
+    flex: 0 0 auto;
+    height: auto;
+    gap: calc(var(--fh) * 0.08);
+    padding: 0 calc(var(--xw) * 4);
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .gallery[data-info="onder"] .gallery__tegel.is-actief {
+    box-shadow: none;
+  }
+
+  .gallery[data-info="onder"] .gallery__tegel.is-actief img {
+    box-shadow: 0 0 0 calc(var(--xw) * 3) var(--accent);
+  }
+
+  .gallery[data-info="onder"] .gallery__tegel--partner {
+    overflow: hidden;
+  }
+
+  .gallery__tegel:hover,
+  .gallery__tegel:focus-visible {
+    filter: brightness(1.08);
+  }
+
+  .gallery__tegel:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .gallery__tegel.is-actief {
+    box-shadow: inset 0 0 0 calc(var(--xw) * 4) #fff;
+  }
+
+  /* [7] overlay, product, mandje */
+  .overlay {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: calc(var(--cel-pad) + var(--g01-kop-h));
+    display: none;
+  }
+
+  .overlay.is-open {
+    display: grid;
+    place-items: center;
+    padding: var(--cel-pad);
+  }
+
+  .overlay__dim {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay-dim);
+    backdrop-filter: blur(var(--overlay-blur));
+    -webkit-backdrop-filter: blur(var(--overlay-blur));
+  }
+
+  .overlay__blad {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--shop-blad-w), calc(var(--stage-w) - var(--cel-pad) * 4));
+    height: min(calc(var(--yh) * 700), calc(var(--stage-h) - var(--g01-kop-h) - var(--cel-pad) * 3));
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 0;
+    border-radius: var(--overlay-radius);
+    box-shadow: var(--overlay-schaduw);
+  }
+
+  .overlay[data-soort="product"] .overlay__blad {
+    border: 0;
+    padding: calc(var(--overlay-rand-inset) + var(--overlay-rand-buiten) + var(--overlay-rand-tussen));
+    background: var(--overlay-glas-bg);
+    backdrop-filter: blur(var(--overlay-glas-blur)) saturate(1.15);
+    -webkit-backdrop-filter: blur(var(--overlay-glas-blur)) saturate(1.15);
+    box-shadow:
+      var(--overlay-schaduw),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+
+  .overlay[data-soort="product"] .overlay__blad::before,
+  .overlay[data-soort="product"] .overlay__blad::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    border-style: solid;
+  }
+
+  .overlay[data-soort="product"] .overlay__blad::before {
+    inset: var(--overlay-rand-inset);
+    border-width: var(--overlay-rand-buiten);
+    border-color: var(--overlay-rand-kleur);
+    border-radius: max(0px, calc(var(--overlay-radius) - var(--overlay-rand-inset)));
+    filter:
+      drop-shadow(0 0 calc(var(--xw) * 1.5) var(--overlay-rand-gloed))
+      drop-shadow(0 0 calc(var(--xw) * 5) var(--overlay-rand-gloed-zacht))
+      drop-shadow(0 0 calc(var(--xw) * 12) rgb(168 85 247 / 0.75))
+      drop-shadow(0 0 calc(var(--xw) * 22) rgb(139 92 246 / 0.45));
+  }
+
+  .overlay[data-soort="product"] .overlay__blad::after {
+    inset: calc(var(--overlay-rand-inset) + var(--overlay-rand-buiten) + var(--overlay-rand-tussen));
+    border-width: var(--overlay-rand-binnen);
+    border-color: var(--overlay-rand-neon);
+    border-radius: max(
+      0px,
+      calc(
+        var(--overlay-radius) - var(--overlay-rand-inset) - var(--overlay-rand-buiten) -
+          var(--overlay-rand-tussen)
+      )
+    );
+    filter:
+      drop-shadow(0 0 calc(var(--xw) * 1) var(--overlay-rand-gloed))
+      drop-shadow(0 0 calc(var(--xw) * 4) var(--overlay-rand-gloed-zacht))
+      drop-shadow(0 0 calc(var(--xw) * 10) rgb(192 132 252 / 0.65));
+  }
+
+  .overlay[data-soort="product"] .overlay__kop h2,
+  .overlay[data-soort="product"] .product__tekst {
+    color: rgb(255 255 255 / 0.94);
+  }
+
+  .overlay[data-soort="product"] .product__regel,
+  .overlay[data-soort="product"] .product__melding {
+    color: rgb(255 255 255 / 0.62);
+  }
+
+  .overlay[data-soort="product"] .product__beeld,
+  .overlay[data-soort="product"] .product__tekst {
+    background: transparent;
+  }
+
+  .overlay[data-soort="product"] .product__beeld {
+    height: 100%;
+    padding: 0;
+  }
+
+  .overlay[data-soort="product"] .product__minis {
+    padding: var(--sub-gap) 0;
+    border-top: 1px solid rgb(255 255 255 / 0.22);
+    border-bottom: 1px solid rgb(255 255 255 / 0.22);
+  }
+
+  .overlay[data-soort="product"] .product__mini {
+    border-color: rgb(255 255 255 / 0.22);
+  }
+
+  .overlay[data-soort="product"] .product__mini img {
+    background: transparent;
+  }
+
+  .overlay[data-soort="product"] .product {
+    position: relative;
+    z-index: 3;
+    align-items: stretch;
+    gap: var(--product-kolom-gap);
+    padding: var(--product-knop-inset);
+  }
+
+  .overlay[data-soort="product"] .product__tekst {
+    align-self: stretch;
+    height: 100%;
+    padding: 0;
+    padding-right: calc(var(--fh) * 2.8);
+    padding-bottom: calc(var(--knop-h) + var(--sub-gap) * 0.75);
+    gap: var(--sub-gap);
+  }
+
+  .overlay[data-soort="product"] .product__info {
+    margin: 0;
+    font: inherit;
+    white-space: pre-wrap;
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  .overlay[data-soort="product"] .product__sluit {
+    position: absolute;
+    z-index: 30;
+    top: var(--product-knop-inset);
+    right: var(--product-knop-inset);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: calc(var(--xw) * 4);
+    border: 1px solid rgb(248 113 113 / 0.8);
+    border-radius: calc(var(--hr) * 0.65);
+    color: var(--product-sluit);
+    background: rgb(0 0 0 / 0.2);
+    box-shadow: 0 0 calc(var(--xw) * 4) rgb(239 68 68 / 0.35);
+  }
+
+  .overlay[data-soort="product"] .product__sluit svg {
+    display: block;
+    width: calc(var(--fh) * 1.35);
+    height: calc(var(--fh) * 1.35);
+    filter:
+      drop-shadow(0 0 calc(var(--xw) * 1.5) var(--product-sluit-neon))
+      drop-shadow(0 0 calc(var(--xw) * 4) rgb(239 68 68 / 0.9))
+      drop-shadow(0 0 calc(var(--xw) * 8) rgb(220 38 38 / 0.55));
+  }
+
+  .overlay[data-soort="product"] .product__mandje {
+    position: absolute;
+    z-index: 40;
+    right: var(--product-knop-inset);
+    bottom: var(--product-knop-inset);
+  }
+
+  .overlay[data-soort="mandje"] .overlay__blad {
+    width: min(calc(var(--xw) * 520), calc(var(--stage-w) - var(--cel-pad) * 4));
+    height: auto;
+    max-height: calc(var(--stage-h) - var(--g01-kop-h) - var(--cel-pad) * 3);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .overlay.is-open .overlay__blad {
+      animation: modal-in 200ms ease;
+    }
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--yh) * 14)) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .overlay__kop {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--xw) * 12);
+  }
+
+  .overlay__kop h2 {
+    font-size: calc(var(--fh-presentatie) * 0.85);
+  }
+
+  .product {
+    display: grid;
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .product__beeld,
+  .product__tekst {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product__beeld {
+    background: var(--vlak);
+    padding: calc(var(--cel-pad) * 0.6);
+    gap: var(--sub-gap);
+  }
+
+  .product__foto {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+  }
+
+  .product__minis {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: var(--gallery-gap);
+  }
+
+  .product__mini {
+    width: calc(var(--xw) * 72);
+    height: calc(var(--yh) * 72);
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--hr);
+    border: 1px solid var(--lijn);
+  }
+
+  .product__mini.is-actief {
+    box-shadow: inset 0 0 0 calc(var(--xw) * 3) var(--accent);
+  }
+
+  .product__mini img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--vlak);
+  }
+
+  .product__tekst {
+    padding: var(--cel-pad);
+    gap: var(--sub-gap);
+    overflow-y: auto;
+  }
+
+  .product__regel,
+  .product__melding {
+    color: var(--tekst-zacht);
+  }
+
+  .product__prijs {
+    font-size: calc(var(--fh-presentatie) * 1.1);
+    font-weight: 650;
+  }
+
+  .product__actie {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sub-gap);
+    align-items: center;
+  }
+
+  .knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--knop-h);
+    padding: 0 calc(var(--xw) * 18);
+    border-radius: var(--hr);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 650;
+  }
+
+  .knop:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .knop--stil {
+    background: transparent;
+    color: var(--tekst-zacht);
+    border: 1px solid var(--lijn);
+  }
+
+  .mandje-knop {
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-height: var(--knop-h);
+    padding: 0;
+    border: 1px solid var(--lijn);
+    border-radius: var(--hr);
+    background: #fff;
+  }
+
+  .mandje-knop__aantal {
+    position: absolute;
+    top: calc(var(--fh) * -0.28);
+    right: calc(var(--xw) * -6);
+    min-width: calc(var(--fh) * 1.25);
+    padding: 0 calc(var(--xw) * 5);
+    border-radius: var(--hr);
+    background: var(--accent);
+    color: #fff;
+    font-size: calc(var(--fh) * 0.72);
+    text-align: center;
+  }
+
+  .mandje.paneel {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  .mandje .paneel__lijst {
+    flex: 0 1 auto;
+    min-height: calc(var(--yh) * 140);
+    max-height: calc(var(--yh) * 320);
+  }
+
+  .mandje-regel {
+    display: grid;
+    grid-template-columns: calc(var(--xw) * 72) minmax(0, 1fr) auto;
+    gap: calc(var(--xw) * 10);
+    align-items: center;
+  }
+
+  .mandje-regel img {
+    display: block;
+    width: calc(var(--xw) * 72);
+    height: calc(var(--yh) * 72);
+    object-fit: cover;
+    border-radius: var(--hr);
+  }
+
+  .mandje-regel__naam {
+    font-weight: 650;
+  }
+
+  .mandje-regel__prijs,
+  .mandje-regel__leeg {
+    color: var(--tekst-zacht);
+    font-size: calc(var(--fh) * 0.85);
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--xw) * 6);
+  }
+
+  .stepper button {
+    width: calc(var(--fh) * 1.6);
+    height: calc(var(--fh) * 1.6);
+    border: 1px solid var(--lijn);
+    border-radius: var(--hr);
+    background: #fff;
+  }
+
+  .veld {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fh) * 0.2);
+  }
+
+  .veld input {
+    width: 100%;
+    min-height: calc(var(--fh) * 2);
+    padding: calc(var(--fh) * 0.25) calc(var(--xw) * 10);
+    border: 1px solid var(--lijn);
+    border-radius: var(--hr);
+    background: #fff;
+  }
+
+  .mandje__form {
+    display: grid;
+    gap: var(--sub-gap);
+    margin-bottom: var(--sub-gap);
+  }
+
+  .mandje__totaal {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 650;
+    margin-bottom: var(--sub-gap);
+  }
+
+  .mandje__fout {
+    color: #9b1c1c;
+    font-size: calc(var(--fh) * 0.85);
+  }
+
+  .overlay__bericht {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  @media (orientation: portrait) {
+    .product {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 0.85fr) minmax(0, 1fr);
+    }
+  }
+
+  /* [8] winkel */
+  .gridshell--shop {
+    grid-template-columns: var(--shop-cat-w) minmax(0, 1fr);
+    grid-template-rows: var(--g01-kop-h) minmax(0, 1fr);
+  }
+
+  .gridshell--shop > .kop-cel {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .gridshell--shop .shop-cats {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .gridshell--shop .shop-galerij {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .gridshell--shop .gallery {
+    margin-top: 0;
+  }
+
+  .shop-cats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sub-gap);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--cel-pad);
+    overflow: auto;
+    background: #fff;
+  }
+
+  .shop-cat {
+    flex: 0 0 auto;
+    padding: calc(var(--fh) * 0.45) calc(var(--xw) * 12);
+    border-radius: var(--hr);
+    text-align: left;
+    font-weight: 650;
+  }
+
+  .shop-cat:hover,
+  .shop-cat:focus-visible {
+    background: var(--vlak-donker);
+  }
+
+  .shop-cat.is-actief,
+  .shop-cat.is-actief:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .shop-galerij {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  @media (max-width: 900px) {
+    :root {
+      --overlay-glas-bg: rgb(8 4 18 / 0.88);
+      --overlay-glas-blur: calc(var(--xw) * 10);
+      --product-hoek-ruimte: calc(var(--xw) * 16);
+    }
+
+    .gridshell--shop {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--g01-kop-h) minmax(0, 1fr) var(--shop-cat-h);
+    }
+
+    .gridshell--shop .shop-cats {
+      grid-column: 1;
+      grid-row: 3;
+      flex-direction: row;
+      align-items: center;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+    }
+
+    .gridshell--shop .shop-galerij {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .shop-cat {
+      white-space: nowrap;
+    }
+
+    .overlay__blad,
+    .overlay[data-soort="mandje"] .overlay__blad {
+      width: calc(var(--stage-w) - var(--cel-pad) * 2);
+    }
+
+    .product {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 0.9fr) minmax(0, 1fr);
+    }
+
+    .overlay[data-soort="product"] .product {
+      --product-kolom-gap: calc(var(--sub-gap) * 2);
+    }
+  }
+}

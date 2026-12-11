@@ -1,0 +1,300 @@
+/* ============================================================
+ * bestand:   scripts/illustrator-shell.css
+ * doel:      2-kolom shell — controls links, preview rechts
+ * ============================================================ */
+
+.illustrator-server-banner[hidden] {
+  display: none !important;
+}
+
+.illustrator-server-banner {
+  margin: calc(var(--xw) * 4) calc(var(--xw) * 8);
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 8);
+  border-radius: calc(var(--xw) * 4);
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 3);
+  font-size: calc(var(--xw) * 14);
+  line-height: 1.45;
+}
+
+.illustrator-server-banner code {
+  display: block;
+  padding: calc(var(--xw) * 4) calc(var(--xw) * 6);
+  background: #fffbeb;
+  border-radius: calc(var(--xw) * 3);
+  font-family: ui-monospace, monospace;
+  font-size: calc(var(--xw) * 13);
+  user-select: all;
+}
+
+.illustrator-server-banner a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.illustrator-server-banner__hint {
+  font-size: calc(var(--xw) * 12);
+}
+
+.gridshell--illustrator {
+  grid-template-columns: minmax(calc(var(--xw) * 260), 40%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  gap: calc(var(--xw) * 8);
+  align-content: stretch;
+}
+
+@media (orientation: portrait) {
+  .gridshell--illustrator {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(calc(var(--xw) * 200), 1fr);
+  }
+}
+
+.gridshell--illustrator > .illustrator-shell__controls,
+.gridshell--illustrator > .illustrator-shell__right {
+  min-height: 0;
+  overflow: auto;
+}
+
+.gridshell--illustrator > .illustrator-shell__controls {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 8);
+  align-self: stretch;
+  flex: 0 1 auto;
+}
+
+/* Notitie-veld: vult de rest van de linkerkolom tot onderaan het scherm. */
+.illustrator-notities {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: calc(var(--xw) * 120);
+  gap: calc(var(--xw) * 4);
+}
+
+.illustrator-notities__veld {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 8);
+  border: var(--rd) solid var(--lijn);
+  border-radius: calc(var(--hr) * 0.35);
+  background: #fff;
+  color: var(--tekst, #1a1a1a);
+  font: inherit;
+  font-size: calc(var(--fh) * 0.9);
+  line-height: 1.45;
+  resize: none;
+  overflow: auto;
+}
+
+.illustrator-shell__right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  gap: calc(var(--xw) * 6);
+}
+
+.gridshell--illustrator > .illustrator-shell__right {
+  flex: 1 1 auto;
+}
+
+/* Rechts: één .illustrator-pane zichtbaar; [hidden] wordt alleen door illustrator-right-pane.js gezet.
+   Klasse-selector (geen id): spiegel-kopieën hebben geen ids maar moeten hetzelfde paneel tonen. */
+.illustrator-shell__right > .illustrator-pane[hidden] {
+  display: none !important;
+}
+
+.illustrator-right-empty {
+  margin: 0;
+  padding: calc(var(--xw) * 16);
+  text-align: center;
+  color: var(--tekst-zacht, #64748b);
+  font-size: calc(var(--fh) * 0.9);
+}
+
+.illustrator-layout-preview-stack {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: calc(var(--xw) * 6);
+}
+
+.illustrator-layout-preview {
+  flex: 1 1 auto;
+  min-height: calc(var(--xw) * 160);
+  padding: calc(var(--xw) * 8);
+  border: var(--rd) solid var(--lijn);
+  background: #f8fafc;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.illustrator-layout-preview__canvas {
+  width: 100%;
+  min-height: calc(var(--xw) * 120);
+}
+
+.illustrator-layout-preview__stage {
+  width: 100%;
+  padding: calc(var(--xw) * 8);
+  box-sizing: border-box;
+}
+
+.illustrator-tekst-preview-stack {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  gap: calc(var(--xw) * 6);
+}
+
+.illustrator-font-role-preview-stack {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  gap: calc(var(--xw) * 6);
+}
+
+.illustrator-font-role-preview-stack .illustrator-font-role-preview {
+  flex: 0 0 auto;
+  max-height: min(16vh, calc(var(--xw) * 96));
+  overflow: hidden;
+}
+
+.illustrator-font-role-preview-stack .illustrator-font-role-props {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-self: stretch;
+}
+
+.illustrator-preview-props {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--xw) * 140), 1fr));
+  gap: calc(var(--xw) * 8);
+  padding: calc(var(--xw) * 8);
+  border: var(--rd) solid var(--lijn);
+  background: #fff;
+}
+
+.illustrator-preview-props__rij {
+  display: grid;
+  gap: calc(var(--xw) * 4);
+  min-width: 0;
+}
+
+.illustrator-preview-props__label {
+  font-size: calc(var(--fh) * 0.8);
+  color: var(--tekst-zacht, #64748b);
+}
+
+.illustrator-preview-props__rij input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: #334155;
+}
+
+.illustrator-preview-props__kleur {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--xw) * 6);
+  width: 100%;
+}
+
+.illustrator-preview-props__rij input[type="color"] {
+  width: calc(var(--xw) * 36);
+  height: calc(var(--xw) * 28);
+  min-height: calc(var(--xw) * 28);
+  flex: 0 0 auto;
+  padding: calc(var(--xw) * 2);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr) * 0.35);
+  box-sizing: border-box;
+  background: #fff;
+  cursor: pointer;
+}
+
+.illustrator-preview-props__hex {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, monospace;
+  font-size: calc(var(--fh) * 0.85);
+  line-height: 1.3;
+  padding: calc(var(--xw) * 4) calc(var(--xw) * 6);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr) * 0.35);
+  box-sizing: border-box;
+  color: var(--tekst, #1a1a1a);
+  background: #fff;
+}
+
+.gridshell--illustrator > .illustrator-shell__preview,
+.illustrator-shell__right > .illustrator-shell__preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+#illustrator-preview {
+  background: #fff;
+}
+
+#illustrator-preview.illustrator-preview--has-row {
+  background: #f1f5f9;
+}
+
+.illustrator-preview__bg-toggle {
+  position: absolute;
+  top: calc(var(--xw) * 6);
+  right: calc(var(--xw) * 6);
+  z-index: 4;
+  width: calc(var(--xw) * 20);
+  height: calc(var(--xw) * 20);
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--lijn, #cbd5e1);
+  border-radius: calc(var(--hr) * 0.25);
+  cursor: pointer;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+#illustrator-preview.illustrator-preview--bg-wit .illustrator-preview__bg-toggle {
+  background: #0a0a0a;
+}
+
+#illustrator-preview.illustrator-preview--bg-zwart .illustrator-preview__bg-toggle {
+  background: #fff;
+}
+
+.illustrator-preview__placeholder {
+  margin: auto;
+  padding: calc(var(--xw) * 16);
+  font-size: calc(var(--fh) * 0.9);
+  color: var(--tekst-zacht, #64748b);
+  text-align: center;
+}
+
+.illustrator-preview__host {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,114 @@
+/* ============================================================
+ * bestand:   scripts/glas-menu.css
+ * legacy:    trial-waarden; nieuwe menu’s → cat.css + cat-config.*.json
+ * doel:      glas-glyphs menulinks — transparant lichaam, rand = glas
+ * font:      Tomorrow SemiBold (OFL), hoofdletters
+ * schaal:    mil × --xw (standaard.css)
+ * ============================================================ */
+
+@font-face {
+  font-family: "TomorrowSemiBold";
+  src: url("../multimedia/fonts/Tomorrow-SemiBold.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --glas-menu-fh: 32;
+  --glas-menu-rand: 0.26;
+  --glas-menu-rand-zacht: 1.1;
+  --glas-menu-mist-1: 3.2;
+  --glas-menu-rand-licht: 0.14;
+}
+
+/*
+  __vlak  — geen vulling (foto schijnt vrij door het lichaam)
+  __rand  + __mist — zwarte/dunne rand + glas-reflectie op de edge
+*/
+
+.navbalk .rijz--glas {
+  text-decoration: none;
+  line-height: 1;
+  padding: 0;
+  color: transparent;
+  text-shadow: none;
+}
+
+.navbalk .menu-glas {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "TomorrowSemiBold", serif;
+  font-size: calc(var(--xw) * var(--glas-menu-fh));
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+
+.navbalk .menu-glas__vlak,
+.navbalk .menu-glas__rand,
+.navbalk .menu-glas__mist {
+  display: block;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.navbalk .menu-glas__rand,
+.navbalk .menu-glas__mist {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Glas-contour — zwart + mini-lichtlijn op de edge (geen wit lichaam) */
+.navbalk .menu-glas__rand {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--glas-menu-rand)) rgb(0 0 0 / 0.55);
+  paint-order: stroke fill;
+  filter:
+    drop-shadow(0 0 calc(var(--xw) * var(--glas-menu-rand-zacht)) rgb(0 0 0 / 0.2))
+  drop-shadow(0 calc(var(--xw) * -0.22) calc(var(--xw) * 0.35) rgb(255 255 255 / 0.14));
+}
+
+/* Lichaam: bewust leeg — alleen de lettergat, geen witte gradient */
+.navbalk .menu-glas__vlak {
+  position: relative;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: none;
+}
+
+/* Zachte rand-overgang (glas) */
+.navbalk .menu-glas__mist {
+  color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--glas-menu-rand-licht)) rgb(0 0 0 / 0.22);
+  text-shadow:
+    0 0 calc(var(--xw) * var(--glas-menu-mist-1)) rgb(0 0 0 / 0.18),
+    0 0 calc(var(--xw) * 5.5) rgb(0 0 0 / 0.07),
+    0 calc(var(--xw) * -0.35) calc(var(--xw) * 0.5) rgb(255 255 255 / 0.08);
+}
+
+.navbalk.is-up .rijz--glas:hover .menu-glas,
+.navbalk.is-up .rijz--glas:focus-visible .menu-glas {
+  transform: scale(1.03);
+  transition: transform 0.35s ease;
+}
+
+.navbalk.is-up .rijz--glas:hover .menu-glas__rand {
+  -webkit-text-stroke-color: rgb(0 0 0 / 0.68);
+}
+
+.navbalk.is-up .rijz--glas:focus-visible .menu-glas__vlak {
+  outline: calc(var(--xw) * 0.5) solid rgb(0 0 0 / 0.22);
+  outline-offset: calc(var(--xw) * 2);
+  border-radius: calc(var(--xw) * 1);
+}

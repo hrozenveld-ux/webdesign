@@ -1,0 +1,19 @@
+[
+    {
+        "id": 1,
+        "company_name": "Camporosas",
+        "tagline": "Zijden bloemstukken voor bedrijven",
+        "email": "info@example.com",
+        "phone": "+31 6 12345678",
+        "address": "Voorbeeldstraat 1",
+        "postal_code": "1000 AA",
+        "city": "Amsterdam",
+        "instagram": "@example",
+        "tiktok": "",
+        "about_text": "Camporosas maakt en verhuurt zijden bloemstukken voor bedrijven die een verzorgde uitstraling willen — zonder dagelijks onderhoud.",
+        "hero_title": "Niet zomaar bloemen. Een doorlopend statement.",
+        "hero_subtitle": "Voor ruimtes die aandacht verdienen.",
+        "bling_enabled": true,
+        "overlay_hero_opacity": 0.22
+    }
+]

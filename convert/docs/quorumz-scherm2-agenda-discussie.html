@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quora — Agenda &amp; discussie</title>
+  <link rel="stylesheet" href="quorumz-base.css?v=20260519">
+</head>
+<body>
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
+  </script>
+  <div class="app app--scherm2" data-meeting-id="20260514">
+    <header class="topbar">
+      <div class="topbar-left brand">
+        <a class="brand-name" href="quorumz-scherm1-vergaderingen.html">Quora</a>
+        <select class="meeting-select" aria-label="Vergadering">
+          <option selected>20260514 — Kwartaaloverleg Q2</option>
+          <option>20260602 — Projectcommissie subproject X</option>
+        </select>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-ghost" href="quorumz-scherm1-vergaderingen.html">← Vergaderingen</a>
+        <a class="btn-ghost" href="quorumz-notulen.html">Vergaderrapport</a>
+        <a class="btn-ghost btn-inbox" href="quorumz-scherm3-voorstellen.html">Voorstellen <span class="dot">2</span></a>
+        <button type="button" class="btn-ghost btn-afsluiten" id="btn-afsluiten">Vergadering afsluiten</button>
+      </div>
+    </header>
+
+    <div class="concept-actions" id="concept-actions" hidden>
+      <p class="concept-actions-hint">Concept: stel de agenda op, voeg deelnemers toe, nodig uit en activeer de vergadering.</p>
+      <div class="concept-actions-buttons">
+        <button type="button" class="btn-secondary" id="btn-concept-edit">Wijzigen</button>
+        <button type="button" class="btn-secondary" id="btn-concept-participants">Deelnemers toevoegen</button>
+        <button type="button" class="btn-secondary" id="btn-concept-invite" disabled>Uitnodigen</button>
+        <button type="button" class="btn-apply" id="btn-concept-activate">Activeren</button>
+      </div>
+    </div>
+
+    <div class="vergadering" data-deelnemers="A. Jansen,B. Bakker,C. Smit,D. Peters,H. de Vries">
+      <div class="fnt-mblue">20260514</div>
+      <div class="fnt-dblue">Kwartaaloverleg Q2</div>
+      <div>Voorzitter</div>
+      <div class="fnt-fat">H. de Vries</div>
+      <div>Deelnemers</div>
+      <div>A. Jansen, B. Bakker, C. Smit, D. Peters</div>
+    </div>
+
+    <div class="scherm2-upper split">
+      <section class="pane pane-agenda">
+        <h2 class="sectietitel sectietitel--first" id="agenda-top">AGENDA</h2>
+        <div class="pane-body">
+          <div class="agenda" id="agenda">
+            <div class="agendapunt fnt-blue"><a class="agenda-link" href="#item-AP01" data-forum="AP01">AP01</a></div>
+            <div class="agendapunt center"><span class="status status--1">1</span></div>
+            <div class="agendapunt">A. Jansen</div>
+            <div class="agendapunt">Budgetvoorstel subproject X</div>
+
+            <div class="actiepunt fnt-lblue"><a class="agenda-link" href="#item-AP01-A01" data-forum="AP01">AP01-A01</a></div>
+            <div class="agendapunt center"><span class="status status--1">1</span></div>
+            <div class="agendapunt">A. Jansen</div>
+            <div class="agendapunt">Offertes opvragen bij 3 leveranciers</div>
+
+            <div class="actiepunt fnt-lblue"><a class="agenda-link" href="#item-AP01-A02" data-forum="AP01">AP01-A02</a></div>
+            <div class="agendapunt center"><span class="status status--0">0</span></div>
+            <div class="agendapunt">D. Peters</div>
+            <div class="agendapunt">Jaarcijfers Q1 aanleveren</div>
+
+            <div class="agendapunt fnt-blue"><a class="agenda-link" href="#item-AP02" data-forum="AP02">AP02</a></div>
+            <div class="agendapunt center"><span class="status status--1">1</span></div>
+            <div class="agendapunt">B. Bakker</div>
+            <div class="agendapunt">Personeelsplanning Q3</div>
+
+            <div class="actiepunt fnt-lblue"><a class="agenda-link" href="#item-AP02-A01" data-forum="AP02">AP02-A01</a></div>
+            <div class="agendapunt center"><span class="status status--1">1</span></div>
+            <div class="agendapunt">C. Smit</div>
+            <div class="agendapunt">Rooster opstellen voor juli</div>
+
+            <div class="agendapunt fnt-blue"><a class="agenda-link" href="#item-AP03" data-forum="AP03">AP03</a></div>
+            <div class="agendapunt center"><span class="status status--0">0</span></div>
+            <div class="agendapunt">—</div>
+            <div class="agendapunt">Communicatiestrategie extern</div>
+          </div>
+          <p class="legenda">0 = open &nbsp;&nbsp; 1 = actief &nbsp;&nbsp; 2 = gesloten · Klik opent discussie (AP / actiepunt)</p>
+        </div>
+      </section>
+
+      <section class="pane pane-communicatie">
+        <div class="pane-comm-head">
+          <h2 class="sectietitel sectietitel--first">COMMUNICATIE</h2>
+          <p class="comm-intro">Input gevraagd — openstaande verzoeken voor deze vergadering.</p>
+        </div>
+        <div class="pane-body">
+          <ul class="comm-list" id="comm-list" aria-label="Inputverzoeken">
+            <li>
+              <button type="button" class="comm-item" data-item-id="item-AP01-A02" data-forum="AP01" data-deadline="202605161200" data-urgency="3">
+                <span class="comm-item-top">
+                  <span class="comm-who">D. Peters</span>
+                  <span class="comm-ap fnt-lblue">AP01-A02</span>
+                </span>
+                <span class="comm-item-meta">
+                  <span class="comm-urgency comm-urgency--high">Hoog</span>
+                  <time class="comm-deadline" datetime="2026-05-16T12:00">20260516 1200</time>
+                </span>
+                <span class="comm-note">Jaarcijfers Q1 — concepttekst en bijlage</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="comm-item" data-item-id="item-AP03" data-forum="AP03" data-deadline="202605181700" data-urgency="2">
+                <span class="comm-item-top">
+                  <span class="comm-who">B. Bakker</span>
+                  <span class="comm-ap fnt-blue">AP03</span>
+                </span>
+                <span class="comm-item-meta">
+                  <span class="comm-urgency comm-urgency--normal">Normaal</span>
+                  <time class="comm-deadline" datetime="2026-05-18T17:00">20260518 1700</time>
+                </span>
+                <span class="comm-note">Concept communicatieplan Q3</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="comm-item" data-item-id="item-AP02-A01" data-forum="AP02" data-deadline="202605200900" data-urgency="1">
+                <span class="comm-item-top">
+                  <span class="comm-who">C. Smit</span>
+                  <span class="comm-ap fnt-lblue">AP02-A01</span>
+                </span>
+                <span class="comm-item-meta">
+                  <span class="comm-urgency comm-urgency--low">Laag</span>
+                  <time class="comm-deadline" datetime="2026-05-20T09:00">20260520 0900</time>
+                </span>
+                <span class="comm-note">Rooster juli — voorlopige versie volstaat</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <footer class="actionbar">
+      <div class="actionbar-left">
+        <button type="button" class="btn-secondary" id="btn-add-agendapunt" hidden>+ Agendapunt</button>
+        <button type="button" class="btn-secondary" id="btn-input-vragen" hidden>Input vragen</button>
+        <a class="btn-ghost" href="quorumz-notulen.html">Vergaderrapport →</a>
+      </div>
+    </footer>
+
+    <section class="scherm2-discussie" id="scherm2-discussie" aria-label="Discussie">
+      <div class="pane-head forum-toolbar">
+          <div class="forum-toolbar-start">
+            <h2 class="sectietitel sectietitel--first sectietitel--inline">DISCUSSIE</h2>
+          </div>
+          <label class="forum-sort">
+            <span class="forum-sort-label">Items</span>
+            <select id="forum-sort" aria-label="Sortering discussie-items">
+              <option value="newest" selected>Nieuwste bovenaan</option>
+              <option value="oldest">Oudste bovenaan</option>
+              <option value="score">Score (ranking)</option>
+            </select>
+          </label>
+        </div>
+        <div class="pane-body" id="forum-pane">
+          <article class="forum-ap is-active" id="forum-AP01" data-ap="AP01">
+            <header class="forum-ap-head forum-head-row">
+              <div class="forum-head-leading">
+                <a href="#" class="btn-to-agenda" title="Naar boven" aria-label="Naar boven">↑</a>
+                <h3 class="forum-ap-title fnt-blue" id="item-AP01">AP01 — Budgetvoorstel subproject X</h3>
+              </div>
+              <div class="forum-head-slot forum-head-slot--actie">
+                <button type="button" class="forum-control btn-add-voorstel" data-ap="AP01">+ Voorstel</button>
+                <button type="button" class="forum-control btn-add-actiepunt" data-ap="AP01">+ Actiepunt</button>
+              </div>
+              <div class="forum-head-slot forum-head-slot--item">
+                <button type="button" class="forum-control btn-add-item" data-ap="AP01">+ Item</button>
+              </div>
+            </header>
+            <section class="forum-actiepunt" id="forum-AP01-A01" data-ap="AP01" data-actie="AP01-A01">
+              <header class="forum-actiepunt-head forum-head-row">
+                <div class="forum-head-leading">
+                  <a href="#" class="btn-to-agenda" title="Naar boven" aria-label="Naar boven">↑</a>
+                  <h4 class="forum-actiepunt-title fnt-lblue" id="item-AP01-A01">AP01-A01 — Offertes opvragen bij 3 leveranciers</h4>
+                </div>
+                <span class="forum-head-slot forum-head-slot--actie" aria-hidden="true"></span>
+                <div class="forum-head-slot forum-head-slot--item">
+                  <button type="button" class="forum-control btn-add-item" data-ap="AP01" data-actie="AP01-A01">+ Item</button>
+                </div>
+              </header>
+              <div class="forum-actiepunt-body">
+                <div class="forum-items-list" data-sort-scope="items">
+            <div class="forum-item is-thread-open" id="item-AP01-A01" data-time="202605121455" data-score="3" data-votes="{&quot;B. Bakker&quot;: &quot;neutral&quot;, &quot;C. Smit&quot;: &quot;up&quot;, &quot;D. Peters&quot;: &quot;up&quot;, &quot;H. de Vries&quot;: &quot;up&quot;}">
+                          <div class="item-kop">
+                            <div class="item-kop-leading">
+                              <button type="button" class="item-kop-expand" aria-expanded="true">
+                              <span class="item-kop-meta">
+                                <time datetime="2026-05-12T14:55">20260512 1455</time>
+                                <span class="item-score">+3</span>
+                                <span class="vote-stat vote-stat--up" title="Eens">↑3</span>
+                                <span class="vote-stat vote-stat--neutral" title="Geen mening">○1</span>
+                                <span class="vote-stat vote-stat--down" title="Oneens">↓0</span>
+                                <span class="item-thread" title="Reacties in thread">💬 4</span>
+                                <span class="item-author">A. Jansen</span></span>
+                            </button>
+                            </div>
+                            <div class="item-kop-actions">
+                              <button type="button" class="btn-bijlage" title="Bijlage toevoegen" aria-label="Bijlage toevoegen">
+                                <svg class="icon-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                              </button>
+                              <div class="item-votes" role="group" aria-label="Stem op dit item">
+                                <button type="button" class="vote-btn vote-btn--up is-active" title="Eens">↑</button>
+                                <button type="button" class="vote-btn vote-btn--neutral" title="Geen mening">○</button>
+                                <button type="button" class="vote-btn vote-btn--down" title="Oneens">↓</button>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="item-body">
+                            <p>We moeten leverancier X opnieuw beoordelen voor Q3. Budgetimpact ca. € 120k.</p>
+                          </div>
+                          <div class="forum-thread">
+                            <div class="forum-thread-items">
+                            <div class="forum-item forum-item--feedback" id="item-AP01-A01-fb1" data-time="202605141030" data-score="3" data-votes="{&quot;A. Jansen&quot;: &quot;up&quot;, &quot;B. Bakker&quot;: &quot;up&quot;, &quot;D. Peters&quot;: &quot;neutral&quot;, &quot;H. de Vries&quot;: &quot;up&quot;}">
+                              <div class="item-kop">
+                                <div class="item-kop-leading">
+                                  <button type="button" class="item-kop-expand" aria-expanded="true">
+                                  <span class="item-kop-meta">
+                                    <time>202605141030</time>
+                                    <span class="item-score">+3</span>
+                        <span class="vote-stat vote-stat--up" title="Eens">↑3</span>
+                        <span class="vote-stat vote-stat--neutral" title="Geen mening">○1</span>
+                        <span class="vote-stat vote-stat--down" title="Oneens">↓0</span>
+                                    <span class="item-author">C. Smit</span>
+                                  </span>
+                                  </button>
+                                </div>
+                                <div class="item-kop-actions">
+                                  <button type="button" class="btn-bijlage" title="Bijlage toevoegen" aria-label="Bijlage toevoegen"><svg class="icon-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+                                  <div class="item-votes" role="group" aria-label="Stem op dit item">
+                                    <button type="button" class="vote-btn vote-btn--up">↑</button>
+                                    <button type="button" class="vote-btn vote-btn--neutral is-active">○</button>
+                                    <button type="button" class="vote-btn vote-btn--down">↓</button>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="item-body"><p>Offertes van drie leveranciers zijn binnen; tabel in bijlage.</p>
+                                <ul class="item-bijlagen"><li><a href="#" target="_blank" rel="noopener noreferrer">offertes-vergelijking-q2.xlsx</a> <span class="bijlage-grootte">84 KB</span></li></ul></div>
+                            </div>
+                            <div class="forum-item forum-item--feedback" id="item-AP01-A01-fb2" data-time="202605130912" data-score="3" data-votes="{&quot;A. Jansen&quot;: &quot;neutral&quot;, &quot;C. Smit&quot;: &quot;up&quot;, &quot;D. Peters&quot;: &quot;up&quot;, &quot;H. de Vries&quot;: &quot;up&quot;}">
+                              <div class="item-kop">
+                                <div class="item-kop-leading">
+                                  <button type="button" class="item-kop-expand" aria-expanded="true">
+                                  <span class="item-kop-meta">
+                                    <time>202605130912</time>
+                                    <span class="item-score">+3</span>
+                        <span class="vote-stat vote-stat--up" title="Eens">↑3</span>
+                        <span class="vote-stat vote-stat--neutral" title="Geen mening">○1</span>
+                        <span class="vote-stat vote-stat--down" title="Oneens">↓0</span>
+                                    <span class="item-author">B. Bakker</span>
+                                  </span>
+                                  </button>
+                                </div>
+                                <div class="item-kop-actions">
+                                  <button type="button" class="btn-bijlage" title="Bijlage toevoegen" aria-label="Bijlage toevoegen"><svg class="icon-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+                                  <div class="item-votes" role="group" aria-label="Stem op dit item">
+                                    <button type="button" class="vote-btn vote-btn--up is-active">↑</button>
+                                    <button type="button" class="vote-btn vote-btn--neutral">○</button>
+                                    <button type="button" class="vote-btn vote-btn--down">↓</button>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="item-body"><p>Eens — graag ook vergelijking met leverancier Y uit vorig kwartaal.</p></div>
+                            </div>
+                            </div>
+                          </div>
+                        </div>
+                </div>
+              </div>
+            </section>
+            <section class="forum-actiepunt" id="forum-AP01-A02" data-ap="AP01" data-actie="AP01-A02">
+              <header class="forum-actiepunt-head forum-head-row">
+                <div class="forum-head-leading">
+                  <a href="#" class="btn-to-agenda" title="Naar boven" aria-label="Naar boven">↑</a>
+                  <h4 class="forum-actiepunt-title fnt-lblue" id="item-AP01-A02">AP01-A02 — Jaarcijfers Q1 aanleveren</h4>
+                </div>
+                <span class="forum-head-slot forum-head-slot--actie" aria-hidden="true"></span>
+                <div class="forum-head-slot forum-head-slot--item">
+                  <button type="button" class="forum-control btn-add-item" data-ap="AP01" data-actie="AP01-A02">+ Item</button>
+                </div>
+              </header>
+              <div class="forum-actiepunt-body">
+                <div class="forum-items-list" data-sort-scope="items">
+            <div class="forum-item is-thread-open" id="item-AP01-A02" data-time="202605150942" data-score="4" data-votes="{&quot;A. Jansen&quot;: &quot;up&quot;, &quot;B. Bakker&quot;: &quot;up&quot;, &quot;C. Smit&quot;: &quot;up&quot;, &quot;H. de Vries&quot;: &quot;up&quot;}">
+              <div class="item-kop">
+                <div class="item-kop-leading">
+                  <button type="button" class="item-kop-expand" aria-expanded="true">
+                  <span class="item-kop-meta">
+                    <time datetime="2026-05-15T09:42">20260515 0942</time>
+                    <span class="item-score">+3</span>
+                    <span class="vote-stat vote-stat--up">↑4</span>
+                    <span class="vote-stat vote-stat--neutral">○1</span>
+                    <span class="vote-stat vote-stat--down">↓1</span>
+                    <span class="item-thread">💬 2</span>
+                    <span class="item-author">D. Peters</span></span>
+                </button>
+                </div>
+                <div class="item-kop-actions">
+                  <button type="button" class="btn-bijlage" title="Bijlage toevoegen" aria-label="Bijlage toevoegen">
+                    <svg class="icon-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+                  <div class="item-votes" role="group" aria-label="Stem op dit item">
+                    <button type="button" class="vote-btn vote-btn--up" title="Eens">↑</button>
+                    <button type="button" class="vote-btn vote-btn--neutral" title="Geen mening">○</button>
+                    <button type="button" class="vote-btn vote-btn--down" title="Oneens">↓</button>
+                  </div>
+                </div>
+              </div>
+              <div class="item-body">
+                <p>Concepttekst jaarcijfers Q1: omzet +4,2%, EBITDA conform budget.</p>
+                <ul class="item-bijlagen">
+                  <li><a href="#" target="_blank" rel="noopener noreferrer">jaarcijfers-q1-concept.pdf</a> <span class="bijlage-grootte">248 KB</span></li>
+                </ul>
+              </div>
+              <div class="forum-thread">
+                <div class="forum-thread-items">
+                <div class="forum-item forum-item--feedback" id="item-AP01-A02-fb1" data-time="202605141100" data-score="3" data-votes="{&quot;A. Jansen&quot;: &quot;up&quot;, &quot;B. Bakker&quot;: &quot;up&quot;, &quot;C. Smit&quot;: &quot;neutral&quot;, &quot;D. Peters&quot;: &quot;up&quot;}">
+                  <div class="item-kop">
+                    <div class="item-kop-leading">
+                      <button type="button" class="item-kop-expand" aria-expanded="true">
+                      <span class="item-kop-meta">
+                        <time>202605141100</time>
+                        <span class="item-score">+3</span>
+                        <span class="vote-stat vote-stat--up" title="Eens">↑3</span>
+                        <span class="vote-stat vote-stat--neutral" title="Geen mening">○1</span>
+                        <span class="vote-stat vote-stat--down" title="Oneens">↓0</span>
+                        <span class="item-author">H. de Vries</span>
+                      </span>
+                      </button>
+                    </div>
+                    <div class="item-kop-actions">
+                      <button type="button" class="btn-bijlage" title="Bijlage toevoegen" aria-label="Bijlage toevoegen">
+                        <svg class="icon-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      </button>
+                      <div class="item-votes" role="group" aria-label="Stem op dit item">
+                        <button type="button" class="vote-btn vote-btn--up is-active" title="Eens">↑</button>
+                        <button type="button" class="vote-btn vote-btn--neutral" title="Geen mening">○</button>
+                        <button type="button" class="vote-btn vote-btn--down" title="Oneens">↓</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item-body"><p>Graag ook scenario bij tegenval omzet.</p></div>
+                </div>
+                <div class="forum-item forum-item--feedback" id="item-AP01-A02-fb2" data-time="202605140930" data-score="0" data-votes="{&quot;A. Jansen&quot;: &quot;neutral&quot;, &quot;B. Bakker&quot;: &quot;down&quot;, &quot;D. Peters&quot;: &quot;up&quot;, &quot;H. de Vries&quot;: &quot;neutral&quot;}">
+                  <div class="item-kop">
+                    <div class="item-kop-leading">
+                      <button type="button" class="item-kop-expand" aria-expanded="true">
+                      <span class="item-kop-meta">
+                        <time>202605140930</time>
+                        <span class="item-score">0</span>
+                        <span class="vote-stat vote-stat--up" title="Eens">↑1</span>
+                        <span class="vote-stat vote-stat--neutral" title="Geen mening">○2</span>
+                        <span class="vote-stat vote-stat--down" title="Oneens">↓1</span>
+                        <span class="item-author">C. Smit</span>
+                      </span>
+                      </button>
+                    </div>
+                    <div class="item-kop-actions">
+                      <button type="button" class="btn-bijlage" title="Bijlage toevoegen" aria-label="Bijlage toevoegen">
+                        <svg class="icon-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      </button>
+                      <div class="item-votes" role="group" aria-label="Stem op dit item">
+                        <button type="button" class="vote-btn vote-btn--up" title="Eens">↑</button>
+                        <button type="button" class="vote-btn vote-btn--neutral is-active" title="Geen mening">○</button>
+                        <button type="button" class="vote-btn vote-btn--down" title="Oneens">↓</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item-body"><p>Concept ontvangen, nog geen opmerkingen.</p></div>
+                </div>
+                </div>
+              </div>
+            </div>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <article class="forum-ap" id="forum-AP02" data-ap="AP02">
+            <header class="forum-ap-head forum-head-row">
+              <div class="forum-head-leading">
+                <a href="#" class="btn-to-agenda" title="Naar boven" aria-label="Naar boven">↑</a>
+                <h3 class="forum-ap-title fnt-blue" id="item-AP02">AP02 — Personeelsplanning Q3</h3>
+              </div>
+              <div class="forum-head-slot forum-head-slot--actie">
+                <button type="button" class="forum-control btn-add-voorstel" data-ap="AP02">+ Voorstel</button>
+                <button type="button" class="forum-control btn-add-actiepunt" data-ap="AP02">+ Actiepunt</button>
+              </div>
+              <div class="forum-head-slot forum-head-slot--item">
+                <button type="button" class="forum-control btn-add-item" data-ap="AP02">+ Item</button>
+              </div>
+            </header>
+            <section class="forum-actiepunt" id="forum-AP02-A01" data-ap="AP02" data-actie="AP02-A01">
+              <header class="forum-actiepunt-head forum-head-row">
+                <div class="forum-head-leading">
+                  <a href="#" class="btn-to-agenda" title="Naar boven" aria-label="Naar boven">↑</a>
+                  <h4 class="forum-actiepunt-title fnt-lblue" id="item-AP02-A01">AP02-A01 — Rooster opstellen voor juli</h4>
+                </div>
+                <span class="forum-head-slot forum-head-slot--actie" aria-hidden="true"></span>
+                <div class="forum-head-slot forum-head-slot--item">
+                  <button type="button" class="forum-control btn-add-item" data-ap="AP02" data-actie="AP02-A01">+ Item</button>
+                </div>
+              </header>
+              <div class="forum-actiepunt-body">
+                <div class="forum-items-list" data-sort-scope="items">
+            <div class="forum-item is-thread-open" id="item-AP02-A01" data-time="202605131600" data-score="3" data-votes="{&quot;A. Jansen&quot;: &quot;up&quot;, &quot;C. Smit&quot;: &quot;up&quot;, &quot;D. Peters&quot;: &quot;up&quot;, &quot;H. de Vries&quot;: &quot;neutral&quot;}">
+              <div class="item-kop">
+                <div class="item-kop-leading">
+                  <button type="button" class="item-kop-expand" aria-expanded="true">
+                  <span class="item-kop-meta">
+                    <time>20260513 1600</time>
+                    <span class="item-score">+5</span>
+                    <span class="vote-stat vote-stat--up">↑6</span>
+                    <span class="vote-stat vote-stat--neutral">○2</span>
+                    <span class="vote-stat vote-stat--down">↓1</span>
+                    <span class="item-thread">💬 1</span>
+                    <span class="item-author">B. Bakker</span></span>
+                </button>
+                </div>
+                <div class="item-kop-actions">
+                  <button type="button" class="btn-bijlage" title="Bijlage toevoegen" aria-label="Bijlage toevoegen">
+                    <svg class="icon-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+                  <div class="item-votes" role="group" aria-label="Stem op dit item">
+                    <button type="button" class="vote-btn vote-btn--up is-active" title="Eens">↑</button>
+                    <button type="button" class="vote-btn vote-btn--neutral" title="Geen mening">○</button>
+                    <button type="button" class="vote-btn vote-btn--down" title="Oneens">↓</button>
+                  </div>
+                </div>
+              </div>
+              <div class="item-body">
+                <p>Voorstel om vakantieblokkades al in juni vast te leggen.</p>
+              </div>
+            </div>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <article class="forum-ap" id="forum-AP03" data-ap="AP03">
+            <header class="forum-ap-head forum-head-row">
+              <div class="forum-head-leading">
+                <a href="#" class="btn-to-agenda" title="Naar boven" aria-label="Naar boven">↑</a>
+                <h3 class="forum-ap-title fnt-blue" id="item-AP03">AP03 — Communicatiestrategie extern</h3>
+              </div>
+              <div class="forum-head-slot forum-head-slot--actie">
+                <button type="button" class="forum-control btn-add-voorstel" data-ap="AP03">+ Voorstel</button>
+                <button type="button" class="forum-control btn-add-actiepunt" data-ap="AP03">+ Actiepunt</button>
+              </div>
+              <div class="forum-head-slot forum-head-slot--item">
+                <button type="button" class="forum-control btn-add-item" data-ap="AP03">+ Item</button>
+              </div>
+            </header>
+            <div class="forum-ap-direct">
+              <div class="forum-items-list" data-sort-scope="items">
+            <div class="forum-item is-thread-open" id="item-AP03-input" data-time="202605151105" data-score="1" data-votes="{&quot;A. Jansen&quot;: &quot;up&quot;, &quot;C. Smit&quot;: &quot;down&quot;, &quot;D. Peters&quot;: &quot;up&quot;, &quot;H. de Vries&quot;: &quot;neutral&quot;}">
+              <div class="item-kop">
+                <div class="item-kop-leading">
+                  <button type="button" class="item-kop-expand" aria-expanded="true">
+                  <span class="item-kop-meta">
+                    <time datetime="2026-05-15T11:05">20260515 1105</time>
+                    <span class="item-score">+1</span>
+                    <span class="vote-stat vote-stat--up" title="Eens">↑2</span>
+                    <span class="vote-stat vote-stat--neutral" title="Geen mening">○1</span>
+                    <span class="vote-stat vote-stat--down" title="Oneens">↓1</span>
+                    <span class="item-author">B. Bakker</span>
+                  </span>
+                  </button>
+                </div>
+                <div class="item-kop-actions">
+                  <button type="button" class="btn-bijlage" title="Bijlage toevoegen" aria-label="Bijlage toevoegen">
+                    <svg class="icon-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+                  <div class="item-votes" role="group" aria-label="Stem op dit item">
+                    <button type="button" class="vote-btn vote-btn--up" title="Eens">↑</button>
+                    <button type="button" class="vote-btn vote-btn--neutral" title="Geen mening">○</button>
+                    <button type="button" class="vote-btn vote-btn--down" title="Oneens">↓</button>
+                  </div>
+                </div>
+              </div>
+                          <div class="item-body">
+                            <p>Voorstel communicatieplan Q3: korte posts op LinkedIn, geen persbericht.</p>
+                          </div>
+                        </div>
+              </div>
+            </div>
+            <div class="forum-actiepunt-voorstel" data-ap="AP03">
+              <p class="forum-voorstel-note">Actiepunt- of tekstvoorstel? Dien in via + Actiepunt of + Voorstel — goedkeuring op scherm Voorstellen.</p>
+            </div>
+          </article>
+        </div>
+    </section>
+
+    <p class="demo-note">
+      Scherm 2 — agenda, communicatie &amp; discussie. Na afsluiting: notulen per e-mail, daarna geen data meer in Quora. Concept:
+      <a href="quorumz-notulen.html">Vergaderrapport</a> ·
+      <a href="quorumz-scherm3-voorstellen.html">Voorstellen</a>
+    </p>
+  </div>
+
+  <dialog class="qz-dialog qz-dialog--item" id="dialog-add-item" aria-labelledby="dialog-add-item-title">
+    <div class="qz-dialog-inner">
+      <header class="qz-dialog-head">
+        <h2 class="qz-dialog-title" id="dialog-add-item-title">Discussie-item toevoegen</h2>
+        <span class="qz-dialog-indiener" id="add-item-indiener"></span>
+      </header>
+      <div class="qz-dialog-target-row">
+        <span class="qz-dialog-target-label">Reageert op:</span>
+        <span class="qz-dialog-target" id="add-item-context"></span>
+      </div>
+      <form id="form-add-item" class="qz-dialog-form">
+        <div class="qz-item-input-block">
+          <textarea id="add-item-text" name="text" required rows="2" placeholder="Uw bijdrage aan de discussie…" aria-label="Tekst van uw bijdrage"></textarea>
+          <div class="qz-addon-row">
+            <input type="url" id="add-item-link-url" class="qz-link-url" placeholder="https://…" aria-label="Website-URL">
+            <input type="text" id="add-item-link-label" class="qz-link-label" placeholder="Titel (optioneel)" aria-label="Linktitel">
+            <button type="button" class="qz-addon-btn qz-link-add-btn" id="add-item-link-add">+ Link</button>
+            <label class="qz-bijlage-picker qz-addon-btn">
+              <input type="file" id="add-item-files" class="qz-bijlage-input" multiple>
+              + Bijlage
+            </label>
+          </div>
+          <ul class="qz-bijlage-pending" id="add-item-bijlagen" hidden></ul>
+        </div>
+        <div class="qz-dialog-actions qz-dialog-actions--split">
+          <button type="button" class="btn-primary btn-place-besluit" id="btn-place-besluit" hidden>
+            Besluit plaatsen
+          </button>
+          <div class="qz-dialog-actions-end">
+            <button type="button" class="btn-secondary" data-dialog-cancel>Annuleren</button>
+            <button type="submit" class="btn-apply">Item plaatsen</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="qz-dialog qz-dialog--item qz-dialog--actie" id="dialog-add-agendapunt" aria-labelledby="dialog-add-agendapunt-title">
+    <div class="qz-dialog-inner">
+      <header class="qz-dialog-head">
+        <h2 class="qz-dialog-title" id="dialog-add-agendapunt-title">Agendapunt toevoegen</h2>
+      </header>
+      <form id="form-add-agendapunt" class="qz-dialog-form">
+        <div class="qz-actie-fields">
+          <label class="qz-field qz-field--grow">
+            <span class="qz-field-label">Titel</span>
+            <input type="text" id="add-agendapunt-title" name="title" required placeholder="Omschrijving agendapunt…" autocomplete="off">
+          </label>
+          <label class="qz-field qz-field--assignee">
+            <span class="qz-field-label">Eigenaar</span>
+            <select id="add-agendapunt-owner" name="owner" required aria-label="Eigenaar agendapunt"></select>
+          </label>
+        </div>
+        <div class="qz-dialog-actions">
+          <button type="button" class="btn-secondary" data-dialog-cancel>Annuleren</button>
+          <button type="submit" class="btn-apply">Toevoegen</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="qz-dialog qz-dialog--item qz-dialog--actie" id="dialog-add-input-request" aria-labelledby="dialog-add-input-request-title">
+    <div class="qz-dialog-inner">
+      <header class="qz-dialog-head">
+        <h2 class="qz-dialog-title" id="dialog-add-input-request-title">Input vragen</h2>
+      </header>
+      <form id="form-add-input-request" class="qz-dialog-form">
+        <label class="qz-field qz-field--grow">
+          <span class="qz-field-label">Onderwerp</span>
+          <select id="input-request-target" name="target" required aria-label="Agendapunt of actiepunt"></select>
+        </label>
+        <div class="qz-actie-fields">
+          <label class="qz-field qz-field--grow">
+            <span class="qz-field-label">Van wie</span>
+            <select id="input-request-who" name="who" required aria-label="Deelnemer"></select>
+          </label>
+          <label class="qz-field qz-field--assignee">
+            <span class="qz-field-label">Urgentie</span>
+            <select id="input-request-urgency" name="urgency" required aria-label="Urgentie">
+              <option value="3">Hoog</option>
+              <option value="2" selected>Normaal</option>
+              <option value="1">Laag</option>
+            </select>
+          </label>
+        </div>
+        <label class="qz-field qz-field--deadline">
+          <span class="qz-field-label">Deadline</span>
+          <input type="datetime-local" id="input-request-deadline" name="deadline" required aria-label="Deadline">
+        </label>
+        <label class="qz-field qz-field--grow">
+          <span class="qz-field-label">Verzoek</span>
+          <textarea id="input-request-note" name="note" rows="2" required placeholder="Wat verwacht u van de deelnemer?"></textarea>
+        </label>
+        <div class="qz-dialog-actions">
+          <button type="button" class="btn-secondary" data-dialog-cancel>Annuleren</button>
+          <button type="submit" class="btn-apply">Verzoek versturen</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="qz-dialog qz-dialog--item qz-dialog--actie" id="dialog-add-actiepunt" aria-labelledby="dialog-add-actiepunt-title">
+    <div class="qz-dialog-inner">
+      <header class="qz-dialog-head">
+        <h2 class="qz-dialog-title" id="dialog-add-actiepunt-title">Actiepunt voorstellen</h2>
+        <span class="qz-dialog-indiener" id="add-actiepunt-indiener"></span>
+      </header>
+      <div class="qz-dialog-target-row">
+        <span class="qz-dialog-target-label">Onder agendapunt:</span>
+        <span class="qz-dialog-target" id="add-actiepunt-context"></span>
+      </div>
+      <p class="qz-dialog-hint">Centrale wachtrij (scherm Voorstellen) · na goedkeuring code APxx-Ayy in agenda en discussie</p>
+      <form id="form-add-actiepunt" class="qz-dialog-form">
+        <div class="qz-actie-fields">
+          <label class="qz-field qz-field--grow">
+            <span class="qz-field-label">Omschrijving</span>
+            <input type="text" id="add-actiepunt-title" name="title" required placeholder="Korte omschrijving…" aria-label="Omschrijving actiepunt">
+          </label>
+          <label class="qz-field qz-field--assignee">
+            <span class="qz-field-label">Toegewezen aan</span>
+            <select id="add-actiepunt-assignee" name="assignee" required aria-label="Toegewezen aan deelnemer"></select>
+          </label>
+        </div>
+        <div class="qz-dialog-actions">
+          <button type="button" class="btn-secondary" data-dialog-cancel>Annuleren</button>
+          <button type="submit" class="btn-apply">Indienen</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="qz-dialog qz-dialog--item qz-dialog--voorstel" id="dialog-add-voorstel" aria-labelledby="dialog-add-voorstel-title">
+    <div class="qz-dialog-inner">
+      <header class="qz-dialog-head">
+        <h2 class="qz-dialog-title" id="dialog-add-voorstel-title">Tekstvoorstel indienen</h2>
+        <span class="qz-dialog-indiener" id="add-voorstel-indiener"></span>
+      </header>
+      <div class="qz-dialog-target-row">
+        <span class="qz-dialog-target-label">Onder agendapunt:</span>
+        <span class="qz-dialog-target" id="add-voorstel-context"></span>
+      </div>
+      <p class="qz-dialog-hint">Centrale wachtrij (scherm Voorstellen) · na goedkeuring als discussie-item en in verslag</p>
+      <form id="form-add-voorstel" class="qz-dialog-form">
+        <label class="qz-field qz-field--grow">
+          <span class="qz-field-label">Tekst voor discussie en verslag</span>
+          <textarea id="add-voorstel-text" name="text" rows="5" required placeholder="Uw voorsteltekst…" aria-label="Tekstvoorstel"></textarea>
+        </label>
+        <div class="qz-dialog-actions">
+          <button type="button" class="btn-secondary" data-dialog-cancel>Annuleren</button>
+          <button type="submit" class="btn-apply">Indienen</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="qz-dialog qz-dialog--item" id="dialog-besluit-open" aria-labelledby="dialog-besluit-open-title">
+    <div class="qz-dialog-inner">
+      <header class="qz-dialog-head">
+        <h2 class="qz-dialog-title" id="dialog-besluit-open-title">Nog openstaande zaken</h2>
+      </header>
+      <div class="qz-dialog-target-row">
+        <span class="qz-dialog-target-label">Besluit op:</span>
+        <span class="qz-dialog-target" id="besluit-open-context"></span>
+      </div>
+      <p class="qz-dialog-hint">De volgende punten staan nog open:</p>
+      <ul class="besluit-open-list" id="besluit-open-list"></ul>
+      <p class="qz-dialog-hint qz-dialog-hint--foot">Na plaatsing worden ze verwijderd of gesloten.</p>
+      <div class="qz-dialog-actions">
+        <button type="button" class="btn-secondary" data-dialog-cancel>Terug</button>
+        <button type="button" class="btn-apply" id="besluit-open-confirm">Toch besluit plaatsen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="qz-dialog" id="dialog-afsluiten" aria-labelledby="dialog-afsluiten-title">
+    <div class="qz-dialog-inner">
+      <h2 class="qz-dialog-title" id="dialog-afsluiten-title">Vergadering afsluiten?</h2>
+      <div class="qz-dialog-body">
+        <p>U sluit <strong>Kwartaaloverleg Q2</strong> definitief af.</p>
+        <ul>
+          <li>De definitieve <strong>Notulen</strong> (PDF) worden per e-mail naar alle deelnemers gestuurd.</li>
+          <li>Alle agenda-, discussie- en communicatiegegevens worden daarna permanent uit Quora verwijderd.</li>
+          <li>Bewaar de notulen op het eigen netwerk van uw organisatie.</li>
+        </ul>
+        <p class="qz-dialog-warn">Deze actie kan niet ongedaan worden gemaakt.</p>
+      </div>
+      <div class="qz-dialog-actions">
+        <button type="button" class="btn-secondary" data-dialog-cancel>Annuleren</button>
+        <button type="button" class="btn-danger" id="afsluiten-bevestigen">Vergadering afsluiten</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="quorumz-queue.js?v=20260520-comm"></script>
+  <script src="quorumz-scherm2.js?v=20260520-comm"></script>
+</body>
+</html>

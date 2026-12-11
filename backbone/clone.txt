@@ -1,0 +1,5 @@
+cd /var/www/html/WebDesign/methodiek
+php tools/sync-scripts.php --toepassen    # backbone bijwerken vanuit illustrator/scripts
+cd websites
+cp -a ../backbone mijnsite
+# niet: cp -a ../backbone camporosas  (overschrijft de klantsite)

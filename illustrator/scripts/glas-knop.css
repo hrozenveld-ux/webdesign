@@ -1,0 +1,149 @@
+/* ============================================================
+ * bestand:   scripts/glas-knop.css
+ * doel:      donkere glas-knop + Quantico Bold txtDisplay (scherp vlak + glow)
+ * doc:       TYPOGRAFIE.md
+ * schaal:    §7 — mil × --xw (geen vw/--xy, geen component-mediaqueries)
+ * fonts:     ../multimedia/fonts/Quantico-Bold.ttf (OFL)
+ * vereist:   --xw uit standaard.css / podium (:root)
+ * ============================================================ */
+
+@font-face {
+  font-family: quanticobold;
+  src: url("../multimedia/fonts/Quantico-Bold.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  /* Ontwerp in mil op podium-breedte 1000 (WERKINSTRUCTIE §7) */
+  --glas-knop-w: 133;
+  --glas-knop-h: 40;
+  --glas-knop-fh: 24;
+  --glas-knop-inset: 8.5;
+  --glas-knop-outline-hover: 5;
+  --glas-knop-gloed-1: 4;
+  --glas-knop-gloed-2: 6.5;
+  --glas-knop-gloed-3: 8.5;
+  --glas-knop-gloed-4: 17;
+  --glas-knop-gloed-5: 4.2;
+  --glas-knop-gloed-6: 3.9;
+}
+
+.btn {
+  position: relative;
+  box-sizing: border-box;
+  max-width: calc(var(--xw) * var(--glas-knop-w));
+  width: calc(var(--xw) * var(--glas-knop-w));
+  height: calc(var(--xw) * var(--glas-knop-h));
+  color: rgb(240 240 240);
+  border-radius: 0;
+  cursor: pointer;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn-1 {
+  border: 0 solid;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: inset 0 0 calc(var(--xw) * var(--glas-knop-inset)) rgb(255 255 255);
+  background: radial-gradient(
+    ellipse at center,
+    rgb(25 5 5) 0%,
+    rgb(25 5 5 / 0) 100%
+  );
+  outline: var(--rd, 1px) solid rgb(255 255 255);
+  outline-offset: 0;
+  text-shadow: none;
+  transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.btn-1:hover {
+  border: calc(var(--xw) * 0.45) solid;
+  box-shadow:
+    inset 0 0 calc(var(--xw) * var(--glas-knop-inset)) rgb(255 255 255 / 0.5),
+    0 0 calc(var(--xw) * var(--glas-knop-inset)) rgb(255 255 255 / 0.8);
+  outline-color: rgb(255 255 255 / 0);
+  outline-offset: calc(var(--xw) * var(--glas-knop-outline-hover));
+  text-shadow:
+    calc(var(--xw) * 0.75) calc(var(--xw) * 0.75) calc(var(--xw) * 0.85) #427388;
+}
+
+.btn-1:hover .txtDisplay {
+  opacity: 1;
+}
+
+.txtDisplay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--xw) * var(--glas-knop-fh));
+  font-family: quanticobold, cursive;
+  letter-spacing: 0;
+  line-height: 1;
+  opacity: 1;
+  z-index: 2;
+  margin: 0;
+  transition: transform 0.6s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.txtDisplay:hover {
+  transform: scale(1.03);
+}
+
+.txtDisplay__gloed,
+.txtDisplay__vlak {
+  display: block;
+}
+
+.txtDisplay__gloed {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: transparent;
+  white-space: nowrap;
+  text-shadow:
+    0 0 calc(var(--xw) * var(--glas-knop-gloed-1)) #ffa500,
+    0 0 calc(var(--xw) * var(--glas-knop-gloed-2)) #ffa500,
+    0 0 calc(var(--xw) * var(--glas-knop-gloed-3)) #ffa500,
+    0 0 calc(var(--xw) * var(--glas-knop-gloed-4)) #ffa500,
+    0 0 calc(var(--xw) * 6) #ff0000,
+    0 0 calc(var(--xw) * var(--glas-knop-gloed-5)) #ff8d00,
+    0 0 calc(var(--xw) * var(--glas-knop-gloed-6)) #ff0000;
+  pointer-events: none;
+  user-select: none;
+}
+
+.txtDisplay__vlak {
+  position: relative;
+  color: #fff6a9;
+  white-space: nowrap;
+  text-shadow:
+    0 0 0.5px color-mix(in srgb, #fff6a9 70%, #fff),
+    0 0 1px rgb(0 0 0 / 0.35);
+}
+
+/* Optioneel: grotere knop via mil-tokens op de knop zelf */
+.btn--groot {
+  --glas-knop-w: 332;
+  --glas-knop-h: 100;
+  --glas-knop-fh: 60;
+  --glas-knop-inset: 21;
+  --glas-knop-outline-hover: 12;
+  --glas-knop-gloed-1: 10;
+  --glas-knop-gloed-2: 16;
+  --glas-knop-gloed-3: 21;
+  --glas-knop-gloed-4: 42;
+  --glas-knop-gloed-5: 10.5;
+  --glas-knop-gloed-6: 9.75;
+  max-width: calc(var(--xw) * var(--glas-knop-w));
+  width: calc(var(--xw) * var(--glas-knop-w));
+  height: calc(var(--xw) * var(--glas-knop-h));
+}

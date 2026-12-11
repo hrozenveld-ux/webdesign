@@ -1,0 +1,8 @@
+Lettertypen — multimedia/fonts/
+===============================
+
+Plaats hier .ttf / .otf / .woff(2) voor deze site (of backbone-skelet).
+
+Bij `cp -a backbone websites/<naam>` komt deze map mee.
+Illustrator (#website) leest websites/<naam>/multimedia/fonts/
+(+ optioneel manifest.json). Lege map → fallback methodiek/fonts/.

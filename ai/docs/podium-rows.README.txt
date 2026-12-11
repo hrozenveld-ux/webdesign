@@ -1,0 +1,10 @@
+podium-rows.json — scroll-secties voor font-lab en CAT-export
+
+- id: moet overeenkomen met <section id="…"> op de site/demo
+- rijTokens: CSS custom properties (--rij-bg, --rij-eind, …)
+- foto / fotoOverlay: optioneel; pad t.o.v. methodiek/ (zoals menu-demo's)
+- defaults: typografie-defaults vóór lab-globaal/preset
+- tabLabel: korte naam op rij-tab in het lab
+
+Per website: kopieer dit bestand, pas rows[] aan (2..n secties), laad lab opnieuw.
+Export (JSON) bevat dezelfde ids als je live HTML gebruikt.

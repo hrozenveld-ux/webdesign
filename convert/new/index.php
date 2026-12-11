@@ -1,0 +1,44 @@
+<?php
+require_once __DIR__ . '/config.php';
+$currentPage = 'home';
+$menuBase = '';
+
+ob_start();
+include __DIR__ . '/includes/centerkol-reels.php';
+$centerrijInhoud[1]['kol1'] = ob_get_clean();
+ob_start();
+include __DIR__ . '/includes/centerkol-hero-paneel.php';
+$centerrijInhoud[1]['kol2'] = ob_get_clean();
+$centerrijHero[1] = (BASE_PATH !== '' ? BASE_PATH : '') . '/multimedia/hero1.png';
+?>
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<?php include __DIR__ . '/includes/pwa-head.php'; ?>
+    <title>Camporosas — Zijden bloemstukken voor bedrijven</title>
+    <link rel="stylesheet" href="scripts/standaard.css?v=2" />
+    <link rel="stylesheet" href="scripts/camporosas.css?v=32" />
+  </head>
+  <body>
+    <div class="podium">
+      <div></div>
+      <div class="podium__midden">
+        <div></div>
+        <div class="podium__vulling middenpaneel">
+<?php include __DIR__ . '/includes/menubalk.php'; ?>
+<?php include __DIR__ . '/includes/middensectie-open.php'; ?>
+<?php include __DIR__ . '/includes/centerrijen-5.php'; ?>
+<?php include __DIR__ . '/includes/middensectie-close.php'; ?>
+<?php include __DIR__ . '/includes/footersectie.php'; ?>
+        </div>
+        <div></div>
+      </div>
+      <div></div>
+    </div>
+    <script type="module" src="scripts/centerkol-reels.js"></script>
+    <script src="scripts/site-nav.js" defer></script>
+<?php include __DIR__ . '/includes/pwa-foot.php'; ?>
+  </body>
+</html>

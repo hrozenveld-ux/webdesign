@@ -1,0 +1,174 @@
+/* Campo Rosas — vaste menubalk--1 (geen CAM-overlay) */
+/* Standaard pagina-achtergrond, tenzij een rij zelf een kleur zet. */
+
+@font-face {
+  font-family: "Carlito";
+  src: url("../multimedia/fonts/Carlito-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body,
+.podium,
+.podium__vulling {
+  background: #f0e8e0;
+}
+
+.menubalk--campo.menubalk--1 {
+  /* standaard: --menubalk-h = var(--xw) × 40 → ×1.25 */
+  --menubalk-h: calc(var(--xw) * 50);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #f0e8e0;
+  border-bottom: 1px solid rgb(130 118 110 / 0.22);
+  box-shadow: 0 calc(var(--xw) * 2) calc(var(--xw) * 10) rgb(40 32 28 / 0.08);
+  font-family: "Carlito", "Segoe UI", sans-serif;
+}
+
+.menubalk--campo .menubalk__logo img {
+  filter: brightness(0.7);
+}
+
+.menubalk--campo .menubalk__naam.menubalk__beeld {
+  height: auto;
+}
+
+.menubalk--campo .menubalk__naam img {
+  filter: none;
+  height: calc(var(--menubalk-h) * 0.82 * 1.25 * 0.6 * 0.6 * 1.25);
+  max-height: none;
+  width: auto;
+  max-width: min(62.4vw, 19.2rem);
+}
+
+.menubalk--campo .menubalk__nav--rij a,
+.menubalk--campo .menubalk__nav--rij .menubalk__knop {
+  font-family: inherit;
+  font-weight: 600;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.menubalk--campo .menubalk__nav--rij a:hover,
+.menubalk--campo .menubalk__nav--rij .menubalk__knop:hover {
+  background: rgb(0 0 0 / 0.06);
+  color: #000;
+}
+
+.menubalk--campo .menubalk__groep--has-sub {
+  position: relative;
+}
+
+.menubalk--campo.menubalk--1 .menubalk__sub {
+  --sub-los: 0.4rem;
+  left: 0;
+  right: auto;
+  top: 100%;
+  margin: var(--sub-los) 0 0;
+  background-color: #faf6f1;
+  border: 0;
+  border-radius: 0.45rem;
+  box-shadow: none;
+  width: max-content;
+  min-width: 0;
+  padding: 0.45rem;
+  gap: 0.4rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-0.15rem);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0.22s;
+}
+
+/* Onzichtbare brug over de tussenruimte, zodat de hover niet wegvalt. */
+.menubalk--campo.menubalk--1 .menubalk__sub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--sub-los);
+}
+
+.menubalk--campo.menubalk--1 .menubalk__groep--info .menubalk__sub,
+.menubalk--campo.menubalk--1 .menubalk__groep--has-sub:has(#MN-zakelijk) .menubalk__sub {
+  left: auto;
+  right: 0;
+}
+
+.menubalk--campo.menubalk--1 .menubalk__sub li {
+  margin: 0;
+}
+
+.menubalk--campo .menubalk__sub a {
+  color: #000;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgb(90 74 66 / 0.45);
+  border-radius: 0.35rem;
+  white-space: nowrap;
+}
+
+.menubalk--campo.menubalk--1 .menubalk__sub a:hover {
+  background: #2a2420;
+  border-color: #2a2420;
+  color: #f0e8e0;
+}
+
+@media (orientation: landscape) and (min-width: 45.01em) {
+  .menubalk--campo .menubalk__groep--has-sub:focus-within .menubalk__sub,
+  .menubalk--campo .menubalk__groep--has-sub:hover .menubalk__sub,
+  .menubalk--campo .menubalk__groep--info:focus-within .menubalk__sub,
+  .menubalk--campo .menubalk__groep--info:hover .menubalk__sub {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+.menubalk--campo .menubalk__hamburger {
+  background: rgb(255 255 255 / 0.55);
+  border-color: rgb(130 118 110 / 0.35);
+}
+
+.menubalk--campo .menubalk__paneel {
+  background: #f0e8e0;
+  border-bottom-color: rgb(130 118 110 / 0.25);
+}
+
+.menubalk--campo .menubalk__paneel a,
+.menubalk--campo .menubalk__paneel .menubalk__knop {
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.menubalk--campo .menubalk__paneel .menubalk__sub-mob a,
+.menubalk--campo .menubalk__paneel .menubalk__mob-sub a {
+  color: #000;
+  text-transform: none;
+}
+
+.menubalk--campo .menubalk__paneel .menubalk__mob-sub {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 calc(var(--fh) * 0.25) calc(var(--xw) * 12);
+}
+
+/* Hero = één stage-hoogte onder de balk; onafhankelijk van rijen eronder (niet 100% van groeiende vulling). */
+.podium__vulling:has(> .menubalk--campo) > .geen-leeg[data-podium-hero] {
+  flex: 0 0 auto;
+  height: calc(var(--stage-h) - var(--menubalk-h, calc(var(--xw) * 50)));
+  min-height: calc(var(--stage-h) - var(--menubalk-h, calc(var(--xw) * 50)));
+}

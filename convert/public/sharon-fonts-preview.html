@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharon Flowers — lettertype-voorbeelden (gold)</title>
+  <style>
+    @font-face {
+      font-family: 'Augustus Beveled';
+      src: url('fonts/Augustusbeveled-YOvj.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Anoxic Light';
+      src: url('fonts/Anoxic-Light.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Ibiza Crystal';
+      src: url('fonts/Ibiza Crystal Personal Use.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vanchrome';
+      src: url('fonts/vanchrome right.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Serifique';
+      src: url('fonts/Serifique.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Foglihten No03';
+      src: url('fonts/FoglihtenNo03.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Nauert';
+      src: url('fonts/NauertRegular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Platsten';
+      src: url('fonts/Platsten Demo.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Waya';
+      src: url('fonts/Waya.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #1a1613;
+      color: #e8e0d5;
+      padding: 2rem 1.25rem 3rem;
+      line-height: 1.4;
+    }
+
+    h1 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #c9a87c;
+      margin-bottom: 0.35rem;
+    }
+
+    .intro {
+      max-width: 52rem;
+      margin-bottom: 2rem;
+      color: #c8b8ac;
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .toolbar button {
+      border: 1px solid #3d342e;
+      background: #221c18;
+      color: #f0e8e0;
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .toolbar button.is-active {
+      border-color: #c9a87c;
+      background: #2a231e;
+      color: #c9a87c;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      max-width: 720px;
+    }
+
+    .sample {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .sample__label {
+      font-size: 0.75rem;
+      color: #8f8176;
+      letter-spacing: 0.02em;
+    }
+
+    .sample__effect {
+      display: block;
+      font-size: 0.68rem;
+      color: #6f6258;
+      font-style: italic;
+      margin-top: 0.15rem;
+    }
+
+    .sample__frame {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #3d342e;
+      aspect-ratio: 16 / 9;
+      min-height: 140px;
+      container-type: inline-size;
+    }
+
+    .sample__bg {
+      position: absolute;
+      inset: 0;
+      background-color: #5c4a38;
+      background-image: url('fonts/gold.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .sample__copy {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Verticaal midden van het tekstblok op de lijn op 25% / 75% van de plaat */
+    .sample__anchor {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-sizing: border-box;
+    }
+
+    .sample__anchor--title {
+      top: 25%;
+      width: var(--lockup-title-w, 80%);
+    }
+
+    .sample__anchor--tagline {
+      top: 75%;
+      width: var(--lockup-tag-w, 60%);
+    }
+
+    .sample__fit {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .sample__line {
+      margin: 0;
+      width: 100%;
+      text-align: center;
+      line-height: var(--fit-line-height, 1.12);
+      text-transform: uppercase;
+      font-size: var(--fit-font-size, 1rem);
+      letter-spacing: var(--fit-letter-spacing, 0.08em);
+      font-stretch: var(--fit-font-stretch, 100%);
+      transform: translateY(var(--fit-offset-y, 0)) scaleX(var(--fit-scale-x, 1));
+      transform-origin: center center;
+      -webkit-text-stroke: 0;
+      text-shadow: none;
+      filter: none;
+    }
+
+  /* —— per tegel een eigen luxe schaduwpalet —— */
+
+    /* 1. Gebeiteld reliëf (klassiek gegraveerd) */
+    .sample[data-font="augustus"] .sample__text {
+      font-family: 'Augustus Beveled', serif;
+      color: #3f2d1a;
+      -webkit-text-stroke: 0.35px rgba(90, 60, 30, 0.45);
+      text-shadow:
+        0 -1px 0 rgba(255, 248, 228, 0.95),
+        0 1px 0 rgba(120, 80, 40, 0.55),
+        0 2px 2px rgba(0, 0, 0, 0.35),
+        0 5px 12px rgba(0, 0, 0, 0.32);
+    }
+    body[data-plate="platina"] .sample[data-font="augustus"] .sample__text {
+      color: #2e3138;
+      text-shadow:
+        0 -1px 0 rgba(255, 255, 255, 0.98),
+        0 1px 0 rgba(90, 95, 105, 0.5),
+        0 2px 2px rgba(0, 0, 0, 0.3),
+        0 5px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Ibiza Crystal — titel (80% breedte van de plaat) */
+    .sample__line--single {
+      white-space: nowrap;
+    }
+
+    .sample__line--multi {
+      white-space: normal;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      --fit-line-height: 1.18;
+    }
+
+    .sample__line--ibiza {
+      font-family: 'Ibiza Crystal', serif;
+      color: #1c140f;
+      text-shadow:
+        0 0 8px rgba(255, 245, 215, 0.75),
+        0 0 22px rgba(255, 210, 140, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.85),
+        0 3px 10px rgba(0, 0, 0, 0.4);
+      filter:
+        drop-shadow(0 0 6px rgba(255, 230, 170, 0.55))
+        drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+    }
+    body[data-plate="platina"] .sample__line--ibiza {
+      text-shadow:
+        0 0 8px rgba(240, 248, 255, 0.8),
+        0 0 22px rgba(180, 200, 230, 0.45),
+        0 1px 0 rgba(255, 255, 255, 0.9),
+        0 3px 10px rgba(0, 0, 0, 0.35);
+      filter:
+        drop-shadow(0 0 6px rgba(200, 220, 255, 0.5))
+        drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+    }
+
+    /* Anoxic Light — tagline */
+    .sample__line--anoxic {
+      font-family: 'Anoxic Light', sans-serif;
+      color: #0f0b09;
+      -webkit-text-stroke: 0.55px rgba(8, 6, 5, 0.72);
+      paint-order: stroke fill;
+      text-shadow:
+        0 -1px 0 rgba(255, 252, 245, 0.92),
+        0 0 1px rgba(255, 255, 255, 0.85),
+        0 1px 0 rgba(90, 68, 40, 0.55),
+        0 2px 1px rgba(0, 0, 0, 0.38),
+        0 3px 0 rgba(50, 38, 24, 0.35),
+        0 4px 10px rgba(0, 0, 0, 0.36),
+        0 0 18px rgba(255, 235, 200, 0.38),
+        0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+    body[data-plate="platina"] .sample__line--anoxic {
+      color: #101318;
+      -webkit-text-stroke: 0.55px rgba(12, 14, 20, 0.68);
+      text-shadow:
+        0 -1px 0 rgba(255, 255, 255, 0.95),
+        0 0 1px rgba(255, 255, 255, 0.9),
+        0 1px 0 rgba(75, 82, 98, 0.5),
+        0 2px 1px rgba(0, 0, 0, 0.35),
+        0 3px 0 rgba(45, 52, 65, 0.32),
+        0 4px 10px rgba(0, 0, 0, 0.34),
+        0 0 16px rgba(220, 228, 240, 0.45),
+        0 8px 20px rgba(0, 0, 0, 0.26);
+    }
+
+    /* 4. Chrome stencil — harde randen, metaal */
+    .sample[data-font="vanchrome"] .sample__text {
+      font-family: 'Vanchrome', serif;
+      color: #1f1812;
+      -webkit-text-stroke: 0.5px rgba(255, 252, 245, 0.65);
+      text-shadow:
+        1px 1px 0 rgba(0, 0, 0, 0.55),
+        -1px -1px 0 rgba(255, 255, 255, 0.4),
+        0 2px 0 rgba(80, 55, 28, 0.35),
+        0 6px 14px rgba(0, 0, 0, 0.42);
+    }
+    body[data-plate="platina"] .sample[data-font="vanchrome"] .sample__text {
+      color: #1a1c22;
+      text-shadow:
+        1px 1px 0 rgba(0, 0, 0, 0.5),
+        -1px -1px 0 rgba(255, 255, 255, 0.55),
+        0 2px 0 rgba(70, 78, 90, 0.35),
+        0 6px 14px rgba(0, 0, 0, 0.38);
+    }
+
+    /* 5. Juwelen — fijn ingegraveerd, warm halo */
+    .sample[data-font="serifique"] .sample__text {
+      font-family: 'Serifique', serif;
+      color: #352820;
+      text-shadow:
+        0 0.5px 0 rgba(255, 250, 240, 0.95),
+        0 1px 2px rgba(0, 0, 0, 0.22),
+        0 0 28px rgba(201, 168, 124, 0.45),
+        0 4px 12px rgba(60, 40, 25, 0.35);
+    }
+    body[data-plate="platina"] .sample[data-font="serifique"] .sample__text {
+      color: #2c3038;
+      text-shadow:
+        0 0.5px 0 rgba(255, 255, 255, 0.95),
+        0 1px 2px rgba(0, 0, 0, 0.2),
+        0 0 26px rgba(180, 195, 215, 0.5),
+        0 4px 12px rgba(30, 35, 45, 0.3);
+    }
+
+    /* 6. Antiek folie — meerdere kleurlagen */
+    .sample[data-font="foglihten"] .sample__text {
+      font-family: 'Foglihten No03', serif;
+      color: #5c3a24;
+      text-shadow:
+        0 1px 0 #e8c896,
+        0 2px 0 #a67242,
+        0 3px 2px rgba(0, 0, 0, 0.35),
+        0 0 30px rgba(212, 165, 116, 0.35),
+        0 6px 14px rgba(0, 0, 0, 0.38);
+    }
+    body[data-plate="platina"] .sample[data-font="foglihten"] .sample__text {
+      color: #4a4f58;
+      text-shadow:
+        0 1px 0 #e8edf4,
+        0 2px 0 #9aa3b0,
+        0 3px 2px rgba(0, 0, 0, 0.3),
+        0 0 28px rgba(200, 210, 225, 0.4),
+        0 6px 14px rgba(0, 0, 0, 0.32);
+    }
+
+    /* 7. Diep gestanst — ingedrukt in de plaat */
+    .sample[data-font="nauert"] .sample__text {
+      font-family: 'Nauert', serif;
+      color: #241c16;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.55),
+        0 -1px 0 rgba(0, 0, 0, 0.65),
+        0 2px 3px rgba(0, 0, 0, 0.45);
+    }
+    body[data-plate="platina"] .sample[data-font="nauert"] .sample__text {
+      color: #1e2128;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.65),
+        0 -1px 0 rgba(0, 0, 0, 0.55),
+        0 2px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    /* 8. Plaque / reliëf — sterk naar voren */
+    .sample[data-font="platsten"] .sample__text {
+      font-family: 'Platsten', serif;
+      color: #14100c;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.92),
+        0 2px 0 rgba(255, 248, 230, 0.45),
+        0 3px 1px rgba(120, 85, 45, 0.35),
+        0 6px 8px rgba(0, 0, 0, 0.4),
+        0 12px 24px rgba(0, 0, 0, 0.28);
+    }
+    body[data-plate="platina"] .sample[data-font="platsten"] .sample__text {
+      color: #101218;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 0 rgba(230, 235, 245, 0.5),
+        0 3px 1px rgba(90, 98, 112, 0.35),
+        0 6px 8px rgba(0, 0, 0, 0.38),
+        0 12px 24px rgba(0, 0, 0, 0.26);
+    }
+
+    /* 9. Waya — zijden diepte */
+    .sample[data-font="waya"] .sample__text {
+      font-family: 'Waya', serif;
+      color: #2a2018;
+      text-shadow:
+        0 -0.5px 0 rgba(255, 252, 245, 0.9),
+        0 1px 0 rgba(100, 70, 38, 0.35),
+        0 2px 4px rgba(0, 0, 0, 0.28),
+        0 0 24px rgba(255, 228, 190, 0.38),
+        0 5px 14px rgba(0, 0, 0, 0.3);
+    }
+    body[data-plate="platina"] .sample[data-font="waya"] .sample__text {
+      color: #242830;
+      text-shadow:
+        0 -0.5px 0 rgba(255, 255, 255, 0.92),
+        0 1px 0 rgba(85, 92, 105, 0.35),
+        0 2px 4px rgba(0, 0, 0, 0.26),
+        0 0 22px rgba(210, 220, 235, 0.42),
+        0 5px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .sample--favorite .sample__label {
+      color: #c9a87c;
+    }
+    .sample--favorite .sample__frame {
+      border-color: #c9a87c;
+      box-shadow: 0 0 0 1px rgba(201, 168, 124, 0.25);
+    }
+  </style>
+</head>
+<body data-plate="gold">
+
+  <h1>Sharon Flowers — fontproef</h1>
+  <p class="intro">
+    Achtergrondlaag: <strong>gold.png</strong> of <strong>platina.png</strong>.
+    Titel: verticaal midden op <strong>25%</strong> hoogte (Ibiza, 80% plaatbreedte). Tagline: midden op <strong>75%</strong> (Anoxic, 60% plaatbreedte).
+  </p>
+
+  <div class="toolbar" role="group" aria-label="Achtergrondplaat">
+    <button type="button" class="is-active" data-plate="gold">Gold</button>
+    <button type="button" data-plate="platina">Platina</button>
+  </div>
+
+  <div class="grid" id="samples">
+    <article class="sample sample--favorite sample--combo">
+      <span class="sample__label">Sharon Flowers lockup<span class="sample__effect">Ibiza + Anoxic</span></span>
+      <div class="sample__frame">
+        <div class="sample__bg" aria-hidden="true"></div>
+        <div class="sample__copy">
+          <div class="sample__anchor sample__anchor--title">
+            <div class="sample__fit sample__fit--title">
+              <p class="sample__line sample__line--single sample__line--ibiza" data-base-ls="0.08">SHARON FLOWERS</p>
+            </div>
+          </div>
+          <div class="sample__anchor sample__anchor--tagline">
+            <div class="sample__fit sample__fit--tagline">
+              <p class="sample__line sample__line--multi sample__line--anoxic" data-base-ls="0.01" data-max-lines="3">MET LIEFDE VOOR SFEER IN HUIS</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      var plates = {
+        gold: "url('fonts/gold.png')",
+        platina: "url('fonts/platina.png')"
+      };
+
+      function setPlate(name) {
+        document.body.dataset.plate = name;
+        var bg = plates[name] || plates.gold;
+        document.querySelectorAll('.sample__bg').forEach(function (el) {
+          el.style.backgroundImage = bg;
+        });
+        document.querySelectorAll('.toolbar button').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.dataset.plate === name);
+        });
+      }
+
+      document.querySelectorAll('.toolbar button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setPlate(btn.dataset.plate);
+        });
+      });
+
+      setPlate('gold');
+
+      function parseBaseLs(line) {
+        var raw = line.getAttribute('data-base-ls');
+        return raw ? parseFloat(raw) : 0.05;
+      }
+
+      function countLines(el) {
+        var style = window.getComputedStyle(el);
+        var lh = parseFloat(style.lineHeight);
+        if (!lh || isNaN(lh)) {
+          lh = parseFloat(style.fontSize) * 1.12;
+        }
+        return Math.max(1, Math.round(el.scrollHeight / lh));
+      }
+
+      function fitsBox(line, targetW, maxH, maxLines) {
+        return (
+          line.scrollWidth <= targetW + 1 &&
+          line.scrollHeight <= maxH + 1 &&
+          countLines(line) <= maxLines
+        );
+      }
+
+      function tuneLetterSpacing(line, targetW, baseLs, minLs, maxLs, multi) {
+        var lsLo = minLs;
+        var lsHi = maxLs;
+        var chosenLs = baseLs;
+        line.style.setProperty('--fit-letter-spacing', baseLs + 'em');
+
+        if (line.scrollWidth < targetW && !multi) {
+          while (lsHi - lsLo > 0.0008) {
+            var lsMid = (lsLo + lsHi) / 2;
+            line.style.setProperty('--fit-letter-spacing', lsMid + 'em');
+            if (line.scrollWidth <= targetW) {
+              chosenLs = lsMid;
+              lsLo = lsMid;
+            } else {
+              lsHi = lsMid;
+            }
+          }
+        } else if (line.scrollWidth > targetW) {
+          lsLo = minLs;
+          lsHi = baseLs;
+          while (lsHi - lsLo > 0.0008) {
+            var lsMid2 = (lsLo + lsHi) / 2;
+            line.style.setProperty('--fit-letter-spacing', lsMid2 + 'em');
+            if (line.scrollWidth <= targetW) {
+              chosenLs = lsMid2;
+              lsLo = lsMid2;
+            } else {
+              lsHi = lsMid2;
+            }
+          }
+        }
+        line.style.setProperty('--fit-letter-spacing', chosenLs + 'em');
+      }
+
+      function setPlateMetrics(frame) {
+        if (!frame) return;
+        var w = frame.clientWidth;
+        var h = frame.clientHeight;
+        frame.style.setProperty('--lockup-title-w', (w * 0.8) + 'px');
+        frame.style.setProperty('--lockup-tag-w', (w * 0.6) + 'px');
+        frame.style.setProperty('--lockup-half-h', (h * 0.5) + 'px');
+      }
+
+      function fitTitleWrap(wrap) {
+        var line = wrap.querySelector('.sample__line');
+        if (!line) return 16;
+
+        var frame = wrap.closest('.sample__frame');
+        if (!frame) return 16;
+        setPlateMetrics(frame);
+        var plateW = frame.clientWidth;
+        var targetW = plateW * 0.8;
+        var maxH = frame.clientHeight * 0.5 - 2;
+        if (targetW < 4 || maxH < 4) return 16;
+
+        var baseLs = parseBaseLs(line);
+        var minLs = -0.04;
+        var maxLs = 0.42;
+
+        line.style.setProperty('--fit-offset-y', '0');
+        line.style.setProperty('--fit-scale-x', '1');
+        line.style.setProperty('--fit-font-stretch', '100%');
+        line.style.setProperty('--fit-letter-spacing', baseLs + 'em');
+
+        var lo = 4;
+        var hi = 220;
+        var best = lo;
+
+        while (hi - lo > 0.2) {
+          var mid = (lo + hi) / 2;
+          line.style.setProperty('--fit-font-size', mid + 'px');
+          line.style.setProperty('--fit-letter-spacing', baseLs + 'em');
+          if (line.scrollWidth <= targetW + 1 && line.scrollHeight <= maxH + 1) {
+            best = mid;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        line.style.setProperty('--fit-font-size', best + 'px');
+        tuneLetterSpacing(line, targetW, baseLs, minLs, maxLs, false);
+
+        var sw = line.scrollWidth;
+        if (sw > 0 && Math.abs(sw - targetW) > 0.5) {
+          var ratio = targetW / sw;
+          if (ratio > 0.85 && ratio < 1.18) {
+            line.style.setProperty('--fit-scale-x', String(ratio));
+          }
+        }
+
+        return best;
+      }
+
+      function tuneTaglineSpacing(line, targetW, baseLs, maxH, maxLines) {
+        var minLs = 0;
+        var maxLs = 0.14;
+        var chosen = baseLs;
+        line.style.setProperty('--fit-letter-spacing', baseLs + 'em');
+
+        if (!fitsBox(line, targetW, maxH, maxLines)) return;
+
+        var lo = baseLs;
+        var hi = maxLs;
+        while (hi - lo > 0.0008) {
+          var mid = (lo + hi) / 2;
+          line.style.setProperty('--fit-letter-spacing', mid + 'em');
+          if (fitsBox(line, targetW, maxH, maxLines)) {
+            chosen = mid;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        line.style.setProperty('--fit-letter-spacing', chosen + 'em');
+
+        if (line.scrollWidth > targetW + 1) {
+          lo = minLs;
+          hi = baseLs;
+          while (hi - lo > 0.0008) {
+            var mid2 = (lo + hi) / 2;
+            line.style.setProperty('--fit-letter-spacing', mid2 + 'em');
+            if (fitsBox(line, targetW, maxH, maxLines)) {
+              chosen = mid2;
+              lo = mid2;
+            } else {
+              hi = mid2;
+            }
+          }
+          line.style.setProperty('--fit-letter-spacing', chosen + 'em');
+        }
+      }
+
+      function fitTaglineWrap(wrap, titleFontPx) {
+        var line = wrap.querySelector('.sample__line');
+        if (!line) return;
+
+        var frame = wrap.closest('.sample__frame');
+        if (!frame) return;
+        var plateW = frame.clientWidth;
+        var targetW = plateW * 0.6;
+        var maxH = frame.clientHeight * 0.5 - 2;
+        var maxLines = parseInt(line.getAttribute('data-max-lines') || '3', 10);
+        if (targetW < 4) return;
+
+        var anchor = wrap.closest('.sample__anchor--tagline');
+        if (anchor) {
+          anchor.style.width = (plateW * 0.6) + 'px';
+        }
+
+        var baseLs = parseBaseLs(line);
+        var capSize = titleFontPx * 0.75;
+
+        line.style.setProperty('--fit-offset-y', '0');
+        line.style.setProperty('--fit-scale-x', '1');
+        line.style.setProperty('--fit-letter-spacing', baseLs + 'em');
+
+        var lo = 4;
+        var hi = capSize;
+        var best = lo;
+
+        while (hi - lo > 0.15) {
+          var mid = (lo + hi) / 2;
+          line.style.setProperty('--fit-font-size', mid + 'px');
+          line.style.setProperty('--fit-letter-spacing', baseLs + 'em');
+          if (fitsBox(line, targetW, maxH, maxLines)) {
+            best = mid;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        line.style.setProperty('--fit-font-size', best + 'px');
+        tuneTaglineSpacing(line, targetW, baseLs, maxH, maxLines);
+      }
+
+      function fitAllLockupLines() {
+        var frame = document.querySelector('.sample__frame');
+        var titleWrap = document.querySelector('.sample__fit--title');
+        var tagWrap = document.querySelector('.sample__fit--tagline');
+        if (!frame || !titleWrap || !tagWrap) return;
+        setPlateMetrics(frame);
+        var titleAnchor = document.querySelector('.sample__anchor--title');
+        if (titleAnchor) {
+          titleAnchor.style.width = (frame.clientWidth * 0.8) + 'px';
+        }
+        var titlePx = fitTitleWrap(titleWrap);
+        fitTaglineWrap(tagWrap, titlePx);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitAllLockupLines);
+      } else {
+        fitAllLockupLines();
+      }
+
+      window.addEventListener('resize', fitAllLockupLines);
+
+      var frame = document.querySelector('.sample__frame');
+      if (frame && typeof ResizeObserver !== 'undefined') {
+        var ro = new ResizeObserver(fitAllLockupLines);
+        ro.observe(frame);
+      }
+    })();
+  </script>
+</body>
+</html>

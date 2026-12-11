@@ -1,0 +1,21 @@
+Galerij-module
+==============
+
+Bron: WebDesign/modules/galerij/ (module.json). Toevoegen, bijwerken en
+verwijderen via de illustrator: sjabloonlijst → groep "Modules" → Galerij.
+
+Publiek:  galerij.html → galerij/galerij.js (tegelwand uit scripts/gallery/)
+Beheer:   galerij/beheer.html (alleen lokaal; POST via dev_guard)
+
+Data
+----
+  <data-map>/galerij/items.json   bron, buiten de webroot (scripts/data-pad.php)
+                                  ontwikkeling: WebDesign/data/<site>/galerij/
+                                  server:       <klant>/data/galerij/
+  galerij/data/items.json         publieke kopie, alleen bijgewerkt bij lokaal
+                                  opslaan; fallback voor hosting zonder PHP
+  galerij/items/<id>/             beelden (inhoud; Bijwerken laat ze staan)
+
+PHP
+---
+  galerij/php/galerij.php   GET ?doen=lijst · POST opslaan|verwijder (alleen lokaal)

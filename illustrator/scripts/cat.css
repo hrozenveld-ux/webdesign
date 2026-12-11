@@ -1,0 +1,192 @@
+/* ============================================================
+ * bestand:   scripts/cat.css
+ * doel:      productie-glyphs — zelfde lagen/tokens als font-lab (--lab-*)
+ * markup:    .menu-glas > __vlak + __rand + __mist (TYPOGRAFIE.md)
+ * schaal:    mil × --xw (standaard.css)
+ * config:    cat-config.js + cat-config.*.json
+ * ============================================================ */
+
+.navbalk .rijz--glas {
+  text-decoration: none;
+  line-height: 1;
+  padding: 0;
+  color: transparent;
+  text-shadow: none;
+}
+
+.navbalk .menu-glas {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--lab-font-family, system-ui, sans-serif);
+  font-size: calc(var(--xw) * var(--lab-fh, 26));
+  font-weight: var(--lab-font-weight, 400);
+  letter-spacing: var(--lab-letter-spacing, 0.04em);
+  text-transform: var(--lab-text-transform, uppercase);
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+
+/* Kristalhelder — contour zweeft; lichaam is hol (zie __vlak) */
+.navbalk .menu-glas:not(.menu-glas--svg) {
+  filter: drop-shadow(
+      0 calc(var(--xw) * 0.48) calc(var(--xw) * 0.42) rgb(0 0 0 / 0.32)
+    )
+    drop-shadow(
+      0 calc(var(--xw) * -0.12) calc(var(--xw) * 0.35) rgb(255 255 255 / 0.22)
+    )
+    drop-shadow(
+      0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * (0.14 + var(--lab-glow-strength, 0.5) * 0.22))
+      var(--lab-glow-color-zacht, transparent)
+    );
+}
+
+.navbalk .menu-glas__vlak,
+.navbalk .menu-glas__rand,
+.navbalk .menu-glas__mist,
+.navbalk .menu-glas__shimmer,
+.navbalk .menu-glas__glint {
+  display: block;
+  white-space: nowrap;
+  text-transform: inherit;
+}
+
+.navbalk .menu-glas__rand,
+.navbalk .menu-glas__mist,
+.navbalk .menu-glas__shimmer,
+.navbalk .menu-glas__glint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.navbalk .menu-glas__vlak {
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--lab-fill-color, #fff) calc(var(--lab-fill-opacity, 0) * 35%), transparent),
+    color-mix(in srgb, var(--lab-fill-color, #fff) calc(var(--lab-fill-opacity, 0) * 85%), transparent) 45%,
+    color-mix(in srgb, var(--lab-fill-color, #fff) calc(var(--lab-fill-opacity, 0) * 30%), transparent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navbalk .menu-glas__rand {
+  z-index: 2;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-edge-w, 0.26)) var(--lab-edge-stroke, rgb(255 255 255 / 0.85));
+  paint-order: stroke fill;
+  text-shadow:
+    0 calc(var(--xw) * -0.18) calc(var(--xw) * 0.35) rgb(255 255 255 / 0.45),
+    0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 0.65) var(--lab-glow-color, transparent),
+    0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 1.35) var(--lab-glow-color-zacht, transparent);
+}
+
+.menu-glas--blend .menu-glas__rand {
+  mix-blend-mode: difference;
+}
+
+.navbalk .menu-glas__mist {
+  z-index: 3;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-mist-w, 0.14)) var(--lab-mist-stroke, rgb(255 255 255 / 0.5));
+  filter: drop-shadow(0 calc(var(--xw) * -0.35) calc(var(--xw) * 0.55) var(--lab-edge-light-stroke, rgb(255 255 255 / 0.45)));
+  text-shadow: 0 0 calc(var(--xw) * var(--lab-glow-r, 1.1) * 0.5) var(--lab-glow-color-zacht, transparent);
+  opacity: calc(0.35 + var(--lab-halo-strength, 0.5) * 0.65);
+}
+
+.navbalk .menu-glas__shimmer {
+  z-index: 4;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-edge-w, 0.22) * 0.45) var(--lab-spark-stroke, transparent);
+  paint-order: stroke fill;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 36%,
+    var(--lab-spark-core, rgb(255 255 255 / 0.5)) 50%,
+    transparent 64%,
+    transparent 100%
+  );
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: var(--lab-spark-strength, 0);
+  mix-blend-mode: screen;
+  filter: blur(calc(var(--xw) * 0.12));
+}
+
+.menu-glas--shimmer .menu-glas__shimmer {
+  animation: cat-edge-shimmer calc(var(--lab-spark-dur, 10s) * 3.6) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-shimmer, var(--cat-svg-phase, 0)) * var(--lab-spark-dur, 10s) * -3.6);
+}
+
+.menu-glas--shimmer .menu-glas__mist {
+  animation: cat-mist-glimpse calc(var(--lab-spark-dur, 10s) * 3.1) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-mist, 0) * var(--lab-spark-dur, 10s) * -3.1);
+}
+
+@keyframes cat-edge-shimmer {
+  0%,
+  78% {
+    background-position: 115% 50%;
+    opacity: 0.35;
+  }
+  86% {
+    background-position: 50% 50%;
+    opacity: calc(var(--lab-spark-strength, 0.5) * 0.85);
+  }
+  94%,
+  100% {
+    background-position: -15% 50%;
+    opacity: 0.35;
+  }
+}
+
+@keyframes cat-mist-glimpse {
+  0%,
+  87%,
+  100% {
+    opacity: calc(0.34 + var(--lab-halo-strength, 0.5) * 0.58);
+  }
+  92% {
+    opacity: calc(0.37 + var(--lab-halo-strength, 0.5) * 0.64);
+  }
+  96% {
+    opacity: calc(0.35 + var(--lab-halo-strength, 0.5) * 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-glas--shimmer .menu-glas__shimmer,
+  .menu-glas--shimmer .menu-glas__mist,
+  .menu-glas--prisma .menu-glas__glint,
+  .menu-glas--prisma .menu-glas__vlak {
+    animation: none !important;
+  }
+}
+
+.navbalk.is-up .rijz--glas:hover .menu-glas,
+.navbalk.is-up .rijz--glas:focus-visible .menu-glas {
+  transform: scale(1.03);
+  transition: transform 0.35s ease;
+}
+
+.navbalk.is-up .rijz--glas:focus-visible .menu-glas__vlak {
+  outline: calc(var(--xw) * 0.5) solid rgb(0 0 0 / 0.22);
+  outline-offset: calc(var(--xw) * 2);
+  border-radius: calc(var(--xw) * 1);
+}

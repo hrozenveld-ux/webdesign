@@ -1,0 +1,103 @@
+{
+  "uitleg": "Gedeelde scripts: één bron per groep, kopieën moeten identiek zijn. Volgorde telt: illustrator → backbone → sites. Controle: php tools/sync-scripts.php · kopiëren: php tools/sync-scripts.php --toepassen",
+  "groepen": [
+    {
+      "naam": "backbone-startset (uit illustrator)",
+      "bron": "illustrator/scripts",
+      "doelen": [
+        "backbone/scripts"
+      ],
+      "bestanden": [
+        "cam-demo.css",
+        "cam-site-boot.js",
+        "cam.css",
+        "cam.js",
+        "cat-config.js",
+        "cat-config.kristal.css",
+        "cat-config.kristal.js",
+        "cat-config.kristal.json",
+        "cat-merge.js",
+        "cat-rows.js",
+        "fontart-slot.css",
+        "glas-menu.css",
+        "hero.js",
+        "menubalk.js",
+        "pwa.js",
+        "spiegel.js",
+        "standaard.css",
+        "text-roles.js",
+        "kern/dom.js",
+        "dev-veilig.php",
+        "data-pad.php",
+        "tekst-effect.js",
+        "cat.css",
+        "cat-prisma.css"
+      ]
+    },
+    {
+      "naam": "effect-runtime (fase 5, uit illustrator)",
+      "bron": "illustrator/scripts",
+      "doelen": [
+        "backbone/scripts",
+        "websites/*/scripts"
+      ],
+      "bestanden": [
+        "effect-decorator.js",
+        "cat-crystal.js",
+        "cat-svg.js",
+        "cat-svg.css",
+        "cat-glyphs.js",
+        "cat-tokens.js",
+        "cat-effect-phase.js"
+      ]
+    },
+    {
+      "naam": "backbone podium-standaard",
+      "bron": "illustrator",
+      "doelen": [
+        "backbone"
+      ],
+      "bestanden": [
+        "podium-rows.json"
+      ]
+    },
+    {
+      "naam": "site-runtime (i18n + beveiliging)",
+      "bron": "backbone/scripts",
+      "doelen": [
+        "websites/*/scripts"
+      ],
+      "bestanden": [
+        "i18n-text.js",
+        "i18n-text.css",
+        "i18n-export.php",
+        "i18n-apply.js",
+        "dev-veilig.php",
+        "data-pad.php",
+        "tekst-effect.js",
+        "i18n-markup.php",
+        "taal-render.php",
+        "voorlees.js",
+        "voorlees.css",
+        "herroepen.js"
+      ]
+    },
+    {
+      "naam": "site-beveiliging (.htaccess)",
+      "bron": "backbone",
+      "doelen": [
+        "websites/*"
+      ],
+      "bestanden": [
+        ".htaccess"
+      ]
+    }
+  ],
+  "rapporteer_verschillen": [
+    {
+      "naam": "illustrator ↔ sites",
+      "a": "illustrator/scripts",
+      "b": "websites/*/scripts"
+    }
+  ]
+}

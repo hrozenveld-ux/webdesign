@@ -1,0 +1,67 @@
+/* ============================================================
+ * bestand:   scripts/illustrator.css
+ * doel:      control-rijen; selects op inhoudsbreedte
+ * ============================================================ */
+
+.illustrator-shell__controls.voorbeeld-meta {
+  gap: calc(var(--xw) * 8);
+  border-width: var(--rd);
+  border-radius: 0;
+}
+
+.illustrator-meta__rij--site,
+.illustrator-meta__rij--sjabloon,
+.illustrator-meta__rij--tekst,
+.illustrator-meta__rij--font-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--xw) * 6);
+  max-width: none;
+}
+
+.voorbeeld-meta__rij #website,
+.voorbeeld-meta__rij #onderdeel,
+.voorbeeld-meta__rij #sjabloon,
+.voorbeeld-meta__rij #tekst-sjabloon {
+  flex: 1 1 auto;
+  min-width: calc(var(--xw) * 120);
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.voorbeeld-meta__rij #toevoegen,
+.voorbeeld-meta__rij #toevoegen-tekst {
+  flex: 0 0 auto;
+}
+
+.voorbeeld-meta__rij #onderdeel:disabled,
+.voorbeeld-meta__rij #tekst-sjabloon:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.voorbeeld-meta__rij #font-role {
+  flex: 1 1 auto;
+  min-width: calc(var(--xw) * 120);
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.voorbeeld-meta__rij #font-role:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.illustrator-i18n-link {
+  margin: 0;
+  font-size: calc(var(--fh) * 0.9);
+}

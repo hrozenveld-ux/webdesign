@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Galerij — beheer</title>
+    <link rel="stylesheet" href="../scripts/standaard.css?v=1" />
+    <link rel="stylesheet" href="galerij.css?v=1" />
+  </head>
+  <body>
+    <div class="podium">
+      <div></div>
+      <div class="podium__midden">
+        <div></div>
+        <main class="podium__vulling">
+          <div class="gridshell gridshell--g01">
+            <div class="cel cel--span galerij-beheer">
+              <header class="galerij-beheer__kop">
+                <h1>Galerij — beheer</h1>
+                <p>Alleen lokaal (PHP op 127.0.0.1). Productie: beheer achter login/hosting afsluiten.</p>
+                <p><a href="../galerij.html">← Publieke galerij</a></p>
+              </header>
+              <form id="beheer-form" class="galerij-beheer__form">
+                <label>Id <input id="veld-id" name="id" required pattern="[A-Za-z0-9][A-Za-z0-9_-]*" maxlength="48" /></label>
+                <label>Naam <input id="veld-naam" name="naam" required maxlength="120" /></label>
+                <label>Regel <input id="veld-regel" name="regel" maxlength="200" /></label>
+                <label>Beeld (pad v.a. site-root) <input id="veld-beeld" name="beeld" maxlength="300" placeholder="galerij/items/werk-01/cover.jpg" /></label>
+                <label>Hue <input id="veld-hue" name="hue" type="number" min="0" max="360" value="210" /></label>
+                <label>Omschrijving <textarea id="veld-omschrijving" name="omschrijving" rows="4" maxlength="4000"></textarea></label>
+                <button type="submit">Opslaan</button>
+              </form>
+              <p id="beheer-status" class="galerij-beheer__status" role="status"></p>
+              <h2>Items</h2>
+              <ul id="beheer-lijst" class="galerij-beheer__lijst"></ul>
+            </div>
+          </div>
+        </main>
+        <div></div>
+      </div>
+      <div></div>
+    </div>
+    <script type="module" src="beheer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+--light:#F0E8E0;
+--darker-muted:#8F8176;
+--darkest:#C8B8AC;
+--fuchsia: #fa027c
+--taupe  : #81756d 
+--beige  : #f0e7df 

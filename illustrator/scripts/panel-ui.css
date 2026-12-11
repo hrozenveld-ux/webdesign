@@ -1,0 +1,117 @@
+/* panel-ui — tekst-templates (methodiek-tokens) */
+
+.panel-ui--inline {
+  width: calc(var(--xw) * 520);
+  max-width: 100%;
+  padding: calc(var(--xw) * 16);
+  border: 1px solid var(--lijn, #cbd5e1);
+  border-radius: calc(var(--hr) * 0.5);
+  background: rgb(255 255 255 / 0.96);
+}
+
+.panel-ui__tekst {
+  margin: 0;
+}
+
+.panel-ui--modal[hidden] {
+  display: none !important;
+}
+
+.panel-ui--modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+}
+
+.panel-ui__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgb(15 23 42 / 0.45);
+  cursor: pointer;
+}
+
+.panel-ui__venster {
+  position: relative;
+  z-index: 1;
+  width: min(calc(var(--xw) * 640), 92vw);
+  padding: calc(var(--xw) * 20);
+  border-radius: calc(var(--hr) * 0.65);
+  background: #fff;
+  box-shadow: 0 calc(var(--xw) * 8) calc(var(--xw) * 24) rgb(15 23 42 / 0.18);
+}
+
+.panel-ui__sluit {
+  position: absolute;
+  top: calc(var(--xw) * 8);
+  right: calc(var(--xw) * 8);
+  width: calc(var(--xw) * 20);
+  height: calc(var(--xw) * 20);
+  padding: 0;
+  border: var(--rd, 1px) solid var(--lijn, #94a3b8);
+  border-radius: 50%;
+  background: #f1f5f9;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  cursor: pointer;
+}
+
+.panel-ui__knopen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 10);
+}
+
+.panel-ui__knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--fh) * 2.4);
+  padding: calc(var(--xw) * 8) calc(var(--xw) * 16);
+  border: 1px solid var(--lijn, #94a3b8);
+  border-radius: calc(var(--hr) * 0.45);
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.panel-ui__knop--sec {
+  background: #fff;
+}
+
+.tekstblok {
+  margin: 0 0 calc(var(--xw) * 8);
+}
+
+.tekstblok:last-child {
+  margin-bottom: 0;
+}
+
+/* Overlay binnen sectie-shell: relatief anker, tekst absoluut (mil × --xw) */
+.panel-ui--overlay {
+  position: relative;
+  width: 100%;
+  min-height: calc(var(--xw) * 120);
+  background: transparent;
+  pointer-events: none;
+}
+
+.illustrator-snippet {
+  box-sizing: border-box;
+}
+
+.panel-ui__overlay-tekst {
+  position: absolute;
+  top: calc(var(--xw) * var(--overlay-top-mil, 40));
+  left: calc(var(--xw) * var(--overlay-links-mil, 24));
+  right: auto;
+  max-width: min(calc(var(--xw) * 480), 92%);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--tekst, #1a1a1a);
+  pointer-events: auto;
+}

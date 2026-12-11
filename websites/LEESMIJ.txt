@@ -1,0 +1,97 @@
+Websites — projectmappen
+========================
+
+
+
+Start php: php -S localhost:8080
+
+
+
+Hier staan je echte sites. Per klant of project één map. Elke map is een
+zelfstandige webroot: wat je online zet, moet hierin compleet zitten.
+
+
+Nieuw project
+-------------
+  cd methodiek/websites
+  cp -a ../backbone <naam>
+  # Herstart voorbeeld: mv camporosas camporosas_oud && cp -a ../backbone camporosas
+
+Bewerk alleen websites/<naam>/ (niet backbone/).
+
+Optioneel: webshop/ en/of galerij/ weglaten als niet nodig.
+i18n/ komt mee (HTML + JSON). Tekst-Id: MN- (menu), PR#- (podiumrij), FT- (footer).
+Sheets nu: text.<taal>.html; later per module home./galerij./webshop.<taal>.html.
+INFO = menupaneel op home (geen aparte sheet). PR#- telt site-breed door (landing + INFO).
+
+Startpagina
+-----------
+  index.php     home (backbone-skelet; mag HTML zijn tot je PHP nodig hebt)
+  .htaccess     DirectoryIndex index.php index.html
+
+De werkplaats-demo staat in methodiek/index.html — dat is géén klantsite.
+Gridshell-referentie blijft die demo; jouw home staat in mijnsite/index.php.
+Menulink home: index.php of / (niet index.html).
+
+examples.html → Naar site past @examples-inject / @examples-css in index.php.
+
+
+Autonoom
+--------
+De server kent geen methodiek/. Alles wat de bezoeker nodig heeft:
+
+  - HTML, scripts/, multimedia/, fonts/, webshop/, i18n/ (indien van toepassing)
+  - Relatieve paden binnen de map (bv. scripts/app.js, multimedia/hero1.jpg)
+  - manifest.webmanifest, sw.js, icons/ (PWA — standaard)
+  - app.js start alle modules die op je pagina staan (initSpiegel, initPwa, initI18n, …)
+  - i18n/ komt uit backbone (`text.<lang>.json` runtime + `text.<lang>.html` authoring)
+
+Tijdens bouwen gebruik je ../examples.html en ../scripts/ als bron — kopieer
+naar binnen deze map. Verwijder daarna dev-links en placeholders uit index.php.
+
+
+Ontwikkelen
+-----------
+  cd websites/mijnsite
+  php -S localhost:8080
+
+Sjablonen: ../examples.html — kies website, sjabloon, **Naar site** (kopieert bestanden,
+past index + app.js aan). Vereist in methodiek/: php -S localhost:8080 — open examples.html
+via dát adres (http://localhost:8080/examples.html), niet alleen Apache op camporosas.
+Zie rode melding onder de knoppen als schrijven mislukt.
+Registry: ../features.json.
+
+
+app.js
+------
+Kopiëren van menubalk.js (of gallery, parallax, …) is niet genoeg: zet in
+scripts/app.js de bijbehorende import en init-aanroep. Backbone begint met
+initSpiegel() en initPwa() (zie ../PWA.md).
+
+
+Publicatie (dist)
+-----------------
+  cp -a websites/mijnsite ../dist/input/mijnsite
+  cd .. && ./build.sh mijnsite
+
+Online gaat alleen dist/output/mijnsite/ — ook daar geen paden naar methodiek/.
+
+
+Vóór upload — checklist
+-----------------------
+  [ ] Site getest met php -S in websites/<naam>/ (niet vanuit methodiek-root)
+  [ ] Geen ../examples.html of ../methodiek/ in HTML of JS
+  [ ] Dev-tekst uit backbone-kop weg
+  [ ] Alle assets in deze projectmap
+  [ ] app.js compleet voor gebruikte features
+  [ ] PHP/config alleen wat de live host nodig heeft (zie BUILD.md)
+
+
+Structuur (onder methodiek/)
+----------------------------
+  backbone/       master-skelet (kopiebron)
+  websites/       jouw projecten ← hier werk je
+  examples.html   sjablonen (werkplaats)
+  scripts/        volledige speler (kopiebron)
+  dist/input/     bron voor build
+  dist/output/    upload deze map

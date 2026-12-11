@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Winkel</title>
+    <link rel="stylesheet" href="scripts/standaard.css?v=61" />
+  </head>
+  <body>
+    <div class="podium">
+      <div></div>
+      <div class="podium__midden">
+        <div></div>
+        <main class="podium__vulling">
+          <div id="G01" class="gridshell gridshell--shop">
+            <header class="cel cel--span kop-cel">
+              <div class="kop-cel__links">
+                <a class="kop-icoon" href="index.php" aria-label="Home">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 11.5 12 4l8 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M7 10.5V20h10v-9.5" fill="none" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                </a>
+                <div class="kop-cel__tekst">
+                  <h1>Winkel</h1>
+                </div>
+              </div>
+              <button type="button" class="kop-icoon mandje-knop" data-mandje-open aria-haspopup="dialog" aria-label="Winkelmandje">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="mandje-knop__aantal" data-mandje-aantal hidden>0</span>
+              </button>
+            </header>
+            <nav class="cel shop-cats" data-shop-cats aria-label="Categorieën"></nav>
+            <div class="cel gallery-cel shop-galerij">
+              <div class="gallery" role="group" data-module="webshop" data-hoogte="beeld" data-info="onder" aria-label="Producten"></div>
+            </div>
+          </div>
+          <div class="overlay" data-overlay hidden>
+            <button type="button" class="overlay__dim" data-overlay-dim aria-label="Sluiten"></button>
+            <div class="overlay__blad" data-overlay-blad></div>
+          </div>
+        </main>
+        <div></div>
+      </div>
+      <div></div>
+    </div>
+    <script type="module" src="webshop/shop.js"></script>
+  </body>
+</html>

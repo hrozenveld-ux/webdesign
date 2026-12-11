@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title id="HD-titel">Campo Rosas</title>
+    <meta name="description" id="HD-omschrijving" content="Zijdebloemen voor thuis, bedrijf en bijzondere momenten">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#f0e8e0">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <!-- @examples-cat-start -->
+    <meta name="cat-preset" content="kristal">
+    <!-- @examples-cat-end -->
+    <!-- @examples-css-start -->
+    <link rel="stylesheet" href="scripts/standaard.css?v=1797030000">
+    <link rel="stylesheet" href="scripts/cam.css?v=1796281860">
+    <link rel="stylesheet" href="scripts/campo-menu.css?v=1797010000">
+    <link rel="stylesheet" href="scripts/campo-hero.css?v=1797010100">
+    <link rel="stylesheet" href="scripts/campo-pr2.css?v=6">
+    <link rel="stylesheet" href="scripts/cat-text.css?v=1">
+    <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
+    <link rel="stylesheet" href="scripts/dataroles.css?v=1796980007" />
+<!-- @examples-css-end -->
+    <link rel="stylesheet" href="scripts/voorlees.css?v=1">
+    <link rel="stylesheet" href="scripts/campo-voet.css?v=1">
+</head>
+  <body>
+    <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud">Naar de inhoud</span></a>
+<div id="cat-svg-defs" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <filter id="cat-svg-glow" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <fegaussianblur in="SourceAlpha" stddeviation="0.8" result="blur"></fegaussianblur>
+      <feflood flood-color="#e8f4ff" flood-opacity="0.55" result="flo"></feflood>
+      <fecomposite in="flo" in2="blur" operator="in" result="glow"></fecomposite>
+      <femerge>
+        <femergenode in="glow"></femergenode>
+        <femergenode in="SourceGraphic"></femergenode>
+      </femerge>
+    </filter>
+    <filter id="cat-svg-prisma" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB">
+      <fegaussianblur in="SourceGraphic" stddeviation="0.35" result="b"></fegaussianblur>
+      <feoffset in="b" dx="-0.6" dy="0" result="offR"></feoffset>
+      <feflood flood-color="#ff6eb4" flood-opacity="0.45" result="cR"></feflood>
+      <fecomposite in="cR" in2="offR" operator="in" result="chR"></fecomposite>
+      <feoffset in="b" dx="0.6" dy="0" result="offB"></feoffset>
+      <feflood flood-color="#6ec8ff" flood-opacity="0.5" result="cB"></feflood>
+      <fecomposite in="cB" in2="offB" operator="in" result="chB"></fecomposite>
+      <femerge>
+        <femergenode in="chR"></femergenode>
+        <femergenode in="chB"></femergenode>
+        <femergenode in="SourceGraphic"></femergenode>
+      </femerge>
+    </filter>
+    <filter id="cat-svg-spark-soft" x="-40%" y="-50%" width="180%" height="200%" color-interpolation-filters="sRGB">
+      <fegaussianblur in="SourceGraphic" stddeviation="0.28" result="blur"></fegaussianblur>
+      <fecomponenttransfer in="blur" result="boost">
+        <fefunca type="linear" slope="1.15" intercept="-0.08"></fefunca>
+      </fecomponenttransfer>
+      <femerge>
+        <femergenode in="boost"></femergenode>
+        <femergenode in="SourceGraphic"></femergenode>
+      </femerge>
+    </filter>
+    <filter id="cat-svg-float" x="-40%" y="-60%" width="180%" height="220%" color-interpolation-filters="sRGB">
+      <fegaussianblur in="SourceAlpha" stddeviation="0.5" result="blur"></fegaussianblur>
+      <feoffset in="blur" dx="0" dy="0.6" result="off"></feoffset>
+      <feflood flood-color="#000000" flood-opacity="0.25" result="col"></feflood>
+      <fecomposite in="col" in2="off" operator="in" result="shadow"></fecomposite>
+      <femerge>
+        <femergenode in="shadow"></femergenode>
+        <femergenode in="SourceGraphic"></femergenode>
+      </femerge>
+    </filter>
+    <filter id="cat-svg-lift-blur" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <fegaussianblur in="SourceGraphic" stddeviation="0.45"></fegaussianblur>
+    </filter>
+    <filter id="cat-svg-glint" x="-120%" y="-120%" width="340%" height="340%" color-interpolation-filters="sRGB">
+      <fedropshadow dx="0" dy="-0.35" stddeviation="0.22" flood-color="#ffffff" flood-opacity="0.92"></fedropshadow>
+      <fedropshadow dx="0" dy="0.35" stddeviation="0.22" flood-color="#ffffff" flood-opacity="0.92"></fedropshadow>
+      <fedropshadow dx="-0.35" dy="0" stddeviation="0.22" flood-color="#d2ebff" flood-opacity="0.88"></fedropshadow>
+      <fedropshadow dx="0.35" dy="0" stddeviation="0.22" flood-color="#d2ebff" flood-opacity="0.88"></fedropshadow>
+      <fedropshadow dx="-0.24" dy="-0.24" stddeviation="0.12" flood-color="#ffffff" flood-opacity="0.55"></fedropshadow>
+      <fedropshadow dx="0.24" dy="0.24" stddeviation="0.12" flood-color="#ffffff" flood-opacity="0.55"></fedropshadow>
+      <fedropshadow dx="0" dy="0" stddeviation="2.2" flood-color="#ffffff" flood-opacity="0.48" result="halo"></fedropshadow>
+      <femerge>
+        <femergenode in="halo"></femergenode>
+        <femergenode in="SourceGraphic"></femergenode>
+      </femerge>
+    </filter>
+  </defs></svg></div>
+    <div class="podium">
+      <div></div>
+      <div class="podium__midden">
+        <div></div>
+        <main class="podium__vulling">
+          <header class="menubalk--1 menubalk--campo" data-aria-id="AR-hoofdmenu" aria-label="Hoofdmenu">
+            <div class="menubalk__binnen">
+              <a class="menubalk__merk" href="#PR1">
+                <span class="menubalk__logo menubalk__beeld">
+                  <img src="multimedia/menu/logo-taupe.png" width="160" height="160" alt="">
+                </span>
+                <span class="menubalk__naam menubalk__beeld">
+                  <img src="multimedia/menu/titel-fuchsia.png" width="640" height="102" alt="Campo Rosas" id="MN-merk-alt" data-role="menu">
+                </span>
+              </a>
+              <nav class="menubalk__nav menubalk__nav--rij" data-aria-id="AR-hoofdnavigatie" aria-label="Hoofdnavigatie">
+                <a href="#PR1"><span id="MN-home" class="tekst-div" data-role="menu">HOME</span></a>
+                <div class="menubalk__groep menubalk__groep--has-sub">
+                  <a href="#particulier" class="menubalk__knop"><span id="MN-particulier" class="tekst-div" data-role="menu">PARTICULIER</span></a>
+                  <ul class="menubalk__sub" data-aria-id="AR-particulier" aria-label="Particulier">
+                    <li>
+                      <a href="#bruidswerk"><span id="MN-bruidswerk" class="tekst-div" data-role="menu">Bruidswerk</span></a>
+                    </li>
+                    <li>
+                      <a href="#rouwwerk"><span id="MN-rouwwerk" class="tekst-div" data-role="menu">Rouwwerk</span></a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="menubalk__groep menubalk__groep--has-sub">
+                  <a href="#zakelijk" class="menubalk__knop"><span id="MN-zakelijk" class="tekst-div" data-role="menu">ZAKELIJK</span></a>
+                  <ul class="menubalk__sub" data-aria-id="AR-zakelijk" aria-label="Zakelijk">
+                    <li>
+                      <a href="#abonnementen"><span id="MN-abonnementen" class="tekst-div" data-role="menu">Abonnementen</span></a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="menubalk__groep menubalk__groep--has-sub menubalk__groep--info">
+                  <button type="button" class="menubalk__knop" aria-haspopup="true">
+                    <span id="MN-info" class="tekst-div" data-role="menu">INFO</span>
+                  </button>
+                  <ul class="menubalk__sub" data-aria-id="AR-info" aria-label="Info">
+                    <li>
+                      <a href="#contact"><span id="MN-contact" class="tekst-div" data-role="menu">Contact</span></a>
+                    </li>
+                    <li>
+                      <a href="#over"><span id="MN-over" class="tekst-div" data-role="menu">Over</span></a>
+                    </li>
+                    <li>
+                      <a href="toegankelijkheid.html"><span id="MN-toegankelijkheid" class="tekst-div" data-role="menu">Toegankelijkheid</span></a>
+                    </li>
+                  </ul>
+                </div>
+                <span class="menubalk__talen" data-talen></span>
+              </nav>
+              <div class="menubalk__mobiel">
+                <button type="button" class="menubalk__hamburger" aria-expanded="false" aria-controls="menubalk-paneel-campo" data-aria-id="AR-menu-openen" aria-label="Menu openen">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </button>
+              </div>
+            </div>
+            <div id="menubalk-paneel-campo" class="menubalk__paneel" hidden>
+              <a href="#PR1"><span class="tekst-div" data-tekst-for="MN-home" data-role="menu">HOME</span></a>
+              <a href="#particulier"><span class="tekst-div" data-tekst-for="MN-particulier" data-role="menu">PARTICULIER</span></a>
+              <ul class="menubalk__sub-mob">
+                <li>
+                  <a href="#bruidswerk"><span class="tekst-div" data-tekst-for="MN-bruidswerk" data-role="menu">Bruidswerk</span></a>
+                </li>
+                <li>
+                  <a href="#rouwwerk"><span class="tekst-div" data-tekst-for="MN-rouwwerk" data-role="menu">Rouwwerk</span></a>
+                </li>
+              </ul>
+              <a href="#zakelijk"><span class="tekst-div" data-tekst-for="MN-zakelijk" data-role="menu">ZAKELIJK</span></a>
+              <ul class="menubalk__sub-mob">
+                <li>
+                  <a href="#abonnementen"><span class="tekst-div" data-tekst-for="MN-abonnementen" data-role="menu">Abonnementen</span></a>
+                </li>
+              </ul>
+              <button type="button" class="menubalk__knop menubalk__knop--info-mob" aria-expanded="false">
+                <span class="tekst-div" data-tekst-for="MN-info" data-role="menu">INFO</span>
+              </button>
+              <ul class="menubalk__sub-mob" hidden>
+                <li>
+                  <a href="#contact"><span class="tekst-div" data-tekst-for="MN-contact" data-role="menu">Contact</span></a>
+                </li>
+                <li>
+                  <a href="#over"><span class="tekst-div" data-tekst-for="MN-over" data-role="menu">Over</span></a>
+                </li>
+                <li>
+                  <a href="toegankelijkheid.html"><span class="tekst-div" data-tekst-for="MN-toegankelijkheid" data-role="menu">Toegankelijkheid</span></a>
+                </li>
+              </ul>
+              <span class="menubalk__talen" data-talen></span>
+            </div>
+          </header>
+          <!-- Voorleesknop (scripts/voorlees.js): eerst tikken, dan leest elke tekst zichzelf voor. -->
+          <button type="button" class="voorlees-knop" data-voorlees-knop>
+            <span class="voorlees-knop__icoon" aria-hidden="true">🔊</span>
+            <span id="VL-welkom" data-voorlees-als="uit">Welkom, klik op een tekst om deze te beluisteren</span>
+            <span id="VL-uit" data-voorlees-als="aan" hidden>Voorlezen staat aan. Klik hier om te stoppen</span>
+          </button>
+          <!-- Vaste hero &mdash; buiten inject; examples/illustrator overschrijft dit niet. -->
+          <div class="geen-leeg" id="PR1" tabindex="-1" data-podium-hero data-podium-hero-beelden="multimedia/images/hero1.webp,multimedia/images/hero2.png,multimedia/images/hero3.png" style="--hero-inset-mil: 0; --hero-rand-mil: 10; --hero-rand-kleur: #ffffff; --hero-veil-dekking: 0.28; --hero-veil-gradient: rgb(255 252 250); --hero-blur-mil: 0; --hero-wissel-ms: 8000; --hero-fade-ms: 1800" role="region" data-aria-id="AR-hero" aria-label="Welkom bij Campo Rosas">
+            <div class="hero-paneel hero-paneel--0 is-zichtbaar" data-hero-paneel>
+              <h1 class="hero-paneel__glas hero-paneel__tagline">
+                <span id="PR1-tagline" class="tekst-div" data-role="ptxt">ZIJDEBLOEMEN VOOR THUIS, BEDRIJF EN BIJZONDERE MOMENTEN</span>
+              </h1>
+              <p class="hero-paneel__glas hero-paneel__extra" data-hero-blok="1">
+                <span id="PR1-links-1" class="tekst-div" data-role="ptxt">Zijde met karakter
+Voor de dag die je nooit vergeet
+Sfeer zonder zorgen
+Details die de ruimte maken</span>
+              </p>
+              <p class="hero-paneel__glas hero-paneel__extra" data-hero-blok="2">
+                <span id="PR1-rechts-1" class="tekst-div" data-role="ptxt">Wij verhuren boeketten, maar wij verkopen ze ook.
+Bekijk onze collecties en de abonnementen.
+Maak eventueel een afspraak en kom langs.</span>
+              </p>
+            </div>
+          </div>
+
+<div id="PR2" class="geen-gecentreerd pr2" style="width: calc(var(--xw) * 900); max-width: 100%; margin-inline: auto; align-self: center; --rij-h-mil: 400; height: calc(var(--xw) * 400); min-height: calc(var(--xw) * 400);">
+              <div class="pr2__binnen">
+              <div class="pr2__kopblok">
+                <p class="pr2__boven">
+                  <span id="PR2-boven" class="tekst-div" data-role="ptxt">Voor bedrijven</span>
+                </p>
+                <h2 class="pr2__kop">
+                  <span id="PR2-kop" class="tekst-div" data-role="kop">Bloemstukken die meebewegen met jullie ruimte</span>
+                </h2>
+                <p class="pr2__lead">
+                  <span id="PR2-lead" class="tekst-div" data-role="txt">Camporosas verhuurt zijden bloemstukken per abonnement. Elke maand wisselen we &mdash; zonder omkijken voor jullie.</span>
+                </p>
+              </div>
+              <hr class="pr2__lijn">
+              <div class="pr2__stappen">
+                <div class="pr2__stap">
+                  <p class="pr2__nr"><span id="PR2-s1-nr" class="tekst-div" data-role="mtxt">01</span></p>
+                  <h3 class="pr2__stapkop">
+                    <span id="PR2-s1-kop" class="tekst-div" data-role="sub">Aanvragen</span>
+                  </h3>
+                  <p class="pr2__staptekst">
+                    <span id="PR2-s1-txt" class="tekst-div" data-role="txt">Kies een abonnement dat past bij jullie locaties en budget.</span>
+                  </p>
+                </div>
+                <div class="pr2__stap">
+                  <p class="pr2__nr"><span id="PR2-s2-nr" class="tekst-div" data-role="mtxt">02</span></p>
+                  <h3 class="pr2__stapkop">
+                    <span id="PR2-s2-kop" class="tekst-div" data-role="sub">Plaatsen</span>
+                  </h3>
+                  <p class="pr2__staptekst">
+                    <span id="PR2-s2-txt" class="tekst-div" data-role="txt">Wij leveren het eerste bloemstuk en zetten het stijlvol neer.</span>
+                  </p>
+                </div>
+                <div class="pr2__stap">
+                  <p class="pr2__nr"><span id="PR2-s3-nr" class="tekst-div" data-role="mtxt">03</span></p>
+                  <h3 class="pr2__stapkop">
+                    <span id="PR2-s3-kop" class="tekst-div" data-role="sub">Wisselen</span>
+                  </h3>
+                  <p class="pr2__staptekst">
+                    <span id="PR2-s3-txt" class="tekst-div" data-role="txt">Elke maand een nieuwe compositie. Het vorige stuk nemen we mee.</span>
+                  </p>
+                </div>
+              </div>
+              <p class="pr2__actie">
+                <a class="pr2__knop" href="#abonnementen">
+                  <span id="PR2-knop" class="tekst-div" data-role="txt">Bekijk abonnementen</span>
+                </a>
+              </p>
+              </div>
+            </div>
+
+<!-- @inject-hier -->
+
+          <!-- Footer: wettelijk verplichte bedrijfsgegevens (KvK, adres, contact) en juridische pagina's.
+               Vul de [plaatshouders] in vóór publicatie. -->
+          <footer class="geen-footer site-voet" data-aria-id="AR-voet" aria-label="Bedrijfsgegevens">
+            <div class="geen-footer__binnen">
+              <div class="geen-footer__blok">
+                <p><span id="FT-naam" class="tekst-div" data-role="txt">Campo Rosas</span></p>
+                <p><span id="FT-adres" class="tekst-div" data-role="txt">[Straat en huisnummer], [postcode] [plaats]</span></p>
+                <p><span id="FT-contact" class="tekst-div" data-role="txt">[e-mailadres] · [telefoonnummer]</span></p>
+              </div>
+              <div class="geen-footer__blok">
+                <p><span id="FT-kvk" class="tekst-div" data-role="txt">KvK [nummer] · btw-id [nummer]</span></p>
+                <p><span id="FT-colofon" class="tekst-div" data-role="txt" data-vertaal="nee">Lettertype Anita NL: aangepaste versie (2026) van Anita semi-square door Gustavo Paz L., licentie CC BY-SA 4.0</span></p>
+              </div>
+              <nav class="geen-footer__blok" data-aria-id="AR-voetlinks" aria-label="Voorwaarden en informatie">
+                <ul class="geen-footer__links">
+                  <li><a href="privacy.html"><span id="FT-privacy" class="tekst-div" data-role="txt">Privacy</span></a></li>
+                  <li><a href="voorwaarden.html"><span id="FT-voorwaarden" class="tekst-div" data-role="txt">Algemene voorwaarden</span></a></li>
+                  <li><a href="herroepen.html"><span id="FT-herroepen" class="tekst-div" data-role="txt">Retourneren en herroepen</span></a></li>
+                  <li><a href="toegankelijkheid.html"><span id="FT-toegankelijkheid" class="tekst-div" data-role="txt">Toegankelijkheid</span></a></li>
+                </ul>
+              </nav>
+            </div>
+          </footer>
+
+        </main>
+        <div></div>
+      </div>
+      <div></div>
+    </div>
+    <script type="module" src="scripts/app.js?v=6"></script>
+    <script type="module" src="scripts/voorlees.js?v=1"></script>
+  </body>
+</html>

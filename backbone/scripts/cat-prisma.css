@@ -1,0 +1,120 @@
+/* ============================================================
+ * CAT prisma — iriserend glas + chroma-rand + ster-glint (CSS fase 2)
+ * vereist:   cat.css / font-generator.css basislagen
+ * tokens:    --lab-prism-strength, --lab-glint-strength, --lab-bloom-strength
+ * ============================================================ */
+
+.fontlab-glyph--prisma:not(.fontlab-glyph--svg) .fontlab-glyph__vlak,
+.menu-glas--prisma:not(.menu-glas--svg) .menu-glas__vlak {
+  background: linear-gradient(
+    128deg,
+    rgb(255 255 255 / 0.02) 0%,
+    rgb(220 240 255 / calc(0.04 + var(--lab-prism-strength, 0) * 0.22)) 35%,
+    rgb(255 255 255 / calc(0.06 + var(--lab-prism-strength, 0) * 0.18)) 55%,
+    rgb(200 230 255 / calc(0.03 + var(--lab-prism-strength, 0) * 0.12)) 100%
+  );
+  background-size: 220% 220%;
+}
+
+.fontlab-glyph--prisma:not(.fontlab-glyph--svg) .fontlab-glyph__vlak,
+.menu-glas--prisma:not(.menu-glas--svg) .menu-glas__vlak {
+  animation: cat-prisma-body calc(var(--lab-spark-dur, 10s) * 5.2) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-prisma, 0) * var(--lab-spark-dur, 10s) * -2.6);
+}
+
+.fontlab-glyph--prisma:not(.fontlab-glyph--svg) .fontlab-glyph__rand,
+.menu-glas--prisma:not(.menu-glas--svg) .menu-glas__rand {
+  -webkit-text-stroke: calc(var(--xw) * var(--lab-edge-w, 0.2) * 0.92)
+    color-mix(in srgb, var(--lab-edge-stroke, #fff) 88%, white);
+  text-shadow:
+    0 0 calc(var(--xw) * var(--lab-glow-r, 2) * 1.1) var(--lab-glow-color, transparent),
+    0 0 calc(var(--xw) * var(--lab-glow-r, 2) * 2.2) var(--lab-glow-color-zacht, transparent),
+    calc(var(--xw) * -0.42) calc(var(--xw) * 0.08) calc(var(--xw) * 0.75)
+      rgb(255 95 175 / calc(var(--lab-prism-strength, 0) * 0.82)),
+    calc(var(--xw) * 0.42) calc(var(--xw) * -0.08) calc(var(--xw) * 0.75)
+      rgb(95 200 255 / calc(var(--lab-prism-strength, 0) * 0.88)),
+    calc(var(--xw) * 0) calc(var(--xw) * -0.38) calc(var(--xw) * 0.55)
+      rgb(175 255 210 / calc(var(--lab-prism-strength, 0) * 0.55)),
+    calc(var(--xw) * 0.28) calc(var(--xw) * 0.28) calc(var(--xw) * 0.45)
+      rgb(255 240 180 / calc(var(--lab-prism-strength, 0) * 0.4));
+}
+
+.fontlab-glyph--prisma:not(.fontlab-glyph--svg),
+.menu-glas--prisma:not(.menu-glas--svg) {
+  filter: drop-shadow(
+      0 0 calc(var(--xw) * var(--lab-glow-r, 2) * (0.14 + var(--lab-glow-strength, 0.7) * 0.24))
+        var(--lab-glow-color, transparent)
+    )
+    drop-shadow(
+      0 0 calc(var(--xw) * var(--lab-glow-r, 2) * 1.4 * (0.1 + var(--lab-glow-strength, 0.7) * 0.18))
+        var(--lab-glow-color-zacht, transparent)
+    )
+    drop-shadow(
+      0 0 calc(var(--xw) * 2.8 * var(--lab-bloom-strength, 0))
+        rgb(185 215 255 / calc(0.06 + var(--lab-bloom-strength, 0) * 0.26))
+    );
+}
+
+.fontlab-glyph__glint,
+.menu-glas__glint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: calc(var(--xw) * 0.045) rgb(255 255 255 / calc(var(--lab-glint-strength, 0) * 0.22));
+  paint-order: stroke fill;
+  opacity: var(--lab-glint-strength, 0);
+  text-shadow:
+    0 calc(var(--xw) * -1.2) calc(var(--xw) * 0.25) rgb(255 255 255 / calc(var(--lab-glint-strength, 0) * 0.42)),
+    0 calc(var(--xw) * 1.2) calc(var(--xw) * 0.25) rgb(255 255 255 / calc(var(--lab-glint-strength, 0) * 0.42)),
+    calc(var(--xw) * -1.2) 0 calc(var(--xw) * 0.25) rgb(210 235 255 / calc(var(--lab-glint-strength, 0) * 0.38)),
+    calc(var(--xw) * 1.2) 0 calc(var(--xw) * 0.25) rgb(210 235 255 / calc(var(--lab-glint-strength, 0) * 0.38)),
+    0 0 calc(var(--xw) * 1.6) rgb(255 255 255 / calc(var(--lab-glint-strength, 0) * 0.28));
+  mix-blend-mode: screen;
+}
+
+.fontlab-glyph--prisma .fontlab-glyph__glint,
+.menu-glas--prisma .menu-glas__glint {
+  animation: cat-glint-glimpse calc(var(--lab-spark-dur, 10s) * 3.9) ease-in-out infinite;
+  animation-delay: calc(var(--cat-effect-phase-glint, 0) * var(--lab-spark-dur, 10s) * -3.9);
+}
+
+@keyframes cat-prisma-body {
+  0%,
+  100% {
+    background-position: 0% 40%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+}
+
+@keyframes cat-glint-glimpse {
+  0%,
+  76%,
+  100% {
+    opacity: calc(var(--lab-glint-strength, 0) * 0.18);
+    filter: brightness(1);
+  }
+  84% {
+    opacity: calc(var(--lab-glint-strength, 0) * 0.58);
+    filter: brightness(1.06);
+  }
+  92% {
+    opacity: calc(var(--lab-glint-strength, 0) * 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fontlab-glyph--prisma .fontlab-glyph__vlak,
+  .menu-glas--prisma .menu-glas__vlak,
+  .fontlab-glyph--prisma .fontlab-glyph__glint,
+  .menu-glas--prisma .menu-glas__glint {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,262 @@
+/* Teksten per taal — i18n/*.html
+ * Volle paginabreedte; Tekst-Id + data-role compact, Tekst-Uitvoer = rest.
+ * Zelfde schaal als standaard.css (--xw / --fh), zonder podium-overflow.
+ */
+
+html:has(.i18n-text-page) {
+  --sw: 100dvw;
+  --sh: 100dvh;
+  --ideal: 1.75;
+  --max: 2.25;
+  --stage-w: min(var(--sw), calc(var(--sh) / var(--ideal)));
+  --stage-h: min(var(--sh), calc(var(--sw) * var(--max)));
+  --ui-scale: 1;
+  --xw: calc(var(--stage-w) * 0.001);
+  --yh: calc(var(--stage-h) * 0.001);
+  --fh: calc(var(--stage-h) * 0.024 * var(--ui-scale));
+  --hr: calc(var(--xw) * 8);
+  --vlak: #f4f5f7;
+  --tekst: #1a1a1a;
+  --tekst-zacht: #4a5568;
+  --lijn: #c5cad3;
+  height: 100%;
+  overflow: auto;
+  background: var(--vlak);
+  color: var(--tekst);
+  font-size: var(--fh);
+}
+
+@media (orientation: landscape) {
+  html:has(.i18n-text-page) {
+    --stage-w: min(var(--sw), calc(var(--sh) * var(--max)));
+    --stage-h: min(var(--sh), calc(var(--sw) / var(--ideal)));
+  }
+}
+
+html:has(.i18n-text-page) body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  margin: 0;
+  background: var(--vlak, #f4f5f7);
+  color: var(--tekst, #1a1a1a);
+  font-size: var(--fh, 1rem);
+  line-height: 1.4;
+}
+
+.i18n-text-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(var(--xw, 1px) * 10) calc(var(--xw, 1px) * 10) calc(var(--xw, 1px) * 20);
+  box-sizing: border-box;
+  background: var(--vlak, #f4f5f7);
+  color: var(--tekst, #1a1a1a);
+}
+
+.i18n-text-page__toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw, 1px) * 6);
+  align-items: flex-end;
+  margin-bottom: calc(var(--xw, 1px) * 10);
+  padding-bottom: calc(var(--xw, 1px) * 6);
+  background: var(--vlak, #f4f5f7);
+}
+
+.i18n-text-page__export {
+  font: inherit;
+  padding: calc(var(--xw, 1px) * 3) calc(var(--xw, 1px) * 5);
+  cursor: pointer;
+  border: 1px solid var(--lijn, #ccc);
+  background: #fff;
+  color: var(--tekst, #1a1a1a);
+}
+
+.i18n-text-page__export:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.i18n-text-page__export-status {
+  margin: 0;
+  flex: 1 1 100%;
+  font-size: calc(var(--fh, 1rem) * 0.85);
+  color: var(--tekst-zacht, #555);
+}
+
+.i18n-text-page__export-status:not([hidden]) {
+  max-width: none;
+}
+
+.i18n-text-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw, 1px) * 6);
+  align-items: flex-end;
+}
+
+.i18n-text-page__filter {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw, 1px) * 1.5);
+  font-size: calc(var(--fh, 1rem) * 0.8);
+  color: var(--tekst-zacht, #555);
+}
+
+.i18n-text-page__filter select {
+  font: inherit;
+  font-size: calc(var(--fh, 1rem) * 0.9);
+  padding: calc(var(--xw, 1px) * 2.5) calc(var(--xw, 1px) * 4);
+  border: 1px solid var(--lijn, #ccc);
+  background: #fff;
+  color: var(--tekst, #1a1a1a);
+}
+
+.i18n-text-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.i18n-text-table {
+  display: table;
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
+  border: 1px solid var(--lijn, #ddd);
+}
+
+.i18n-text-table thead {
+  display: table-header-group;
+}
+
+.i18n-text-table tbody {
+  display: table-row-group;
+}
+
+.i18n-text-table tr {
+  display: table-row;
+}
+
+/* hidden wint van bovenstaande display (auteur-CSS zou anders [hidden] overrulen) */
+.i18n-text-table tr[hidden] {
+  display: none;
+}
+
+.i18n-text-table th,
+.i18n-text-table td {
+  display: table-cell;
+  vertical-align: middle;
+  padding: calc(var(--xw, 1px) * 3);
+  border-bottom: 1px solid var(--lijn, #ddd);
+  text-align: left;
+}
+
+.i18n-text-table th {
+  font-size: calc(var(--fh, 1rem) * 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tekst-zacht, #666);
+  background: #fafbfc;
+}
+
+.i18n-text-table col.i18n-text-table__col-id {
+  width: 9rem;
+}
+
+.i18n-text-table col.i18n-text-table__col-role {
+  width: 9.5rem;
+}
+
+.i18n-text-table col.i18n-text-table__col-uitvoer {
+  width: auto;
+}
+
+.i18n-text-table th:nth-child(1),
+.i18n-text-table td:nth-child(1) {
+  width: 9rem;
+  white-space: nowrap;
+}
+
+.i18n-text-table th:nth-child(2),
+.i18n-text-table td:nth-child(2) {
+  width: 9.5rem;
+  white-space: nowrap;
+}
+
+.i18n-text-table th:nth-child(3),
+.i18n-text-table td:nth-child(3) {
+  width: auto;
+}
+
+.i18n-text-table__id {
+  display: inline;
+  font-family: ui-monospace, monospace;
+  font-size: calc(var(--fh, 1rem) * 0.88);
+  white-space: nowrap;
+  color: var(--tekst, #1a1a1a);
+}
+
+.i18n-text-table__role {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font: inherit;
+  padding: calc(var(--xw, 1px) * 2) calc(var(--xw, 1px) * 3);
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--lijn, #ccc);
+  color: inherit;
+}
+
+.i18n-text-table__status {
+  color: var(--tekst-zacht, #555);
+  font-style: italic;
+  white-space: normal;
+}
+
+.i18n-text-table__status--error {
+  color: #8b1a1a;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.i18n-text-table__uitvoer {
+  display: block;
+  width: 100%;
+  min-height: calc(var(--fh, 1rem) * 1.45);
+  font: inherit;
+  line-height: 1.45;
+  padding: calc(var(--xw, 1px) * 2) calc(var(--xw, 1px) * 3);
+  border: 1px solid var(--lijn, #ccc);
+  border-radius: calc(var(--hr, 4px) * 0.35);
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  box-sizing: border-box;
+  background: #fff;
+  color: inherit;
+  field-sizing: content;
+}
+
+@supports not (field-sizing: content) {
+  .i18n-text-table__uitvoer {
+    overflow-y: hidden;
+  }
+}
+/* data-vertaal="nee": vergrendelde rij (juridische regel, zelfde tekst in elke taal) */
+.i18n-text-table__vast textarea { background: #f1efec; color: #555; cursor: not-allowed; }
+.i18n-text-table__vast-label {
+  display: inline-block;
+  font-size: calc(var(--fh, 1rem) * 0.75);
+  padding: 0 calc(var(--xw, 1px) * 4);
+  border: 1px solid #8a8580;
+  border-radius: calc(var(--xw, 1px) * 3);
+  color: #4a4642;
+  white-space: nowrap;
+}

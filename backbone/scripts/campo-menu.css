@@ -1,0 +1,131 @@
+/* Campo Rosas — vaste menubalk--1 (geen CAM-overlay) */
+
+@font-face {
+  font-family: "Carlito";
+  src: url("../multimedia/fonts/Carlito-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.menubalk--campo.menubalk--1 {
+  /* standaard: --menubalk-h = var(--xw) × 40 → ×1.25 */
+  --menubalk-h: calc(var(--xw) * 50);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #f0e8e0;
+  border-bottom: 1px solid rgb(130 118 110 / 0.22);
+  box-shadow: 0 calc(var(--xw) * 2) calc(var(--xw) * 10) rgb(40 32 28 / 0.08);
+  font-family: "Carlito", "Segoe UI", sans-serif;
+}
+
+.menubalk--campo .menubalk__logo img {
+  filter: brightness(0.7);
+}
+
+.menubalk--campo .menubalk__naam.menubalk__beeld {
+  height: auto;
+}
+
+.menubalk--campo .menubalk__naam img {
+  filter: none;
+  height: calc(var(--menubalk-h) * 0.82 * 1.25 * 0.6 * 0.6 * 1.25);
+  max-height: none;
+  width: auto;
+  max-width: min(62.4vw, 19.2rem);
+}
+
+.menubalk--campo .menubalk__nav--rij a,
+.menubalk--campo .menubalk__nav--rij .menubalk__knop {
+  font-family: inherit;
+  font-weight: 600;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.menubalk--campo .menubalk__nav--rij a:hover,
+.menubalk--campo .menubalk__nav--rij .menubalk__knop:hover {
+  background: rgb(0 0 0 / 0.06);
+  color: #000;
+}
+
+.menubalk--campo .menubalk__groep--has-sub {
+  position: relative;
+}
+
+.menubalk--campo .menubalk__sub {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  min-width: calc(var(--xw) * 120);
+  padding: calc(var(--fh) * 0.15) 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-0.15rem);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0.22s;
+}
+
+.menubalk--campo .menubalk__sub a {
+  color: #000;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.menubalk--campo .menubalk__sub a:hover {
+  background: transparent;
+  color: #333;
+}
+
+@media (orientation: landscape) {
+  .menubalk--campo .menubalk__groep--has-sub:focus-within .menubalk__sub,
+  .menubalk--campo .menubalk__groep--has-sub:hover .menubalk__sub,
+  .menubalk--campo .menubalk__groep--info:focus-within .menubalk__sub,
+  .menubalk--campo .menubalk__groep--info:hover .menubalk__sub {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+.menubalk--campo .menubalk__hamburger {
+  background: rgb(255 255 255 / 0.55);
+  border-color: rgb(130 118 110 / 0.35);
+}
+
+.menubalk--campo .menubalk__paneel {
+  background: #f0e8e0;
+  border-bottom-color: rgb(130 118 110 / 0.25);
+}
+
+.menubalk--campo .menubalk__paneel a,
+.menubalk--campo .menubalk__paneel .menubalk__knop {
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.menubalk--campo .menubalk__paneel .menubalk__sub-mob a,
+.menubalk--campo .menubalk__paneel .menubalk__mob-sub a {
+  color: #000;
+  text-transform: none;
+}
+
+.menubalk--campo .menubalk__paneel .menubalk__mob-sub {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 calc(var(--fh) * 0.25) calc(var(--xw) * 12);
+}
+
+.podium__vulling:has(> .menubalk--campo) > .geen-leeg[data-podium-hero] {
+  flex: 1 1 auto;
+  min-height: min(70vh, 100%);
+}

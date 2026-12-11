@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "hint": "Lab + CAT-demo: één item per scroll-sectie. id = HTML #id. Kopieer dit bestand per site of verleng/verkort rows[].",
+  "menuLabels": ["Home", "Gids", "Acties", "Contact"],
+  "menuBalk": {
+    "label": "Menubalk",
+    "rijTokens": {
+      "--rij-bg": "#f3efe6",
+      "--rij-eind": "#1a1510",
+      "--rij-inhoud": "#3d342c",
+      "--rij-beeld": "radial-gradient(ellipse 70% 45% at 70% 0%, rgb(0 0 0 / 0.05), transparent 55%)"
+    }
+  },
+  "rows": [
+    {
+      "id": "s1",
+      "label": "Rij 1 — hero",
+      "tabLabel": "Rij 1",
+      "labCopy": {
+        "titel": "Voorbeeld kop",
+        "sub": "Subkop op deze rij",
+        "body": "Tekstregel ter illustratie"
+      },
+      "rijTokens": {
+        "--rij-bg": "#1c1f26",
+        "--rij-eind": "#f5c542",
+        "--rij-inhoud": "#c8cdd6",
+        "--rij-beeld": "radial-gradient(ellipse 80% 50% at 20% 0%, rgb(255 255 255 / 0.06), transparent 55%)"
+      },
+      "foto": null,
+      "fotoOverlay": null,
+      "defaults": {
+        "edgeColor": "#f5c542",
+        "edgeLight": "#ffffff",
+        "edgeOpacity": 0.82,
+        "fillColor": "#fff8e6",
+        "fillOpacity": 0.22,
+        "glowColor": "#f5c542"
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Rij 2 — foto",
+      "tabLabel": "Rij 2",
+      "labCopy": {
+        "titel": "Tweede sectie",
+        "sub": "Subkop bij foto-rij",
+        "body": "Korte tekst in deze sectie"
+      },
+      "rijTokens": {
+        "--rij-bg": "#152238",
+        "--rij-eind": "#e8dcc8",
+        "--rij-inhoud": "#b8c4d6"
+      },
+      "foto": "multimedia/hero1.jpg",
+      "fotoOverlay": "rgb(21 34 56 / 0.38)",
+      "defaults": {
+        "edgeColor": "#e8dcc8",
+        "edgeLight": "#ffffff",
+        "edgeOpacity": 0.78,
+        "fillColor": "#ffffff",
+        "fillOpacity": 0.18,
+        "glowColor": "#e8dcc8"
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Rij 3 — licht warm",
+      "tabLabel": "Rij 3",
+      "labCopy": {
+        "titel": "Derde sectie",
+        "sub": "Subkop warm",
+        "body": "Afsluitende tekstregel"
+      },
+      "rijTokens": {
+        "--rij-bg": "#faf6f1",
+        "--rij-eind": "#8b3a2a",
+        "--rij-inhoud": "#4a3a32"
+      },
+      "foto": "multimedia/hero2.png",
+      "fotoOverlay": "rgb(250 246 241 / 0.28)",
+      "defaults": {
+        "edgeColor": "#2c1810",
+        "edgeLight": "#ffffff",
+        "edgeOpacity": 0.88,
+        "fillColor": "#3d2a22",
+        "fillOpacity": 0.28,
+        "glowColor": "#8b3a2a",
+        "mistW": 0.18,
+        "mistOpacity": 0.35
+      }
+    }
+  ]
+}

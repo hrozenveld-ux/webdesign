@@ -1,0 +1,77 @@
+/* Sierletter in shadow DOM — zelfde --g-* model als font-generator.css.
+ * Role-kleuren (Letter/Contour/…) worden als inline --g-0…5 gezet door paint. */
+
+.illustrator-font-role-preview__host {
+  --g-0: #edd9a0;
+  --g-1: #d4b45c;
+  --g-2: #c09a38;
+  --g-3: #9a7a28;
+  --g-4: #6e5620;
+  --g-5: #3d3014;
+}
+
+.illustrator-font-role-preview__sample.illustrator-font-role-preview__sample--sier {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.illustrator-font-role-preview__host .fontlab-sier {
+  --d: 1;
+  --stap: 0.011em;
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  line-height: 1.35;
+  filter: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.illustrator-font-role-preview__host .fontlab-sier--zilver {
+  --g-0: #dde2e8;
+  --g-1: #c2c8d0;
+  --g-2: #9aa3ae;
+  --g-3: #6d7582;
+  --g-4: #454c56;
+  --g-5: #22262c;
+}
+
+.illustrator-font-role-preview__host .fontlab-sier__diepte,
+.illustrator-font-role-preview__host .fontlab-sier__vlak {
+  display: block;
+}
+
+.illustrator-font-role-preview__host .fontlab-sier__diepte {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  transform: translateY(calc(var(--d) * var(--stap) * -4));
+  pointer-events: none;
+  user-select: none;
+  text-shadow:
+    0 calc(var(--d) * var(--stap) * 1) 0 var(--g-3),
+    0 calc(var(--d) * var(--stap) * 2) 0.2px var(--g-4),
+    0 calc(var(--d) * var(--stap) * 3) 0.35px var(--g-4),
+    0 calc(var(--d) * var(--stap) * 4) 0.45px var(--g-5),
+    0 calc(var(--d) * var(--stap) * 5) 0.55px var(--g-5),
+    0 calc(var(--d) * var(--stap) * 6) calc(var(--d) * 0.06em) rgb(0 0 0 / 0.55);
+}
+
+.illustrator-font-role-preview__host .fontlab-sier__vlak {
+  position: relative;
+  transform: translateY(calc(var(--d) * var(--stap) * -4));
+  background-image: linear-gradient(
+    180deg,
+    var(--g-0) 0%,
+    var(--g-1) 35%,
+    var(--g-2) 70%,
+    var(--g-3) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  opacity: 1;
+}

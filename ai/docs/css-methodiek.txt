@@ -1,0 +1,110 @@
+:root {
+  --sw: 100dvw;
+  --sh: 100dvh;
+  --ui-scale: 1;
+
+  --xw: calc(var(--sw) * 0.001);
+  --yh: calc(var(--sh) * 0.001);
+  --fh: calc(var(--sh) * 0.024 * var(--ui-scale));
+  --rd: calc(var(--sw) * 0.000);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+* {
+  box-sizing: inherit;
+  transition-property: all;
+  transition-duration: .6s;
+  transition-timing-function: ease;
+}
+
+#fullScreenContent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--sh);
+}
+
+.gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-flow: row wrap;
+  background-color: white;
+  padding: 0;
+}
+
+.gallery > div {
+  position: relative;
+  width:calc(var(--xw) * 22);
+  height: calc(var(--xw) * 13.75);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin: 5px;
+}
+
+.gallery div > img {
+  position: relative;
+  max-width: 100%;
+  min-width: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.fg-text {
+  text-align: center;
+  position: absolute;
+  font-size: calc(var(--fh) * 1);
+  letter-spacing: calc(var(--fh) * 0.025);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+}
+
+@media only screen and (max-width: 1080px) {
+@media only screen and (max-width: 700px)  {
+@media only screen and (max-width: 450px)  {
+
+
+Alle afmetingen worden omgerekend naar bovenstaande eenheden: --xw, --yh en --fh.
+Als ik aangeef dat een afmeting x% van iets anders is, dan betekent dat in css code: calc(var(--xw) * x * 10);
+
+
+Schermen opbouwen
+
+Schermen worden ingedeeld met grids volgens onderstaande conventies.
+
+
+Ik maak een bestand met de naam scherm_id.grid en daarin staan regels die de indeling definieren:
+
+1, 0, (0, 0), [3, 3], 'G01', 'gridshell', {1000, 1000}, {150, A, 100}, {0, 1000, 0}, #ffffff, #000000
+2, 1, (1, 1), [2, 1], 'G01R01K01', 'menubar',
+
+Deze komma gescheiden velden betekenen:
+
+1                   Grid id
+0                   Parent grid (0 is dus geen parent)
+(0, 0)              Parent cel coordinaten (rij, kolom). (0,0) is dus de buitenste grid-container
+[0, 0]              Aantal rijen, aantal kolommen in deze grid.
+id                  naam in het html bestand met logische nomenclatuur. Bijv. G1R1K1 of G02R02K01
+naam                Eventueel begrijpelijke naam om naar te verwijzen bij overleg met ai, zoals 'menubar'
+{}                  Totale breedte in --xw, Totale hoogte in --yh of --xw
+{}                  de hoogtes van de rijen waarvan het aantal is aangegeven tussen [ en ]. A = Automatisch
+{}                  de breedtes van de kolommen waarvan het aantal in aangegeven tussen [ en ]. A = Automatisch
+Achtergrondkleur    Indien aangegeven, Standaard is transparant.
+Voorgrondkleur      Indien aangegeven, Standaard is transparant.
+
+Alle grids hebben padding = 0 en margin = 0 en randdikte var(--rd). Hierdoor kan ik het grid af en toe even zichtbaar maken.
+
+
+Ik maak ook een bestand met de naam scherm_id.div en daarin staan regels die de div's op dat scherm definieren:
+Hierbij spelen de grid id's een rol natuurlijk.
+
+G02R02K01D01         Id voor een div in een grid-cel. Binnen een grid-cel kunnen dus meerdere div's geplaatst worden.
+
+
+

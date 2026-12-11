@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>goud</title>
+  <style>
+    @font-face {
+      font-family: 'Anoxic Light';
+      src: url('fonts/Anoxic-Light.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Ibiza Crystal';
+      src: url('fonts/Ibiza Crystal Personal Use.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --sw: 100dvw;
+      --sh: 100dvh;
+      --xw: calc(var(--sw) * 0.001);
+      --yh: calc(var(--sh) * 0.001);
+      --ui-scale: 1;
+      --btn-h-factor: 1;
+      --fh: calc(var(--sh) * 0.024 * var(--ui-scale));
+      --control-h: calc(var(--fh) * 2.75 * var(--btn-h-factor));
+
+      --werk-w: var(--sw);
+      --col-half: calc(var(--werk-w) / 2);
+      --plate-w: var(--col-half);
+      --plate-h: calc(var(--plate-w) * 941 / 1672);
+      --title-w: calc(var(--plate-w) * 0.8);
+      --title-h: calc(var(--plate-h) * 0.3);
+      --row-h: calc(var(--plate-h) / 2);
+
+      /* Titeltekst — aantal tekens handmatig (Tiltel = 6) */
+      --title-chars: 6;
+      /* Gemiddelde tekenbreedte in --xw-eenheden (Ibiza Crystal afstemmen) */
+      --title-glyph-xw: 11;
+      /* Extra ruimte tussen letters in --xw; minder tekens → meer spacing */
+      --title-ls-xw: calc(72 / var(--title-chars));
+
+      --title-fs: min(
+        calc(var(--title-h) * 0.88),
+        calc(var(--fh) * (var(--title-w) / (var(--title-chars) * var(--xw) * var(--title-glyph-xw))))
+      );
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: calc(var(--xw) * 0);
+      padding: calc(var(--xw) * 0);
+    }
+
+    body {
+      width: var(--werk-w);
+      min-height: var(--sh);
+      display: grid;
+      grid-template-columns: var(--col-half) var(--col-half);
+    }
+
+    body > * {
+      min-width: calc(var(--xw) * 0);
+      min-height: calc(var(--xw) * 0);
+    }
+
+    .goldplate {
+      position: relative;
+      width: var(--plate-w);
+      height: var(--plate-h);
+      background-image: url('fonts/gold.png');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .goldplate__grid {
+      position: absolute;
+      inset: calc(var(--xw) * 0);
+      width: var(--plate-w);
+      height: var(--plate-h);
+      display: grid;
+      grid-template-rows: var(--row-h) var(--row-h);
+      border: 1px solid red;
+      pointer-events: none;
+    }
+
+    .goldplate__row {
+      border-bottom: 1px solid red;
+      min-height: calc(var(--xw) * 0);
+    }
+
+    .goldplate__row:last-child {
+      border-bottom: calc(var(--xw) * 0) solid transparent;
+    }
+
+    .platetitle,
+    .platetext {
+      width: var(--plate-w);
+      height: var(--row-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .platetitle {
+      font-family: 'Ibiza Crystal', serif;
+    }
+
+    .platetitle__line {
+      width: var(--title-w);
+      height: var(--title-h);
+      display: block;
+      white-space: nowrap;
+      line-height: var(--title-h);
+      font-family: inherit;
+      text-align: center;
+      font-size: var(--title-fs);
+      letter-spacing: calc(var(--xw) * var(--title-ls-xw));
+    }
+
+    .platetext {
+      font-family: 'Anoxic Light', sans-serif;
+      font-size: calc(var(--fh) * 1);
+    }
+  </style>
+</head>
+<body>
+  <div class="goldplate">
+    <div class="goldplate__grid" aria-hidden="true">
+      <div class="goldplate__row">
+        <div class="platetitle"><span class="platetitle__line">Tiltel</span></div>
+      </div>
+      <div class="goldplate__row">
+        <div class="platetext">Toevoeging</div>
+      </div>
+    </div>
+  </div>
+  <div></div>
+</body>
+</html>

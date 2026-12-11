@@ -1,0 +1,6 @@
+<Files "config.php">
+  Require all denied
+</Files>
+<FilesMatch "\.sqlite$">
+  Require all denied
+</FilesMatch>

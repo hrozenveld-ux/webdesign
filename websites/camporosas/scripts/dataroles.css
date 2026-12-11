@@ -1,0 +1,39 @@
+/* dataroles.css — gedeelde opmaak per data-role (illustrator schrijft de @role-blokken).
+ * Handwerk mag; de illustrator herkent het aan de #hash en vraagt dan samenvoegen/overschrijven.
+ * Gemigreerd uit inline styles van index.php op 2026-12-11. */
+
+/* lettertypen (niet aan één rolblok gekoppeld) */
+@font-face{font-family:"LabAndika";src:url("../multimedia/fonts/Andika-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
+
+/* @role ptxt #0d284db9 */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita NL semi square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-role="ptxt" i] {
+  -webkit-text-fill-color: rgb(240, 232, 224);
+  opacity: 1;
+  font-synthesis: none;
+  font-family: LabAnitanlsemisquare;
+  font-size: calc(var(--fh) * 0.815);
+  font-weight: 400;
+  font-style: normal;
+  color: rgb(240, 232, 224);
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+/* @role-end ptxt */
+
+/* @role mtxt #dd6ccb0c */
+@font-face{font-family:"LabCarlitobold";src:url("../multimedia/fonts/Carlito-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;}
+:root [data-role="mtxt" i] {
+  -webkit-text-fill-color: rgb(129, 117, 109);
+  opacity: 1;
+  font-synthesis: none;
+  font-family: LabCarlitobold;
+  font-size: calc(var(--fh) * 1.926);
+  font-weight: 700;
+  font-style: normal;
+  color: rgb(129, 117, 109);
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+/* @role-end mtxt */
+

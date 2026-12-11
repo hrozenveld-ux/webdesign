@@ -1,0 +1,527 @@
+/* Fontrol-voorbeeld rechts + fallback typografie (site CSS overschrijft in shadow) */
+
+.illustrator-font-role-props__build {
+  margin: 0 0 calc(var(--xw) * 4);
+  font-size: calc(var(--fh) * 0.55);
+  opacity: 0.55;
+  letter-spacing: 0.04em;
+}
+
+.illustrator-font-role-preview {
+  flex: 0 0 auto;
+  min-height: calc(var(--xw) * 48);
+  padding: calc(var(--xw) * 8);
+  border: var(--rd) solid var(--lijn);
+  background: #fff;
+  box-sizing: border-box;
+  contain: layout style;
+  isolation: isolate;
+}
+
+.illustrator-font-role-preview[hidden] {
+  display: none !important;
+}
+
+.illustrator-font-role-preview__host {
+  display: block;
+  min-height: calc(var(--xw) * 32);
+}
+
+.illustrator-font-role-preview__sample {
+  margin: 0;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Standaard kop|sub|txt — custom roles uit site-stylesheets */
+.illustrator-font-role-preview__sample[data-role="kop"] {
+  font-size: calc(var(--fh, 16px) * 1.45);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.illustrator-font-role-preview__sample[data-role="sub"],
+.illustrator-font-role-preview__sample[data-role="subkop"] {
+  font-size: calc(var(--fh, 16px) * 1.12);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.illustrator-font-role-preview__host .fontlab-glyph,
+.illustrator-font-role-preview__host .fontlab-crystal__svg {
+  font-size: calc(var(--xw) * var(--lab-fh, 26));
+}
+
+.illustrator-font-role-preview__host .fontlab-sier {
+  font-size: calc(var(--fontlab-xw, var(--xw)) * var(--lab-fh, 30));
+}
+
+.illustrator-font-role-preview__sample--sier[data-role="txt"],
+.illustrator-font-role-preview__sample--sier[data-role="kop"],
+.illustrator-font-role-preview__sample--sier[data-role="sub"],
+.illustrator-font-role-preview__sample--sier[data-role="subkop"] {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+.illustrator-font-role-preview__sample[data-role="txt"]:not(.illustrator-font-role-preview__sample--sier) {
+  font-size: var(--fh, 16px);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.illustrator-font-role-preview__sample--plain {
+  color: #000;
+  font-family: inherit;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  -webkit-text-fill-color: currentColor;
+}
+
+.illustrator-meta__rij--font-role-tekst {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 4);
+  width: 100%;
+}
+
+#font-role-tekst {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: calc(var(--xw) * 4) calc(var(--xw) * 6);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr, 4px) * 0.35);
+  color: var(--tekst, #1a1a1a);
+  background: #fff;
+}
+
+.illustrator-font-role-tekst__label {
+  font-size: calc(var(--fh) * 0.8);
+  color: var(--tekst-zacht, #64748b);
+}
+
+#font-role-tekst:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.illustrator-font-role-props.illustrator-preview-props {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: calc(var(--xw) * 4);
+  border: var(--rd) solid var(--lijn);
+  background: #fff;
+  box-sizing: border-box;
+  gap: calc(var(--xw) * 4);
+}
+
+.illustrator-font-role-props[hidden] {
+  display: none !important;
+}
+
+#illustrator-font-role-props .illustrator-font-role-picks,
+#illustrator-font-role-props .illustrator-font-role-props__picks {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: calc(var(--xw) * 3);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.illustrator-font-role-picks > .illustrator-font-role-props__pick-rij,
+.illustrator-font-role-props__picks > .illustrator-font-role-props__pick-rij {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 2);
+  min-width: 0;
+  max-width: none;
+}
+
+.illustrator-font-role-props__pick-rij select {
+  width: 100%;
+  font: inherit;
+  padding: calc(var(--xw) * 4) calc(var(--xw) * 6);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr, 4px) * 0.35);
+  box-sizing: border-box;
+  color: var(--tekst, #1a1a1a);
+  background: #fff;
+}
+
+.illustrator-font-role-props__sliders {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: calc(var(--xw) * 3);
+  overflow: hidden;
+}
+
+.illustrator-font-role-props__color-host {
+  order: 0;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.illustrator-font-role-props__font-sliders {
+  order: 1;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: calc(var(--xw) * 2);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.illustrator-font-role-props__font-slider {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 2);
+}
+
+.illustrator-font-role-props__effect-sliders {
+  order: 2;
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--xw) * 84), 1fr));
+  gap: calc(var(--xw) * 3);
+  align-content: start;
+  overflow: hidden;
+}
+
+.illustrator-font-role-props .illustrator-preview-props__label {
+  font-size: calc(var(--fh) * 0.68);
+  line-height: 1.15;
+}
+
+.illustrator-font-role-props .illustrator-preview-props__rij {
+  gap: calc(var(--xw) * 2);
+}
+
+.illustrator-font-role-props .illustrator-preview-props__kleur {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--xw) * 2);
+  width: 100%;
+  min-width: 0;
+}
+
+.illustrator-font-role-props .illustrator-preview-props__rij input[type="color"] {
+  width: calc(var(--xw) * 26);
+  height: calc(var(--xw) * 22);
+  min-height: calc(var(--xw) * 22);
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr, 4px) * 0.35);
+  box-sizing: border-box;
+  background: #fff;
+  cursor: pointer;
+}
+
+.illustrator-font-role-props .illustrator-preview-props__hex {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+  max-width: calc(var(--xw) * 56);
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, monospace;
+  font-size: calc(var(--fh) * 0.72);
+  line-height: 1.2;
+  padding: calc(var(--xw) * 2) calc(var(--xw) * 3);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr, 4px) * 0.35);
+  box-sizing: border-box;
+  color: var(--tekst, #1a1a1a);
+  background: #fff;
+}
+
+.illustrator-font-role-props .illustrator-preview-props__rij input[type="range"] {
+  height: calc(var(--xw) * 14);
+}
+
+.illustrator-font-role-props__number,
+.illustrator-font-role-props__select {
+  width: 100%;
+  font: inherit;
+  padding: calc(var(--xw) * 3) calc(var(--xw) * 5);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr, 4px) * 0.35);
+  box-sizing: border-box;
+  color: var(--tekst, #1a1a1a);
+  background: #fff;
+}
+
+.illustrator-font-role-props__colors {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 2);
+  width: 100%;
+  min-width: 0;
+}
+
+.illustrator-font-role-props__color-sectie {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+  width: 100%;
+}
+
+.illustrator-font-role-props__color-legend {
+  font-size: calc(var(--fh) * 0.72);
+  font-weight: 600;
+  padding: 0 0 calc(var(--xw) * 2);
+  color: var(--tekst, #1a1a1a);
+}
+
+.illustrator-font-role-props__color-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: calc(var(--xw) * 2);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.illustrator-font-role-props__color-grid > .illustrator-font-role-props__color-rij,
+.illustrator-font-role-props__color-grid > .illustrator-preview-props__rij {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 2);
+}
+
+.illustrator-font-role-props__color-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--xw) * 2) calc(var(--xw) * 4);
+  width: 100%;
+}
+
+.illustrator-font-role-props__opacity {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.illustrator-font-role-props__opacity-sectie {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.illustrator-font-role-props__opacity-legend {
+  font-size: calc(var(--fh) * 0.72);
+  font-weight: 600;
+  padding: calc(var(--xw) * 2) 0;
+  color: var(--tekst, #1a1a1a);
+}
+
+.illustrator-font-role-props__opacity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--xw) * 64), 1fr));
+  gap: calc(var(--xw) * 3) calc(var(--xw) * 2);
+  align-items: end;
+  width: 100%;
+}
+
+.illustrator-font-role-props__opacity-rij {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.illustrator-font-role-props__color-rij .illustrator-preview-props__kleur {
+  flex-wrap: nowrap;
+}
+
+.illustrator-font-role-props__color-toggle {
+  font-size: calc(var(--fh) * 0.65);
+  min-width: 0;
+}
+
+/* Legacy class — niet meer gebruiken om controls te vergrendelen. */
+.illustrator-font-role-props__alleen-effect {
+  opacity: 1;
+}
+.illustrator-font-role-props__colors input {
+  pointer-events: auto;
+}
+
+/* Fontgewicht: vaste baan zonder vulling — de slider zelf mag bij een hoger gewicht
+   niet dikker/donkerder ogen; alleen de letters in het voorbeeld veranderen. */
+#illustrator-font-role-fontgewicht {
+  -webkit-appearance: none;
+  appearance: none;
+  height: calc(var(--xw) * 14);
+  background: transparent;
+}
+
+#illustrator-font-role-fontgewicht::-webkit-slider-runnable-track {
+  height: calc(var(--xw) * 3);
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+#illustrator-font-role-fontgewicht::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: calc(var(--xw) * 12);
+  height: calc(var(--xw) * 12);
+  margin-top: calc(var(--xw) * -4.5);
+  border: 0;
+  border-radius: 50%;
+  background: #334155;
+}
+
+#illustrator-font-role-fontgewicht::-moz-range-track,
+#illustrator-font-role-fontgewicht::-moz-range-progress {
+  height: calc(var(--xw) * 3);
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+#illustrator-font-role-fontgewicht::-moz-range-thumb {
+  width: calc(var(--xw) * 12);
+  height: calc(var(--xw) * 12);
+  border: 0;
+  border-radius: 50%;
+  background: #334155;
+}
+
+.illustrator-font-role-props__actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: calc(var(--xw) * 3);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-top: calc(var(--xw) * 2);
+}
+
+.illustrator-font-role-props__actions .illustrator-font-role-props__actie {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: calc(var(--fh) * 0.72);
+  padding: calc(var(--xw) * 3) calc(var(--xw) * 4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.illustrator-font-role-code-modal[hidden] {
+  display: none !important;
+}
+
+.illustrator-font-role-code-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--xw) * 8);
+  box-sizing: border-box;
+}
+
+.illustrator-font-role-code-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: rgb(15 23 42 / 0.45);
+  cursor: pointer;
+}
+
+.illustrator-font-role-code-modal__venster {
+  position: relative;
+  z-index: 1;
+  width: min(96vw, calc(var(--xw) * 520));
+  max-height: min(80vh, calc(var(--xw) * 400));
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 4);
+  padding: calc(var(--xw) * 6);
+  border: var(--rd) solid var(--lijn);
+  border-radius: calc(var(--hr, 4px) * 0.5);
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.illustrator-font-role-code-modal__kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--xw) * 4);
+  font-size: calc(var(--fh) * 0.85);
+  font-weight: 600;
+}
+
+.illustrator-font-role-code-modal__sluit {
+  border: none;
+  background: transparent;
+  font-size: calc(var(--fh) * 1.2);
+  line-height: 1;
+  cursor: pointer;
+  color: var(--tekst-zacht, #64748b);
+}
+
+.illustrator-font-role-code-modal__export {
+  flex: 1 1 auto;
+  min-height: calc(var(--xw) * 120);
+  width: 100%;
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, monospace;
+  font-size: calc(var(--fh) * 0.72);
+  line-height: 1.35;
+  padding: calc(var(--xw) * 4);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr, 4px) * 0.35);
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.illustrator-font-role-code-modal__acties {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: calc(var(--xw) * 3);
+}
+/* Conflictkeuze dataroles.css (hergebruikt de code-modal) */
+.illustrator-font-role-conflict__tekst {
+  margin: 0;
+  font-size: calc(var(--fh) * 0.75);
+  line-height: 1.45;
+}
