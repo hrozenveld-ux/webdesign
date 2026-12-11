@@ -65,7 +65,7 @@ Anita NL semi square.ttf
 # Submappen (audit 11-12-2026, details in ai/docs/FONT-POOL.md §6)
 ## Groen: SIL OFL 1.1, mag op het web en voor commercieel gebruik
 aleo/                        Aleo — Alessio Laiso. OFL 1.1, RFN "Aleo".
-coelacanth/                  Coelacanth — Ben Whitmore. OFL 1.1 (name-tabel), RFN "Coelacanth". LET OP: OFL.txt ontbreekt in de map.
+coelacanth/                  Coelacanth — Ben Whitmore. OFL 1.1, RFN "Coelacanth" (OFL.txt overgenomen uit de name-tabel).
 ColeoStudioMS33558-1.001/    Coleo Studio MS33558 — Coleo Studio. OFL 1.1.
 CrimsonPro_Complete/         Crimson Pro — Jacques Le Bailly. OFL 1.1.
 Cubellan_v_0_7/              Cubellan — Jyrki Ihalainen. OFL 1.1, RFN "Cubellan" (bèta).
@@ -82,8 +82,8 @@ RedHatDisplay_Complete/      Red Hat Display — Red Hat. OFL 1.1.
 square-grotesk/              Squarion — Cristiano Sobral (afgeleid van Exo). OFL 1.1.
 
 ## Oranje: waarschijnlijk OFL, bewijs onvolledig
-draughtsman-a/               Draughtsman A — N. Edward Matavka. OFL-tekst in de name-tabel, maar het copyrightveld zegt
-                             "All rights reserved" en er is geen licentiebestand. Bevat ook gost-standard.pdf (geen font).
+draughtsman-a/               Draughtsman A — N. Edward Matavka. VERWIJDERD 11-12-2026: alleen een FontForge-OFL-sjabloon met
+                             plaatshouder, copyrightveld "All rights reserved", geen licentie van de maker. Git: commit 532e482.
 
 ## Rood voor de backbone: ITF Free Font License 2.0 (Fontshare)
 Boxing_Complete/ ClashDisplay_Complete/ Rowan_Complete/ Synonym_Complete/ Tanker_Complete/ Zina_Complete/ Zodiak_Complete/

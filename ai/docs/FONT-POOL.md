@@ -125,7 +125,7 @@ Gecontroleerd: het licentiebestand in elke submap plus de name-tabel (copyright,
 | Map | Font | Bewijs |
 |---|---|---|
 | `aleo/` | Aleo (Alessio Laiso) | `SIL Open Font License.txt` + name-tabel OFL 1.1, RFN "Aleo" |
-| `coelacanth/` | Coelacanth (Ben Whitmore) | Name-tabel: OFL 1.1, RFN "Coelacanth". **Er ligt geen OFL.txt in de map. Die moet erbij** (OFL eist dat de licentietekst meegaat). |
+| `coelacanth/` | Coelacanth (Ben Whitmore) | Name-tabel: OFL 1.1, RFN "Coelacanth". `OFL.txt` toegevoegd op 11-12-2026, letterlijk overgenomen uit de name-tabel van de maker. |
 | `ColeoStudioMS33558-1.001/` | Coleo Studio MS33558 (Coleo Studio, 2026) | `OFL.txt` + name-tabel OFL 1.1 |
 | `CrimsonPro_Complete/` | Crimson Pro | `License/OFL.txt` + name-tabel |
 | `Cubellan_v_0_7/` | Cubellan (Jyrki Ihalainen) | `Cubellan_License_SIL_OFL.txt`, RFN "Cubellan". Bèta 0.7, beperkte tekenset. |
@@ -145,9 +145,11 @@ Let op bij een OFL-font met een Reserved Font Name (RFN): een ingekorte of omgez
 
 ### 6.2 Oranje: waarschijnlijk vrij, maar het bewijs is rommelig
 
+> 11-12-2026: Draughtsman A is verwijderd uit de backbone, omdat de licentie niet sluitend te bewijzen was (besluit Hendrik). Terug te halen uit git (commit 532e482).
+
 | Map | Wat bekend is | Advies |
 |---|---|---|
-| `draughtsman-a/` | De name-tabel bevat een OFL 1.1-tekst ("Copyright (c) 2015, nemat, RFN Draughtsman A"), maar het copyrightveld zegt "Copr. 2019, N. Edward Matavka. All rights reserved." Er ligt geen licentiebestand in de map. Het font staat op fontlibrary.org, dat alleen vrije licenties toelaat. | Waarschijnlijk OFL. Voor een strikt schone backbone: eerst een OFL-tekst van de maker zelf toevoegen. Daarnaast staan `gost-standard.pdf` (geen font, onbekende rechten) en `__MACOSX/` in de map; die horen hier niet. |
+| `draughtsman-a/` | De name-tabel bevat een OFL 1.1-tekst ("Copyright (c) 2015, nemat, RFN Draughtsman A"), maar het copyrightveld zegt "Copr. 2019, N. Edward Matavka. All rights reserved." Er ligt geen licentiebestand in de map. Het font staat op fontlibrary.org, dat alleen vrije licenties toelaat. | De OFL-tekst in het font is het standaardsjabloon van FontForge met de plaatshouder "nemat (<URL\|email>)". Online (fontlibrary.org, luc.devroye.org) is geen licentie van de maker zelf te vinden. Daarnaast staan `gost-standard.pdf` (geen font, onbekende rechten) en `__MACOSX/` in de map; die horen hier niet. |
 
 ### 6.3 Rood voor de backbone: ITF Free Font License (FFL 2.0, 17-08-2026)
 
