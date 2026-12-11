@@ -61,3 +61,35 @@ Anita NL semi square.ttf
     Licentie: CC BY-SA 4.0 (verplicht, ShareAlike): het aangepaste font valt onder dezelfde licentie;
     naamsvermelding van Gustavo Paz L. blijft verplicht, met de vermelding dat het font is aangepast.
     Het origineel (Anita semi square.ttf) blijft ongewijzigd naast deze versie staan. Bouwscript: tools/eenmalig/anita-nl-bouw.py
+
+# Submappen (audit 11-12-2026, details in ai/docs/FONT-POOL.md §6)
+## Groen: SIL OFL 1.1, mag op het web en voor commercieel gebruik
+aleo/                        Aleo — Alessio Laiso. OFL 1.1, RFN "Aleo".
+coelacanth/                  Coelacanth — Ben Whitmore. OFL 1.1 (name-tabel), RFN "Coelacanth". LET OP: OFL.txt ontbreekt in de map.
+ColeoStudioMS33558-1.001/    Coleo Studio MS33558 — Coleo Studio. OFL 1.1.
+CrimsonPro_Complete/         Crimson Pro — Jacques Le Bailly. OFL 1.1.
+Cubellan_v_0_7/              Cubellan — Jyrki Ihalainen. OFL 1.1, RFN "Cubellan" (bèta).
+Epilogue_Complete/           Epilogue — Etcetera Type Co. OFL 1.1 (via Fontshare, maar NIET FFL).
+fira-code/                   Fira Code — The Fira Code Project Authors. OFL 1.1.
+JetBrainsMono_Complete/      JetBrains Mono — JetBrains. OFL 1.1.
+laverick/                    Laverick — Daniel Pimley. OFL 1.1, RFN "Laverick".
+Literata_Complete/           Literata — TypeTogether. OFL 1.1.
+Lora_Complete/               Lora — Cyreal. OFL 1.1, RFN "Lora".
+nordica-advanced/            Nordica Advanced — Robert Jablonski. OFL 1.1, RFN "Nordica Advanced".
+pinyon-script/               Pinyon Script — Sorkin Type Co. OFL 1.1, RFN "Pinyon Script".
+quattrocento/                Quattrocento — Pablo Impallari e.a. OFL 1.1, RFN "Quattrocento".
+RedHatDisplay_Complete/      Red Hat Display — Red Hat. OFL 1.1.
+square-grotesk/              Squarion — Cristiano Sobral (afgeleid van Exo). OFL 1.1.
+
+## Oranje: waarschijnlijk OFL, bewijs onvolledig
+draughtsman-a/               Draughtsman A — N. Edward Matavka. OFL-tekst in de name-tabel, maar het copyrightveld zegt
+                             "All rights reserved" en er is geen licentiebestand. Bevat ook gost-standard.pdf (geen font).
+
+## Rood voor de backbone: ITF Free Font License 2.0 (Fontshare)
+Boxing_Complete/ ClashDisplay_Complete/ Rowan_Complete/ Synonym_Complete/ Tanker_Complete/ Zina_Complete/ Zodiak_Complete/
+    Mag alleen op je EIGEN sites. Niet doorgeven aan derden of klanten, niet aanbieden als selecteerbaar font
+    in een editor, niet wijzigen (ook geen subset of woff2-omzetting). De klant moet het font zelf van fontshare.com halen.
+    VERWIJDERD 11-12-2026 (besluit Hendrik). Terug te halen uit git: commit 774a516.
+
+## Geen font
+Delta/                       Applicatiebundel (AI-code-editor dev.zed.Delta). VERWIJDERD 11-12-2026 (git: commit 774a516).
