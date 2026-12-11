@@ -350,8 +350,8 @@ Maak eventueel een afspraak en kom langs.</span>
               <!-- Vul vóór publicatie de [plaatshouders] in de href's in (zelfde gegevens als de footer). -->
               <p class="rij__actie rij__actie--rij">
                 <a class="campo-knop" href="mailto:[e-mailadres]"><span id="PR7-mail" class="tekst-div" data-role="knop">Mail ons</span></a>
-                <a class="campo-knop" href="tel:[telefoonnummer]"><span id="PR7-bel" class="tekst-div" data-role="knop">Bel ons</span></a>
-                <a class="campo-knop" href="https://wa.me/[nummer]" rel="noopener"><span id="PR7-whatsapp" class="tekst-div" data-role="knop">WhatsApp</span></a>
+                <a class="campo-knop" href="tel:+31624271431"><span id="PR7-bel" class="tekst-div" data-role="knop">Bel ons</span></a>
+                <a class="campo-knop" href="https://wa.me/31624271431" rel="noopener"><span id="PR7-whatsapp" class="tekst-div" data-role="knop">WhatsApp</span></a>
               </p>
               </div>
             </section>
@@ -364,8 +364,8 @@ Maak eventueel een afspraak en kom langs.</span>
             <div class="geen-footer__binnen">
               <div class="geen-footer__blok">
                 <p><span id="FT-naam" class="tekst-div" data-role="txt">Campo Rosas</span></p>
-                <p><span id="FT-adres" class="tekst-div" data-role="txt">[Straat en huisnummer], [postcode] [plaats]</span></p>
-                <p><span id="FT-contact" class="tekst-div" data-role="txt">[e-mailadres] · [telefoonnummer]</span></p>
+                <p><span id="FT-adres" class="tekst-div" data-role="txt">Industrieweg-West 4-B21, 9665 PX Oude Pekela</span></p>
+                <p><span id="FT-contact" class="tekst-div" data-role="txt">[e-mailadres] · 06 24 27 14 31</span></p>
               </div>
               <div class="geen-footer__blok">
                 <p><span id="FT-kvk" class="tekst-div" data-role="txt">KvK [nummer] · btw-id [nummer]</span></p>

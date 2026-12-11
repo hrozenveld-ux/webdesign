@@ -169,11 +169,11 @@
     },
     "FT-adres": {
         "role": "txt",
-        "text": "[Straat en huisnummer], [postcode] [plaats]"
+        "text": "Industrieweg-West 4-B21, 9665 PX Oude Pekela"
     },
     "FT-contact": {
         "role": "txt",
-        "text": "[e-mailadres] · [telefoonnummer]"
+        "text": "[e-mailadres] · 06 24 27 14 31"
     },
     "FT-kvk": {
         "role": "txt",
