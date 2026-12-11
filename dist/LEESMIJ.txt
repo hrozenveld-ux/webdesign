@@ -1,0 +1,18 @@
+Publicatiebuild (CodeShield)
+
+  input/<sitenaam>/   ← leesbare website (bron; niet in git)
+  output/<sitenaam>/  ← publicatieklare, beschermde versie (niet in git)
+
+Gebruik:
+  cp -r ../websites/camporosas input/
+  ./build.sh camporosas
+  (toevoegen --light voor alleen minify, zonder obfuscatie)
+
+Alleen de inhoud van output/<sitenaam>/ gaat online.
+
+Regels in publicatie.json:
+  - uitsluiten:  bestanden/mappen die NOOIT in output komen
+  - fonts:       alleen fonts met licentie(bestand) worden meegenomen
+  - verboden_in_js: build stopt als output deze bevat (eval, new Function → CSP)
+
+Per build komt er een publicatie-rapport.txt in output/<sitenaam>/.

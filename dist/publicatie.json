@@ -1,0 +1,38 @@
+{
+  "_uitleg": "Regels voor dist/build.mjs. Patronen zijn relatief aan de sitemap: * = binnen één map, ** = door mappen heen. Wat hier staat komt NOOIT in dist/output.",
+  "uitsluiten": [
+    "illustrator/**",
+    "tools/**",
+    ".historie/**",
+    "ai/**",
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/.DS_Store",
+    "**/*.zip",
+    "**/*.code-workspace",
+    "**/*.md",
+    "**/LEESMIJ.txt",
+    "clone.txt",
+    "notities.txt",
+    "Tekstbestand.txt",
+    "i18n/*.html",
+    "i18n/*.template.json",
+    "**/*sync*",
+    "**/dev-router*",
+    "**/i18n-export.php",
+    "**/i18n-text.js",
+    "**/i18n-text.css",
+    "**/examples-apply*",
+    "**/illustrator-*",
+    "**/naar-site-cli.php",
+    "**/multimedia-browse.php",
+    "**/config*.voorbeeld.php",
+    "**/fonts-zonder-weblicentie/**"
+  ],
+  "fonts": {
+    "_uitleg": "Een fontbestand gaat alleen mee als het in de LICENTIE.txt van zijn eigen map staat, of als zijn submap een licentiebestand heeft.",
+    "extensies": [".ttf", ".otf", ".woff", ".woff2", ".eot"],
+    "licentiebestanden": ["LICENTIE.txt", "OFL.txt", "LICENSE", "LICENSE.txt", "LICENSE.md", "OFL-1.1.txt"]
+  },
+  "verboden_in_js": ["eval(", "new Function", "Function(\"return this\")", "Function('return this')", "setTimeout(\"", "setInterval(\""]
+}
