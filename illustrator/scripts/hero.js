@@ -1,6 +1,6 @@
 /* ============================================================
  * module:    hero
- * doel:      podium-hero — wisselende achtergrondbeelden (crossfade)
+ * doel:      podium-hero — wisselende achtergrondbeelden (crossfade) + pauzeknop [data-hero-pauze]
  * exports:   initPodiumHero
  * gebruikt:  kern/dom.js
  * INDEX
@@ -44,6 +44,14 @@ export function initPodiumHero(root = document) {
 
     el.prepend(laagB, laagA);
 
+    const paneel = el.querySelector("[data-hero-paneel]");
+    const zetPaneel = (i) => {
+      if (!(paneel instanceof HTMLElement)) return;
+      paneel.classList.remove("hero-paneel--0", "hero-paneel--1", "hero-paneel--2");
+      paneel.classList.add(`hero-paneel--${i % 3}`);
+    };
+    zetPaneel(0);
+
     if (beelden.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       ACTIEF.set(el, () => {});
       continue;
@@ -60,6 +68,7 @@ export function initPodiumHero(root = document) {
 
     const stap = () => {
       idx = (idx + 1) % beelden.length;
+      zetPaneel(idx);
       onder.style.backgroundImage = `url('${beelden[idx].replace(/'/g, "%27")}')`;
       onder.style.backgroundSize = "cover";
       onder.style.backgroundPosition = "center";
@@ -74,7 +83,36 @@ export function initPodiumHero(root = document) {
     };
 
     const wisselMs = leesMs("--hero-wissel-ms", 4000);
-    const id = window.setInterval(stap, wisselMs);
-    ACTIEF.set(el, () => window.clearInterval(id));
+    /** @type {number | undefined} */
+    let id = window.setInterval(stap, wisselMs);
+    const stopWissel = () => {
+      window.clearInterval(id);
+      id = undefined;
+    };
+    ACTIEF.set(el, stopWissel);
+
+    // Pauzeknop (WCAG 2.2.2): wissel stoppen en hervatten. De zichtbare tekst wisselt
+    // ("Beelden pauzeren" ↔ "Beelden afspelen"), net als de voorleesknop: geen aria-pressed.
+    const knop = el.querySelector("[data-hero-pauze]");
+    if (knop instanceof HTMLButtonElement) {
+      const zetKnop = (pauze) => {
+        knop.toggleAttribute("data-pauze", pauze);
+        for (const s of knop.querySelectorAll("[data-hero-pauze-als]")) {
+          if (s instanceof HTMLElement) s.hidden = s.dataset.heroPauzeAls !== (pauze ? "pauze" : "loopt");
+        }
+      };
+      zetKnop(false);
+      knop.hidden = false;
+      knop.addEventListener("click", () => {
+        if (id === undefined) {
+          stap();
+          id = window.setInterval(stap, wisselMs);
+          zetKnop(false);
+        } else {
+          stopWissel();
+          zetKnop(true);
+        }
+      });
+    }
   }
 }

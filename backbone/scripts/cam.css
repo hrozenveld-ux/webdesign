@@ -79,6 +79,16 @@
   min-height: 100%;
 }
 
+/* De kop-sectie ligt over de hero heen: kliks gaan erdoor, behalve op het menu en bedieningselementen.
+   Anders bereiken de voorleesknop (tik op een hero-tekst) en de pauzeknop de hero niet. */
+.podium__vulling:has(> .geen-leeg[data-podium-hero]):has(> .sectie--hero-kop) > .sectie--hero-kop {
+  pointer-events: none;
+}
+
+.podium__vulling:has(> .geen-leeg[data-podium-hero]):has(> .sectie--hero-kop) > .sectie--hero-kop :is(.logobalk, .navbalk, a, button, input, select, textarea, label, summary, [tabindex]) {
+  pointer-events: auto;
+}
+
 .podium__vulling > .sectie:not(.sectie--hero-kop) {
   position: relative;
   z-index: 1;

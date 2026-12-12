@@ -16,13 +16,14 @@
 <!-- @examples-cat-end -->
         <!-- @examples-css-start -->
     <link rel="stylesheet" href="scripts/standaard.css?v=1797030000" />
-    <link rel="stylesheet" href="scripts/cam.css?v=1796454166" />
+    <link rel="stylesheet" href="scripts/cam.css?v=1797040000" />
     <link rel="stylesheet" href="scripts/cam-demo.css?v=1796454166" />
     <link rel="stylesheet" href="scripts/cat-config.kristal.css?v=1796454166" />
     <link rel="stylesheet" href="scripts/cat.css?v=1796450627" />
     <link rel="stylesheet" href="scripts/cat-prisma.css?v=1796450627" />
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1796450627" />
-    <link rel="stylesheet" href="scripts/campo-hero.css?v=9" />
+    <link rel="stylesheet" href="scripts/campo-hero.css?v=11" />
+    <link rel="stylesheet" href="scripts/voorlees.css?v=1" />
     <link rel="stylesheet" href="scripts/cat-text.css?v=1" />
 <!-- @examples-css-end -->
   </head>
@@ -34,6 +35,12 @@
       <div class="podium__midden">
         <div></div>
         <main class="podium__vulling">
+          <!-- Voorleesknop (scripts/voorlees.js): eerst tikken, dan leest elke tekst zichzelf voor. -->
+          <button type="button" class="voorlees-knop" data-voorlees-knop>
+            <span class="voorlees-knop__icoon" aria-hidden="true">🔊</span>
+            <span id="VL-welkom" data-voorlees-als="uit">Welkom, klik op een tekst om deze te beluisteren</span>
+            <span id="VL-uit" data-voorlees-als="aan" hidden>Voorlezen staat aan. Klik hier om te stoppen</span>
+          </button>
 
             
 
@@ -80,6 +87,13 @@
 (meerdere regels mogelijk)</span>
               </p>
             </div>
+            <!-- Pauzeknop (scripts/hero.js, WCAG 2.2.2): alleen zichtbaar als de beelden wisselen. -->
+            <button type="button" class="hero-pauze" data-hero-pauze hidden>
+              <span class="hero-pauze__icoon" data-hero-pauze-als="loopt" aria-hidden="true">⏸</span>
+              <span class="hero-pauze__icoon" data-hero-pauze-als="pauze" aria-hidden="true" hidden>▶</span>
+              <span id="PR1-pauze" data-hero-pauze-als="loopt">Beelden pauzeren</span>
+              <span id="PR1-verder" data-hero-pauze-als="pauze" hidden>Beelden afspelen</span>
+            </button>
           </div>
 
             <section class="sectie" id="s3">
@@ -120,5 +134,6 @@
       <div></div>
     </div>
     <script type="module" src="scripts/app.js?v=1796622335"></script>
+    <script type="module" src="scripts/voorlees.js?v=1"></script>
   </body>
 </html>
