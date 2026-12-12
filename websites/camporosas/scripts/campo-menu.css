@@ -51,7 +51,8 @@ body,
 }
 
 .menubalk--campo .menubalk__logo img {
-  filter: brightness(0.7);
+  /* contrast embleem op #f0e8e0: 4,7:1 (was 3,7:1 bij 0.7) */
+  filter: brightness(0.6);
 }
 
 .menubalk--campo .menubalk__naam.menubalk__beeld {
@@ -59,7 +60,8 @@ body,
 }
 
 .menubalk--campo .menubalk__naam img {
-  filter: none;
+  /* fuchsia #f80078 → ±#c60060: 4,8:1 op #f0e8e0 (was 3,3:1) */
+  filter: brightness(0.8);
   height: calc(var(--menubalk-h) * 0.82 * 1.25 * 0.6 * 0.6 * 1.25);
   max-height: none;
   width: auto;
