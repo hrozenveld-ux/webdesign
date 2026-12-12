@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="scripts/standaard.css?v=1797030000">
     <link rel="stylesheet" href="scripts/cam.css?v=1796281860">
     <link rel="stylesheet" href="scripts/campo-menu.css?v=1797010000">
-    <link rel="stylesheet" href="scripts/campo-hero.css?v=1797010100">
+    <link rel="stylesheet" href="scripts/campo-hero.css?v=1797010200">
     <link rel="stylesheet" href="scripts/campo-pr2.css?v=7">
     <link rel="stylesheet" href="scripts/cat-text.css?v=1">
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
@@ -208,6 +208,13 @@ Bekijk onze collecties en de abonnementen.
 Maak eventueel een afspraak en kom langs.</span>
               </p>
             </div>
+            <!-- Pauzeknop (scripts/hero.js, WCAG 2.2.2): alleen zichtbaar als de beelden wisselen. -->
+            <button type="button" class="hero-pauze" data-hero-pauze hidden>
+              <span class="hero-pauze__icoon" data-hero-pauze-als="loopt" aria-hidden="true">⏸</span>
+              <span class="hero-pauze__icoon" data-hero-pauze-als="pauze" aria-hidden="true" hidden>▶</span>
+              <span id="PR1-pauze" data-hero-pauze-als="loopt">Beelden pauzeren</span>
+              <span id="PR1-verder" data-hero-pauze-als="pauze" hidden>Beelden afspelen</span>
+            </button>
           </div>
 
 <div id="PR2" class="geen-gecentreerd pr2" style="width: calc(var(--xw) * 900); max-width: 100%; margin-inline: auto; align-self: center; --rij-h-mil: 400; height: calc(var(--xw) * 400); min-height: calc(var(--xw) * 400);">

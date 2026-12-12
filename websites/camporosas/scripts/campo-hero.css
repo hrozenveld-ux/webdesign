@@ -23,8 +23,11 @@
 }
 
 .hero-paneel__glas {
-  display: none;
+  display: block;
   margin: 0;
+  /* Het paneel zelf laat kliks door (pointer-events: none), de glasblokken niet:
+     anders vindt de voorleesknop (voorlees.js) hier geen tekst. */
+  pointer-events: auto;
   box-sizing: border-box;
   /* 100% van het paneel (dat zelf max-content is): elk blok even breed als de breedste tekst */
   width: 100%;
@@ -45,14 +48,22 @@
 
 /* Tagline staat op alle drie de hero-posities (bedoeld).
    Extra tekstblokken komen eronder in een eigen glasblok: hero2 = links-1, hero3 = rechts-1.
-   Blokken zijn width:100% van het paneel → automatisch even breed als de breedste tekst. */
-.hero-paneel__tagline {
-  display: block;
-}
-
-.hero-paneel--1 > [data-hero-blok="1"],
-.hero-paneel--2 > [data-hero-blok="2"] {
-  display: block;
+   Blokken zijn width:100% van het paneel → automatisch even breed als de breedste tekst.
+   Een blok dat niet aan de beurt is, is alleen VISUEEL weg: schermlezers lezen altijd
+   tagline + beide blokken in vaste volgorde (geen display:none, dat haalt het uit de
+   toegankelijkheidsboom). */
+.hero-paneel:not(.hero-paneel--1) > [data-hero-blok="1"],
+.hero-paneel:not(.hero-paneel--2) > [data-hero-blok="2"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .hero-paneel__extra .tekst-div {
@@ -95,4 +106,39 @@
   .hero-paneel__tagline {
     white-space: nowrap;
   }
+}
+
+/* Pauzeknop voor de wisselende beelden (hero.js, WCAG 2.2.2). Schaal: --fh-methodiek. */
+.hero-pauze {
+  position: absolute;
+  z-index: 6;
+  right: calc(var(--fh) * 0.8);
+  bottom: calc(var(--fh) * 0.8);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--fh) * 0.35);
+  padding: calc(var(--fh) * 0.35) calc(var(--fh) * 0.7);
+  font: inherit;
+  font-family: "Andika", "Carlito", "Segoe UI", sans-serif;
+  font-size: calc(var(--fh) * 0.75);
+  line-height: 1.25;
+  color: #f0e8e0;
+  background: rgb(18 12 16 / 0.72);
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.35);
+  border-radius: calc(var(--fh) * 1.2);
+  cursor: pointer;
+}
+
+.hero-pauze[hidden] {
+  display: none;
+}
+
+.hero-pauze:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #f0e8e0;
+  outline-offset: calc(var(--fh) * 0.12);
+}
+
+.hero-pauze__icoon {
+  font-size: calc(var(--fh) * 0.95);
+  line-height: 1;
 }
