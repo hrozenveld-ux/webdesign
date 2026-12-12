@@ -15,9 +15,32 @@ body,
   background: #f0e8e0;
 }
 
+/* --menubalk-h staat op de gemeenschappelijke ouder, zodat balk, hero en
+   rij-ankers (scroll-margin-top) met dezelfde hoogte rekenen.
+   standaard: --menubalk-h = var(--xw) × 40 → ×1.25 */
+.podium__vulling:has(> .menubalk--campo),
 .menubalk--campo.menubalk--1 {
-  /* standaard: --menubalk-h = var(--xw) × 40 → ×1.25 */
   --menubalk-h: calc(var(--xw) * 50);
+}
+
+/* Telefoon staand / smal venster (hamburgermenu): balk 3× zo hoog. */
+@media (orientation: portrait), (max-width: 45em) {
+  .podium__vulling:has(> .menubalk--campo),
+  .menubalk--campo.menubalk--1 {
+    --menubalk-h: calc(var(--xw) * 150);
+  }
+}
+
+/* Telefoon liggend (lage viewport): --xw komt dan uit de smalle podiumbreedte
+   en de balk zou ±11px worden. Hoogte daarom uit --fh (heeft een ondergrens). */
+@media (orientation: landscape) and (max-height: 30em) {
+  .podium__vulling:has(> .menubalk--campo),
+  .menubalk--campo.menubalk--1 {
+    --menubalk-h: calc(var(--fh) * 3);
+  }
+}
+
+.menubalk--campo.menubalk--1 {
   position: sticky;
   top: 0;
   z-index: 50;
@@ -140,6 +163,23 @@ body,
 .menubalk--campo .menubalk__hamburger {
   background: rgb(255 255 255 / 0.55);
   border-color: rgb(130 118 110 / 0.35);
+}
+
+/* Aanraakdoel ±44px (WCAG 2.5.8 ruim gehaald) mee met de hogere balk. */
+.menubalk--campo.menubalk--1 .menubalk__hamburger {
+  --hamburger-maat: calc(var(--menubalk-h) * 0.8);
+  width: var(--hamburger-maat);
+  height: var(--hamburger-maat);
+  min-width: var(--hamburger-maat);
+  min-height: var(--hamburger-maat);
+  gap: calc(var(--hamburger-maat) * 0.16);
+  padding: calc(var(--hamburger-maat) * 0.24);
+}
+
+@media (orientation: landscape) and (max-height: 30em) {
+  .menubalk--campo.menubalk--1 .menubalk__hamburger {
+    --hamburger-maat: calc(var(--menubalk-h) * 0.92);
+  }
 }
 
 .menubalk--campo .menubalk__paneel {
