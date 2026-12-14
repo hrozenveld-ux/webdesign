@@ -226,7 +226,8 @@ body,
   color: var(--campo-taupe);
 }
 
-.rij--licht .rij__boven [data-role="ptxt" i],
+/* Geen kleur op [data-role]-elementen: tekstopmaak komt alleen uit dataroles.css.
+   Dit kleurt alleen de ouders (geldt voor rollen zonder eigen kleur, zoals "kop"). */
 .rij--licht .rij__kop,
 .rij--licht .rij__kaartkop {
   color: var(--campo-roze);
@@ -241,7 +242,6 @@ body,
   color: var(--campo-licht);
 }
 
-.rij--donker .rij__boven [data-role="ptxt" i],
 .rij--donker .rij__kop {
   color: var(--campo-fuchsia);
   -webkit-text-fill-color: var(--campo-fuchsia);
@@ -278,12 +278,8 @@ body,
   border-radius: var(--campo-hoek);
 }
 
-/* Alle tekst op fotopanelen licht, zoals in de hero. Fuchsia en taupe halen op glas van 0,7
-   boven een lichte foto geen 3:1 (gemeten 14-12: fuchsia ±2:1, taupe ±1,2:1); licht ≥ 6,4:1. */
-.rij--foto .rij__paneel [data-role]:not([data-role="knop" i]) {
-  color: var(--campo-licht);
-  -webkit-text-fill-color: var(--campo-licht);
-}
+/* Tekstkleur op panelen komt uit de data-role (dataroles.css), niet per rij.
+   Contrast regel je met het paneel (achtergrond/glas), niet met de tekstkleur. */
 
 /* ---------- 2e. knop: doorschijnend glas zoals de hero-panelen, fuchsia tekst (tekststijl via data-role "knop") ----------
    → Vorm, vlak en rand van álle knoppen (class="campo-knop"), daarna de toestanden:
@@ -823,13 +819,6 @@ body,
   line-height: 1.2;
   text-transform: uppercase;
   color: var(--campo-roze);
-}
-
-/* A2 (WCAG 1.4.3, akkoord Hendrik 11-12): PR2-boven houdt de ptxt-opmaak, maar in roze,
-   want de ptxt-kleur is gelijk aan de PR2-achtergrond (1:1). Roze op #f0e8e0 = 4,75:1. */
-#PR2 .pr2__boven [data-role="ptxt" i] {
-  color: var(--campo-roze);
-  -webkit-text-fill-color: var(--campo-roze);
 }
 
 .pr2__kop {
