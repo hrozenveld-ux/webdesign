@@ -14,16 +14,13 @@
     <!-- @examples-css-start -->
     <link rel="stylesheet" href="scripts/standaard.css?v=1797030000">
     <link rel="stylesheet" href="scripts/cam.css?v=1796281860">
-    <link rel="stylesheet" href="scripts/campo-menu.css?v=1797050100">
-    <link rel="stylesheet" href="scripts/campo-hero.css?v=1797010100">
-    <link rel="stylesheet" href="scripts/campo-pr2.css?v=7">
     <link rel="stylesheet" href="scripts/cat-text.css?v=1">
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
     <link rel="stylesheet" href="scripts/dataroles.css?v=1797040000" />
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
-    <link rel="stylesheet" href="scripts/campo-voet.css?v=1">
-    <link rel="stylesheet" href="scripts/campo-rijen.css?v=4">
+    <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
+    <link rel="stylesheet" href="scripts/campo.css?v=2">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud">Naar de inhoud</span></a>
@@ -211,7 +208,7 @@ Maak eventueel een afspraak en kom langs.</span>
           </div>
 
 <div id="PR2" class="geen-gecentreerd pr2" style="width: calc(var(--xw) * 900); max-width: 100%; margin-inline: auto; align-self: center; --rij-h-mil: 400; height: calc(var(--xw) * 400); min-height: calc(var(--xw) * 400);">
-              <div class="pr2__binnen">
+              <div class="rij__binnen pr2__binnen">
               <div class="pr2__kopblok">
                 <p class="pr2__boven">
                   <span id="PR2-boven" class="tekst-div" data-role="ptxt">Voor bedrijven</span>
@@ -261,7 +258,7 @@ Maak eventueel een afspraak en kom langs.</span>
               </div>
             </div>
 
-<!-- PR3–PR7: rijen in de stijl van PR1/PR2 (opmaak: scripts/campo-rijen.css, knoppen: data-role "knop").
+<!-- PR3–PR7: rijen in de stijl van PR1/PR2 (opmaak: scripts/campo.css, knoppen: data-role "knop").
      Teksten zijn voorlopig: pas ze aan in de nl-sheet (i18n/home.nl.html). -->
 <section id="PR3" class="rij rij--foto rij--particulier" aria-labelledby="PR3-kop">
               <div class="rij__binnen">

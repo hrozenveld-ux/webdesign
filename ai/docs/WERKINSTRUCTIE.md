@@ -1,6 +1,6 @@
 # Werkinstructie — website met optionele webshop
 
-**Versie 1.11** · 7 december 2026  
+**Versie 1.12** · 14 december 2026  
 **Voor:** een AI die dit systeem nabouwt of uitbreidt  
 **Referentie werkplaats:** deze map (`index.html`, `examples.html`, `scripts/`, `webshop/`). **Klantsites:** `websites/<naam>/` met **`index.php`** (backbone). Winkel: `webshop.md`.  
 **Data:** dezelfde sqlite als het kassa-systeem (geen eigen artikelenbestand).
@@ -101,7 +101,8 @@ Creativiteit is geen vrijbrief voor deze tabel.
 - JS: kopblok + INDEX-markers. Geen uitlegcommentaar tussen de regels.
 - Nieuwe module: regel in `modules.md` (doel, exports, gebruikt).
 - Afhankelijkheden: `pagina → onderdeel → kern`. `kern` importeert nooit uit onderdelen. PHP nooit in `scripts/`.
-- Richtlijn: één verantwoordelijkheid, ~150–200 regels per bestand.
+- Richtlijn: één verantwoordelijkheid, ~150–200 regels per bestand (uitzondering: de site-CSS, zie §7.3).
+- Site-eigen CSS: één bestand `scripts/<site>.css`, globaal bovenaan, daarna per podiumrij in paginavolgorde met commentaarkop (§7.3).
 - Inhoud vult de cel. Naast elkaar in een cel = kind-grid, geen losse horizontale flex.
 - Gallery-beeld: kolombreedte bepaalt de content. Content in een div van `width: 100%` met `overflow: hidden` / `contain: inline-size`.
 - Test in de browser (niet alleen een screenshot): klik, filter, mandje, smal én breed venster.
@@ -590,6 +591,47 @@ Geen tekst als flex-kind **boven** de Pinterest-gallery (flex + masonry botst). 
 - Tekst of paneel-kop in dezelfde flex-kolom als `data-hoogte="beeld"` zonder aparte `__kop`-div.
 - Oriëntatie-specifieke **inhouds**-schaal (`w_act/KB`, `× 1000/KB` op `--k-fh` / `--k-xw`, of handmatig portrait-only groter) naast de vaste `--kol-deel`-formule.
 
+### 7.3 Site-CSS: indeling per podiumrij
+
+Alle site-eigen opmaak staat in **één** bestand per site, bijvoorbeeld `websites/camporosas/scripts/campo.css`. Doel: snel inlezen en gericht wijzigen. Gedeelde bestanden (`standaard.css`, `cam.css`, `cat-*.css`, `voorlees.css`, en `dataroles.css` dat de illustrator schrijft) vallen hier **buiten**: die blijven los en worden niet in de site-CSS gekopieerd.
+
+**Volgorde in het bestand = volgorde op de pagina:**
+
+1. **Kopblok** — inhoudsopgave van de blokken, verwijzing naar de schaalmethodiek, contrasttabel.
+2. **GLOBAAL** — `@font-face`, `:root`-variabelen (kleuren, lijn, hoek), pagina-achtergrond, gedeelde hoogtes (zoals `--menubalk-h`).
+3. **BOUWSTENEN** — wat meerdere rijen delen: rij-opbouw, kleurvarianten (licht/donker/foto), glaspaneel, knop.
+4. **MENUBALK (MN)**.
+5. **PR1 … PRn** — één blok per podiumrij, in de volgorde van `index.php`.
+6. **FOOTER (FT)**.
+
+**Regels:**
+
+- **Substructuur binnen elk blok:** sub-kopjes genummerd `a, b, c …` (bijv. `7a`, `7b`), altijd in deze volgorde van soort; wat een blok niet heeft, sla je over:
+  1. **variabelen / kleuren** — eigen custom properties van dat blok
+  2. **opbouw** — rij-container, breedte, binnenmarge, raster
+  3. **onderdelen** — kop, tekst, kaarten, beelden, velden …
+  4. **toestanden** — `:hover`, `:focus-visible`, `:disabled`, foutmeldingen (horen ze bij één onderdeel, dan direct bij dat onderdeel)
+  5. **schermvormen** — `@media` (staand scherm, liggende telefoon), altijd het **laatste** sub-kopje
+- **Toelichting:** onder elk hoofdkader één of twee zinnen over wat de rij is; onder elk sub-kopje een regel `→ …` die zegt wát je daar aanpast (bijv. `→ Foto wisselen: pas de url() aan.`). Uitleg is voor de mens die de site onderhoudt: kort, in het Nederlands, geen herhaling van de code.
+- Elk hoofdblok begint met een kader-commentaar met nummer, rij-id en korte naam:
+  ```css
+  /* ==========================================================================
+   * 6. PR3 — PARTICULIER (bruidswerk / rouwwerk) — variant foto (2d)
+   * ========================================================================== */
+  ```
+  Onderdelen binnen een blok:
+  ```css
+  /* ---------- 6b. kaarten (bruidswerk, rouwwerk) ----------
+     → Raster van twee kolommen; elke kaart is een glaspaneel (2d) met kop, tekst en knop. */
+  ```
+- De `@media`-regels van een blok (staand scherm, liggende telefoon) staan **in dat blok**, direct na de basisregels die ze overschrijven. Geen verzamelblok "staand scherm" onderaan.
+- Rij-ids en tekst-ids blijven gelijk aan `index.php` (`PR3`, `MN-`, `FT-`), zodat zoeken op een id direct het CSS-blok vindt.
+- Het site-CSS-bestand laadt als **laatste** stylesheet (na `dataroles.css` en `voorlees.css`), buiten het `@examples-css`-blok, zodat de illustrator het niet herschrijft.
+- Schaal volgens `css-methodiek.txt` (`--xw` / `--yh` / `--fh`, lettergrootte `calc(var(--fh) * k)`).
+- Nieuwe rij = nieuw blok op de juiste plek in de volgorde, en de inhoudsopgave in het kopblok bijwerken. Verhoog `?v=` in `index.php`.
+- Wat meerdere rijen delen staat in BOUWSTENEN; een afwijking voor één rij hoort in het blok van die rij, niet als uitzondering in de bouwsteen.
+- Herordenen mag het gedrag niet veranderen: vergelijk na een verschuiving de berekende stijlen (of screenshots) vóór en na, op breed, laptop, telefoon staand en telefoon liggend.
+
 ---
 
 ## 8. Website bouwen
@@ -799,6 +841,7 @@ Geen PDO-SQLite vereist: `sqlite3 -json` CLI. Config: `config.voorbeeld.php` →
 - [ ] Geheimen en sqlite niet via HTTP.
 - [ ] Renderers echoën niet in de constructor.
 - [ ] `standaard.css?v=` opgehoogd.
+- [ ] Site-CSS volgens §7.3: globaal bovenaan, per podiumrij in paginavolgorde met commentaarkop, inhoudsopgave actueel.
 - [ ] Reels: hero **inline** op gridshell; manifest actueel; portrait = hele gallery-cel boven hele reel-cel (`REELS.md`).
 - [ ] Het pad van de bezoeker is kort en op telefoon bruikbaar.
 - [ ] Afwijkingen van de demo zijn bewust en dienen ontwerp of gebruik.
