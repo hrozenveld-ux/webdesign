@@ -20,7 +20,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
-    <link rel="stylesheet" href="scripts/campo.css?v=3">
+    <link rel="stylesheet" href="scripts/campo.css?v=4">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud">Naar de inhoud</span></a>
