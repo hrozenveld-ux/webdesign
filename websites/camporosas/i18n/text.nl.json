@@ -63,6 +63,14 @@
         "role": "ptxt",
         "text": "Wij verhuren boeketten, maar wij verkopen ze ook.\nBekijk onze collecties en de abonnementen.\nMaak eventueel een afspraak en kom langs."
     },
+    "PR1-pauze": {
+        "role": "txt",
+        "text": "Beelden pauzeren"
+    },
+    "PR1-verder": {
+        "role": "txt",
+        "text": "Beelden afspelen"
+    },
     "PR2-boven": {
         "role": "ptxt",
         "text": "Voor bedrijven"

@@ -535,7 +535,22 @@ body,
  *    (beelden, sluier en wisseltijd staan als style="--hero-…" op #PR1 in index.php)
  * ========================================================================== */
 
-/* ---------- 4a. hoogte ----------
+/* ---------- 4a. variabelen: tijden van de tekstfade ----------
+   → Hoe snel en wanneer het tekstpaneel na een beeldwissel verschijnt. Getallen in ms.
+     Tijdlijn per wissel (t = 0: nieuw beeld begint in te faden, duur --hero-fade-ms):
+       0 ………… paneel fadet uit in --hero-tekst-uit-ms
+       daarna … paneel springt onzichtbaar naar zijn nieuwe plek / tekst (4c, 4d)
+       --hero-tekst-vertraging-ms … paneel fadet in, duur --hero-tekst-in-ms
+     Vertraging wordt nooit korter dan uit (hero.js bewaakt dat).
+     Wil je de tekst pas als het beeld helemaal staat? Zet vertraging = --hero-fade-ms (1800).
+     Alleen bij beweging: met "beweging beperken" (prefers-reduced-motion) wisselt er niets. */
+.geen-leeg[data-podium-hero] {
+  --hero-tekst-uit-ms: 500;         /* uitfaden van het oude paneel */
+  --hero-tekst-vertraging-ms: 1500; /* start infaden, gerekend vanaf de beeldwissel */
+  --hero-tekst-in-ms: 1200;         /* duur van het infaden */
+}
+
+/* ---------- 4b. hoogte ----------
    → Hero vult precies één scherm onder de menubalk. */
 
 /* Hero = één stage-hoogte onder de balk; onafhankelijk van rijen eronder (niet 100% van groeiende vulling). */
@@ -545,7 +560,7 @@ body,
   min-height: calc(var(--stage-h) - var(--menubalk-h, calc(var(--xw) * 50)));
 }
 
-/* ---------- 4b. paneel en glasblokken ----------
+/* ---------- 4c. paneel en glasblokken ----------
    → .hero-paneel = de houder; .hero-paneel__glas = elk donker glasblok met tekst
      (lettertype, grootte, kleur, doorzichtigheid). Welk blok zichtbaar is, hangt af van het beeld. */
 
@@ -561,11 +576,29 @@ body,
   margin: 0;
   opacity: 1;
   pointer-events: none;
+  /* infaden (zie 4a); de uitfade-duur staat bij .is-tekst-uit hieronder */
+  transition: opacity calc(var(--hero-tekst-in-ms, 1200) * 1ms) ease-out;
+}
+
+/* Tekstfade (hero.js zet .is-tekst-uit bij elke beeldwissel). Alleen opacity: het paneel
+   blijft in de toegankelijkheidsboom, schermlezers en voorlees.js lezen het gewoon. */
+.podium-hero.podium-hero > .hero-paneel.is-tekst-uit {
+  opacity: 0;
+  transition-duration: calc(var(--hero-tekst-uit-ms, 500) * 1ms);
+  transition-timing-function: ease-in;
+}
+
+/* Onzichtbaar paneel vangt geen kliks (anders klik je "door niets heen" een voorleesactie aan). */
+.hero-paneel.is-tekst-uit > .hero-paneel__glas {
+  pointer-events: none;
 }
 
 .hero-paneel__glas {
-  display: none;
+  display: block;
   margin: 0;
+  /* Het paneel zelf laat kliks door (pointer-events: none), de glasblokken niet:
+     anders vindt de voorleesknop (voorlees.js) hier geen tekst. */
+  pointer-events: auto;
   box-sizing: border-box;
   /* 100% van het paneel (dat zelf max-content is): elk blok even breed als de breedste tekst */
   width: 100%;
@@ -586,21 +619,29 @@ body,
 
 /* Tagline staat op alle drie de hero-posities (bedoeld).
    Extra tekstblokken komen eronder in een eigen glasblok: hero2 = links-1, hero3 = rechts-1.
-   Blokken zijn width:100% van het paneel → automatisch even breed als de breedste tekst. */
-.hero-paneel__tagline {
-  display: block;
-}
-
-.hero-paneel--1 > [data-hero-blok="1"],
-.hero-paneel--2 > [data-hero-blok="2"] {
-  display: block;
+   Blokken zijn width:100% van het paneel → automatisch even breed als de breedste tekst.
+   Een blok dat niet aan de beurt is, is alleen VISUEEL weg: schermlezers lezen altijd
+   tagline + beide blokken in vaste volgorde (geen display:none, dat haalt het uit de
+   toegankelijkheidsboom). */
+.hero-paneel:not(.hero-paneel--1) > [data-hero-blok="1"],
+.hero-paneel:not(.hero-paneel--2) > [data-hero-blok="2"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .hero-paneel__extra .tekst-div {
   white-space: pre-line;
 }
 
-/* ---------- 4c. positie per hero-beeld ----------
+/* ---------- 4d. positie per hero-beeld ----------
    → .hero-paneel--0 / --1 / --2 = plek van het paneel bij hero-beeld 1 / 2 / 3.
      Paneel verschuiven? Pas top / left / right hier aan. */
 
@@ -639,6 +680,53 @@ body,
 @media (min-width: 1024px) {
   .hero-paneel__tagline {
     white-space: nowrap;
+  }
+}
+
+/* ---------- 4e. pauzeknop (hero.js, WCAG 2.2.2) ----------
+   → Knop rechtsonder die het wisselen van beelden én tekst stopt/hervat.
+     Alleen zichtbaar als er gewisseld wordt (hero.js haalt [hidden] weg). */
+/* Dubbele klasse: wint van ".podium-hero > :not(.podium-hero__bg) { position: relative }" (standaard.css). */
+.hero-pauze.hero-pauze {
+  position: absolute;
+  z-index: 6;
+  right: calc(var(--fh) * 0.8);
+  bottom: calc(var(--fh) * 0.8);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--fh) * 0.35);
+  padding: calc(var(--fh) * 0.35) calc(var(--fh) * 0.7);
+  font: inherit;
+  font-family: "Andika", "Carlito", "Segoe UI", sans-serif;
+  font-size: calc(var(--fh) * 0.75);
+  line-height: 1.25;
+  color: var(--campo-licht);
+  background: rgb(18 12 16 / 0.72);
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.35);
+  border-radius: calc(var(--fh) * 1.2);
+  cursor: pointer;
+  pointer-events: auto; /* de hero zelf kan pointer-events: none hebben (cam.css) */
+}
+
+.hero-pauze.hero-pauze[hidden] {
+  display: none;
+}
+
+.hero-pauze:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid var(--campo-licht);
+  outline-offset: calc(var(--fh) * 0.12);
+}
+
+.hero-pauze__icoon {
+  font-size: calc(var(--fh) * 0.95);
+  line-height: 1;
+}
+
+/* ---------- 4f. beweging beperken ----------
+   → Bij prefers-reduced-motion: geen tekstfade (hero.js wisselt dan ook niet). */
+@media (prefers-reduced-motion: reduce) {
+  .podium-hero.podium-hero > .hero-paneel {
+    transition: none;
   }
 }
 
