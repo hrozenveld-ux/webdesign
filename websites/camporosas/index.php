@@ -215,7 +215,7 @@ Maak eventueel een afspraak en kom langs.</span>
           </div>
 
 <div id="PR2" class="geen-gecentreerd pr2" style="width: calc(var(--xw) * 900); max-width: 100%; margin-inline: auto; align-self: center; --rij-h-mil: 400; height: calc(var(--xw) * 400); min-height: calc(var(--xw) * 400);">
-              <div class="pr2__binnen">
+              <div class="rij__binnen pr2__binnen">
               <div class="pr2__kopblok">
                 <p class="pr2__boven">
                   <span id="PR2-boven" class="tekst-div" data-role="ptxt">Voor bedrijven</span>
