@@ -69,7 +69,7 @@ export function initPodiumHero(root = document) {
     //   in:         duur van het infaden (alleen CSS; JS hoeft die niet te kennen)
     // Het paneel blijft in de toegankelijkheidsboom (alleen opacity), dus voorlezen werkt altijd.
     const tekstUitMs = leesMs("--hero-tekst-uit-ms", 250, 0);
-    const tekstVertragingMs = Math.max(leesMs("--hero-tekst-vertraging-ms", 1500, 0), tekstUitMs);
+    const tekstVertragingMs = Math.max(leesMs("--hero-tekst-vertraging-ms", 250, 0), tekstUitMs);
     /** @type {number[]} */
     let tekstTimers = [];
     const stopTekstTimers = () => {
