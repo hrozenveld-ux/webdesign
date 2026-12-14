@@ -110,6 +110,59 @@
   gap: calc(var(--xw) * 6);
 }
 
+/* Sluier en rand per fotorij (illustrator-rij-glas.js), binnen het glasblok. */
+.illustrator-rij-glas__sluier {
+  display: grid;
+  gap: calc(var(--xw) * 4);
+  margin: 0;
+  padding: calc(var(--xw) * 4) 0 0;
+  border: 0;
+  border-top: var(--rd) solid var(--lijn);
+}
+
+.illustrator-rij-glas__sluier[hidden] {
+  display: none;
+}
+
+/* Kleurkiezer + hex-veld (illustrator-kleur-veld.js): glasblok én rij-paneel. */
+.illustrator-kleur-veld {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--xw) * 4);
+  min-width: 0;
+}
+
+.illustrator-kleur-veld input[type="color"] {
+  flex: 0 0 auto;
+  width: calc(var(--xw) * 30);
+  height: calc(var(--xw) * 22);
+  padding: calc(var(--xw) * 1);
+  border: var(--rd) solid var(--lijn);
+  border-radius: calc(var(--hr) * 0.3);
+  background: #fff;
+  cursor: pointer;
+}
+
+.illustrator-kleur-veld__hex {
+  flex: 0 0 auto;
+  width: calc(var(--fh) * 5.2);
+  padding: calc(var(--xw) * 2) calc(var(--xw) * 4);
+  font: inherit;
+  font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+  font-size: calc(var(--fh) * 0.8);
+  border: var(--rd) solid var(--lijn);
+  border-radius: calc(var(--hr) * 0.3);
+}
+
+.illustrator-kleur-veld__hex[aria-invalid="true"] {
+  border-color: #b91c1c;
+  outline: var(--rd) solid #b91c1c;
+}
+
+.illustrator-kleur-veld :disabled {
+  opacity: 0.45;
+}
+
 /* Notitie-veld: vult de rest van de linkerkolom tot onderaan het scherm. */
 .illustrator-notities {
   display: flex;
