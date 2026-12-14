@@ -38,6 +38,7 @@
  *   taupe   #6e635d op licht #f0e8e0 ............ 4,8:1
  *   roze    #c80263 op licht #f0e8e0 ............ 4,75:1
  *   fuchsia #fa027c op paneel #120c10 ........... 4,94:1  (knoptekst)
+ *   fuchsia op glasknop in fotopaneel (PR3/PR6) .. ≥ 4,63:1 (ook bij witte foto)
  *   licht   #f0e8e0 op paneel #120c10 ........... 15,96:1
  *   knop    #120c10 tegen licht #f0e8e0 ......... 15,96:1 (rand van de knop)
  *   glaspaneel op foto: foto onder 55% sluier, paneel 92% dekkend → slechtst denkbaar
@@ -81,6 +82,7 @@
   --campo-paneel: #120c10;     /* kleur van de hero-glaspanelen, dekkend */
   --campo-fuchsia: #fa027c;    /* fuchsia op donker */
   --campo-glas: rgb(18 12 16 / 0.92);
+  --campo-glas-hero: rgb(18 12 16 / 0.58);  /* doorschijnend glas: hero-glasblokken (4c) én knoppen (2e) */
   --campo-sluier: rgb(18 12 16 / 0.55);
   --campo-lijn: calc(var(--fh) * 0.06);
   --campo-hoek: calc(var(--fh) * 0.5);
@@ -268,9 +270,11 @@ body,
   -webkit-text-fill-color: var(--campo-fuchsia);
 }
 
-/* ---------- 2e. knop: dekkend paneel, fuchsia tekst (tekststijl via data-role "knop") ----------
+/* ---------- 2e. knop: doorschijnend glas zoals de hero-panelen, fuchsia tekst (tekststijl via data-role "knop") ----------
    → Vorm, vlak en rand van álle knoppen (class="campo-knop"), daarna de toestanden:
-     hover (omgekeerde kleuren), focus (rand voor toetsenbord), disabled (tijdens versturen). */
+     hover (omgekeerde kleuren), focus (rand voor toetsenbord), disabled (tijdens versturen).
+   → Op lichte rijen (PR2, PR4, PR7) blijft de knop dekkend: doorschijnend glas over licht
+     geeft fuchsia op grijs = 1,4:1 (WCAG-eis 4,5:1). Op donker/foto: 4,6–4,9:1. */
 
 .campo-knop {
   display: inline-flex;
@@ -278,7 +282,9 @@ body,
   justify-content: center;
   min-height: var(--knop-h);
   padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
-  background: var(--campo-paneel);
+  background: var(--campo-glas-hero);
+  backdrop-filter: blur(calc(var(--xw) * 3)) saturate(1.1);
+  -webkit-backdrop-filter: blur(calc(var(--xw) * 3)) saturate(1.1);
   border: var(--campo-lijn) solid rgb(255 255 255 / 0.16);
   box-shadow: inset 0 var(--campo-lijn) 0 rgb(255 255 255 / 0.14);
   border-radius: var(--campo-hoek);
@@ -288,7 +294,15 @@ body,
   transition: background-color 0.2s ease;
 }
 
-.campo-knop:hover {
+/* Lichte rijen: dekkend paneel houden (contrast, zie kopje). */
+.rij--licht .campo-knop,
+.pr2 .campo-knop {
+  background: var(--campo-paneel);
+}
+
+.campo-knop:hover,
+.rij--licht .campo-knop:hover,
+.pr2 .campo-knop:hover {
   background: var(--campo-fuchsia);
 }
 
@@ -610,7 +624,7 @@ body,
   font-size: clamp(0.95rem, 1.7vw, 1.2rem);
   line-height: 1.4;
   color: var(--campo-licht);
-  background: rgb(18 12 16 / 0.58);
+  background: var(--campo-glas-hero);
   backdrop-filter: blur(3px) saturate(1.1);
   -webkit-backdrop-filter: blur(3px) saturate(1.1);
   border: 1px solid rgb(255 255 255 / 0.16);
