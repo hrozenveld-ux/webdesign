@@ -832,6 +832,143 @@ function font_role_payload_stijl(string $innerHtml): array
 }
 
 /**
+ * index.php laden als DOM (zelfde instellingen als de overzet). null = parse mislukt.
+ */
+function index_html_naar_dom(string $index): ?DOMDocument
+{
+    $prev = libxml_use_internal_errors(true);
+    $dom = new DOMDocument();
+    $loaded = $dom->loadHTML(
+        '<?xml encoding="utf-8" ?>' . strip_xml_encoding_pi($index),
+        LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING
+    );
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+    return $loaded ? $dom : null;
+}
+
+/**
+ * DOM terug naar index.php-tekst. null = serialiseren mislukt.
+ * - de kunstmatige xml-encoding PI van loadHTML gaat eruit (saveHTML zet hem ná de doctype,
+ *   dus overal zoeken; anders stapelt hij op en breekt index.php met short_open_tag aan);
+ * - tekens buiten het BMP (emoji, bv. 🔊) die libxml als &#nnnnnn; schrijft, worden weer het
+ *   teken zelf, zodat index.php handleesbaar blijft. Entiteiten die al in de bron stonden blijven.
+ */
+function index_dom_naar_html(DOMDocument $dom, string $index): ?string
+{
+    $html = $dom->saveHTML();
+    if ($html === false) {
+        return null;
+    }
+    $html = strip_xml_encoding_pi($html);
+    return (string) preg_replace_callback('/&#(\d{5,7});/', static function (array $m) use ($index): string {
+        $cp = (int) $m[1];
+        return ($cp >= 0x10000 && $cp <= 0x10FFFF && !str_contains($index, $m[0]))
+            ? html_entity_decode($m[0], ENT_QUOTES | ENT_HTML5, 'UTF-8')
+            : $m[0];
+    }, $html);
+}
+
+/**
+ * Tekst van één tekst-element (op id) in index.php zetten, plus de spiegels
+ * (data-tekst-for="<id>", bv. het mobiele menu). Alleen elementen met data-role en
+ * zonder eigen kind-elementen (platte tekst); opmaak blijft ongemoeid.
+ * DOM alleen ter controle; het schrijven is een gerichte vervanging van de inhoud, zodat de
+ * rest van index.php byte-voor-byte gelijk blijft (saveHTML zou é, →, · enz. als entiteiten
+ * terugschrijven, ook in commentaar).
+ * @return array{html: string, gezet: int, error: string}
+ */
+function tekst_opslaan_in_index(string $index, string $id, string $tekst): array
+{
+    if (!class_exists('DOMDocument')) {
+        return ['html' => $index, 'gezet' => 0, 'error' => 'Tekst opslaan vereist PHP ext-dom (pakket php-xml).'];
+    }
+    $dom = index_html_naar_dom($index);
+    if ($dom === null) {
+        return ['html' => $index, 'gezet' => 0, 'error' => 'DOM parse mislukt'];
+    }
+    $xp = new DOMXPath($dom);
+    $bron = $xp->query('//*[@id="' . $id . '"]');
+    if ($bron === false || $bron->length !== 1 || !$bron->item(0) instanceof DOMElement) {
+        return ['html' => $index, 'gezet' => 0, 'error' => ($bron !== false && $bron->length > 1)
+            ? 'Id #' . $id . ' komt meer dan eens voor in index.php.'
+            : 'Element #' . $id . ' staat niet in index.php.'];
+    }
+    $el = $bron->item(0);
+    if (!$el->hasAttribute('data-role')) {
+        return ['html' => $index, 'gezet' => 0, 'error' => '#' . $id . ' heeft geen data-role; alleen tekst-elementen zijn hier te bewerken.'];
+    }
+    $doelen = [$el];
+    foreach ($xp->query('//*[@data-tekst-for="' . $id . '"]') ?: [] as $sp) {
+        if ($sp instanceof DOMElement) {
+            $doelen[] = $sp;
+        }
+    }
+    foreach ($doelen as $d) {
+        foreach ($d->childNodes as $c) {
+            if ($c instanceof DOMElement) {
+                return ['html' => $index, 'gezet' => 0, 'error' => '#' . $id . ' bevat markup (' . $c->localName . '); bewerk deze tekst via "Teksten per taal".'];
+            }
+        }
+    }
+    // Openingstags in de bron: het element zelf en de spiegels. Inhoud loopt tot de eerste
+    // "</" (er zijn geen kind-elementen, gecontroleerd hierboven).
+    $qid = preg_quote($id, '/');
+    $re = '/<([a-zA-Z][\w-]*)\b(?=[^>]*\s(?:id|data-tekst-for)="' . $qid . '")[^>]*>/';
+    if (!preg_match_all($re, $index, $tags, PREG_OFFSET_CAPTURE) || count($tags[0]) !== count($doelen)) {
+        return ['html' => $index, 'gezet' => 0, 'error' => 'Kon #' . $id . ' niet eenduidig vinden in de broncode van index.php.'];
+    }
+    $nieuw = htmlspecialchars($tekst, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $html = $index;
+    // Van achter naar voor, zodat eerdere offsets kloppen.
+    for ($i = count($tags[0]) - 1; $i >= 0; $i--) {
+        $open = $tags[0][$i][0];
+        $start = (int) $tags[0][$i][1];
+        $tag = strtolower($tags[1][$i][0]);
+        $na = $start + strlen($open);
+        $eind = strpos($html, '</', $na);
+        if ($eind === false || strtolower(substr($html, $eind + 2, strlen($tag))) !== $tag) {
+            return ['html' => $index, 'gezet' => 0, 'error' => 'Kon het einde van #' . $id . ' niet vinden in index.php.'];
+        }
+        $openNieuw = (string) preg_replace('/\sdata-tekst="[^"]*"/', '', $open);
+        $html = substr($html, 0, $start) . $openNieuw . $nieuw . substr($html, $eind);
+    }
+    return ['html' => $html, 'gezet' => count($doelen), 'error' => ''];
+}
+
+/**
+ * Brontekst (nl) van een tekst-id bijwerken in i18n/*.nl.json waar die id al in staat
+ * (module-bestanden én text.nl.json). Andere talen worden nooit aangeraakt.
+ * @return list<string> bijgewerkte bestanden (relatief aan de site)
+ */
+function tekst_opslaan_in_i18n_nl(string $siteRoot, string $id, string $tekst, string $historieMap): array
+{
+    $uit = [];
+    foreach (glob($siteRoot . DIRECTORY_SEPARATOR . 'i18n' . DIRECTORY_SEPARATOR . '*.nl.json') ?: [] as $pad) {
+        $j = json_decode((string) file_get_contents($pad), true);
+        if (!is_array($j) || !isset($j[$id])) {
+            continue;
+        }
+        if (is_array($j[$id])) {
+            if (($j[$id]['text'] ?? null) === $tekst) {
+                continue;
+            }
+            $j[$id]['text'] = $tekst;
+        } else {
+            if ($j[$id] === $tekst) {
+                continue;
+            }
+            $j[$id] = $tekst;
+        }
+        $json = json_encode($j, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if ($json !== false && dev_schrijf($pad, $json . "\n", $historieMap)) {
+            $uit[] = 'i18n/' . basename($pad);
+        }
+    }
+    return $uit;
+}
+
+/**
  * DOM-gebaseerde patch: zet innerHtml (SVG/glyph-markup) of platte tekst in alle
  * [data-role="$role"]-elementen (binnen onderdeel als opgegeven).
  * Vereist ext-dom; bij ontbrekende ext-dom valt caller terug op regex (alleen tekst).
@@ -875,15 +1012,8 @@ function patch_font_role_dom(string $index, string $role, string $tekst, string 
         }
     }
 
-    $prev = libxml_use_internal_errors(true);
-    $dom = new DOMDocument();
-    $loaded = $dom->loadHTML(
-        '<?xml encoding="utf-8" ?>' . strip_xml_encoding_pi($index),
-        LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING
-    );
-    libxml_clear_errors();
-    libxml_use_internal_errors($prev);
-    if (!$loaded) {
+    $dom = index_html_naar_dom($index);
+    if ($dom === null) {
         return ['html' => $index, 'patched' => 0, 'error' => 'DOM parse mislukt'];
     }
 
@@ -951,20 +1081,10 @@ function patch_font_role_dom(string $index, string $role, string $tekst, string 
         return ['html' => $index, 'patched' => 0, 'error' => ''];
     }
 
-    $html = $dom->saveHTML();
-    if ($html === false) {
+    $html = index_dom_naar_html($dom, $index);
+    if ($html === null) {
         return ['html' => $index, 'patched' => 0, 'error' => 'DOM serialize mislukt'];
     }
-    // Verwijder de kunstmatige xml-encoding PI die loadHTML toevoegt. saveHTML() zet die
-    // ná de doctype, dus overal zoeken (niet alleen aan het begin) — anders stapelt hij op
-    // en geeft index.php een parse error zodra short_open_tag aan staat.
-    $html = strip_xml_encoding_pi($html);
-    // libxml schrijft tekens buiten het BMP (emoji, bv. 🔊) als &#nnnnnn; — terug naar het
-    // teken zelf, zodat index.php handleesbaar blijft. Entiteiten die al in de bron stonden blijven.
-    $html = (string) preg_replace_callback('/&#(\d{5,7});/', static function (array $m) use ($index): string {
-        $cp = (int) $m[1];
-        return ($cp >= 0x10000 && $cp <= 0x10FFFF && !str_contains($index, $m[0])) ? mb_chr($cp, 'UTF-8') : $m[0];
-    }, $html);
 
     // @font-face staat voortaan in scripts/dataroles.css; een oude <style> van dezelfde
     // familie in <head> wordt opgeruimd (die stapelden zich op).
@@ -2229,6 +2349,48 @@ if (!is_dir($siteRoot)) {
 }
 
 $applyMode = (string) ($data['applyMode'] ?? 'full');
+
+if ($applyMode === 'tekst-opslaan') {
+    // Tekst van één element (tekst-id) opslaan: index.php + i18n/*.nl.json. Opmaak blijft.
+    $id = trim((string) ($data['id'] ?? ''));
+    $tekst = trim(str_replace(["\r\n", "\r"], "\n", (string) ($data['tekst'] ?? '')));
+    if ($id === '' || !preg_match('/^[A-Za-z][\w-]*$/', $id)) {
+        http_response_code(400);
+        echo json_encode(['ok' => false, 'error' => 'Geen geldig tekst-id; dit element heeft geen id in index.php.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    if ($tekst === '' || mb_strlen($tekst, 'UTF-8') > 5000) {
+        http_response_code(400);
+        echo json_encode(['ok' => false, 'error' => $tekst === '' ? 'Lege tekst wordt niet opgeslagen.' : 'Tekst is te lang (max. 5000 tekens).'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $indexPath = site_index_path($siteRoot);
+    $index = $indexPath !== null ? file_get_contents($indexPath) : false;
+    if ($index === false) {
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'error' => 'index.php ontbreekt of is onleesbaar'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $res = tekst_opslaan_in_index($index, $id, $tekst);
+    if ($res['error'] !== '') {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => $res['error']], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $historie = historie_map($websitesRoot, $siteRoot);
+    if (!dev_schrijf($indexPath, $res['html'], $historie)) {
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'error' => 'index schrijven mislukt'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    echo json_encode([
+        'ok' => true,
+        'id' => $id,
+        'gezet' => $res['gezet'],
+        'i18n' => tekst_opslaan_in_i18n_nl($siteRoot, $id, $tekst, $historie),
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 if ($applyMode === 'font-role-patch') {
     $role = trim((string) ($data['role'] ?? ''));

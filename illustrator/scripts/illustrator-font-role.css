@@ -91,6 +91,8 @@
 
 #font-role-tekst {
   width: 100%;
+  resize: vertical;
+  line-height: 1.35;
   box-sizing: border-box;
   font: inherit;
   padding: calc(var(--xw) * 4) calc(var(--xw) * 6);
@@ -103,6 +105,22 @@
 .illustrator-font-role-tekst__label {
   font-size: calc(var(--fh) * 0.8);
   color: var(--tekst-zacht, #64748b);
+}
+
+.illustrator-font-role-tekst__acties {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--xw) * 6);
+}
+
+.illustrator-font-role-tekst__bron {
+  font-size: calc(var(--fh) * 0.75);
+  color: var(--tekst-zacht, #64748b);
+}
+
+#font-role-tekst-opslaan:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 #font-role-tekst:disabled {
