@@ -802,17 +802,30 @@ Geen PDO-SQLite vereist: `sqlite3 -json` CLI. Config: `config.voorbeeld.php` →
 
 1. Doel van *deze* site in één zin: wat de bezoeker moet kunnen. Niet starten met “de demo nadoen”.
 2. **Kopieer backbone:** `cd methodiek/websites && cp -a ../backbone <naam> && rm -r <naam>/modules` (nooit over een bestaande map). Bestaande site herstarten (voorbeeld Campo Rosas): `mv camporosas camporosas_oud && cp -a ../backbone camporosas && rm -r camporosas/modules`. Test met `php -S` in die map — URL `/` → **`index.php`**. Podium + `standaard.css` + `kern` + `spiegel.js` + `pwa.js`; `initSpiegel()` / `initPwa()` / `initI18n()` op home. Pas `manifest.webmanifest` + iconen aan. Geen tweede schaal.
-3. **Optioneel weglaten:** geen winkel/galerij nodig? Verwijder `webshop/` en/of `galerij/` (en bijbehorende HTML/menulinks) uit `websites/<naam>/`. Site blijft werken.
+3. **Modules alleen op verzoek:** galerij en webshop komen niet mee met de backbone-kopie. Wil de klant er een, installeer die dan via de illustrator (§13.1). Geen module = niets doen; de site werkt zonder.
 4. **i18n:** map `websites/<naam>/i18n/` komt mee uit backbone. Sheets: `home|galerij|webshop.<taal>.html`. Tekst-Id: **`MN-`** / **`PR#-`** / **`FT-`**. INFO = home-menupaneel (geen aparte sheet). `PR#-` doornummeren site-breed (landing + INFO). Runtime: `<module>.<taal>.json` + `text.<taal>.json` op `div.tekst-div` (`id` / `data-tekst-for`). Zie `backbone/LEESMIJ.txt`.
 5. **Fonts:** controleer `multimedia/fonts/` (uit backbone). Illustrator-catalogus leest die map; leeg → `methodiek/fonts/`.
 6. Home-gridshell naar voorbeeld `methodiek/index.html` (in **`websites/<naam>/index.php`**), via examples of handmatig; cellen vullen.
 7. Bezoekerspad: home → (winkel) → tegel → modal → mandje → betalen. Schrap wat dit pad niet dient.
-8. Webshop toch gewenst? Laat `webshop/` staan + `webshop.html` + menulink. Sqlite = kassa-database (§6).
+8. Webshop toch gewenst? Installeer de module (§13.1). Sqlite = kassa-database (§6), in de data-map.
 9. Content: mappen/JSON (§10), niet PHP-includes als anti-rip. Artikelmap-namen = kassa-`code`.
 10. Herhaalde vormen: JS-module of PHP-renderer (§11), geen echo-constructor.
 11. Waar de demo tekortschiet voor dit doel: betere, eenvoudiger oplossing voorstellen of bouwen (§4), zonder §2 te breken.
 12. `modules.md` bijwerken.
 13. Test als bezoeker: smal/breed, klik, mandje, zonder PHP (JSON-fallback), Esc/sluiten. Controleer dat getoonde artikelen en prijzen uit de kassa-sqlite komen.
+
+
+### 13.1 Module later toevoegen (galerij, webshop)
+
+Bron: `backbone/modules/<naam>/module.json`. Een module wordt een gewone map in de siteroot, precies zoals hij later op het klantdomein staat: `<site>/galerij/` + `galerij.html`, `<site>/webshop/` + `webshop.html`. Dit werkt bij een nieuwe én bij een bestaande site.
+
+1. Start lokaal: `cd WebDesign && php -S localhost:8877 tools/dev-router.php`, open de illustrator.
+2. Kies de site, dan in de sjabloonlijst groep **Modules** → Galerij of Webshop → **Toevoegen**.
+3. De illustrator zet: code (`galerij/`, `galerij.html`, …) in de siteroot; startinhoud alleen als die ontbreekt; data (sqlite, items) in de data-map **buiten** de webroot (`WebDesign/data/<site>/`, op de server `<klant>/data/` naast public_html); ontbrekende gedeelde scripts; alleen de `.nl.`- en `.template.`-taalbladen; de menulink naast HOME in `index.php` (backup in `.historie/<site>/`). Registratie: `<data-map>/modules.json`.
+4. Controleer de menulink en test de modulepagina.
+5. Publiceren: `dist` neemt `galerij/` en `webshop/` gewoon mee. Upload de data-map apart (eenmalig; daarna nooit overschrijven).
+
+Nieuwe versie van een module: **Bijwerken** (handmatig aangepaste bestanden → melding, `forceer` met backup). Weg ermee: **Verwijderen** (code + menulink naar `.historie/<site>/modules-verwijderd/`; data-map en taalbladen blijven staan).
 
 ---
 

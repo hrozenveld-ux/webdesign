@@ -1,0 +1,15 @@
+Artikelmap van de webshop
+=========================
+
+Per artikel één map met de kassa-code als naam: artikelen/<code>/
+  <code>.png (of .jpg/.webp)  tegel + eerste foto in de modal
+  overige foto's              wisselaar in de modal
+  info.txt                    platte tekst in de modal (optioneel)
+
+Een artikel verschijnt alleen als het in de kassa-sqlite staat met webshop=1
+en een niet-lege webshop_titel, en als zijn map hier bestaat.
+
+catalogus.json is de terugval zonder PHP. Opnieuw bouwen:
+  php webshop/php/catalogus.php
+
+Alleen eigen foto's of foto's waarvoor de klant de rechten heeft.

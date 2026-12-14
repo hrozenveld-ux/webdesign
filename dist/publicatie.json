@@ -28,7 +28,9 @@
     "**/multimedia-browse.php",
     "**/config*.voorbeeld.php",
     "**/fonts-zonder-weblicentie/**",
-    "modules/**"
+    "modules/**",
+    "galerij/beheer.html",
+    "galerij/beheer.js"
   ],
   "fonts": {
     "_uitleg": "Een fontbestand gaat alleen mee als het in de LICENTIE.txt van zijn eigen map staat, of als zijn submap een licentiebestand heeft.",
