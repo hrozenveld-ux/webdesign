@@ -93,9 +93,10 @@ function row_find_section_html(string $html, string $id): string
     }
 
     // 2. Losse podiumrij (geen section.sectie): div/header met id + rij-class
-    $rowClasses = 'geen-leeg|geen-gecentreerd|gridshell|stapel-wrap|collectie|hero-paneel-stack';
+    // `rij` als heel woord: section.rij (Campo-stijl PR3…); niet rij__binnen e.d.
+    $rowClasses = 'geen-leeg|geen-gecentreerd|gridshell|stapel-wrap|collectie|hero-paneel-stack|rij(?![\w-])';
     $offset = 0;
-    $rowRe = '/<(div|header|footer)\b[^>]*\bid="' . $idQ . '"[^>]*>/i';
+    $rowRe = '/<(div|header|footer|section)\b[^>]*\bid="' . $idQ . '"[^>]*>/i';
     while (preg_match($rowRe, $html, $m, PREG_OFFSET_CAPTURE, $offset)) {
         $open = $m[0][0];
         $tag = strtolower($m[1][0]);
@@ -107,7 +108,7 @@ function row_find_section_html(string $html, string $id): string
     }
     // id kan vóór class staan
     $offset = 0;
-    while (preg_match('/<(div|header|footer)\b[^>]*>/i', $html, $m, PREG_OFFSET_CAPTURE, $offset)) {
+    while (preg_match('/<(div|header|footer|section)\b[^>]*>/i', $html, $m, PREG_OFFSET_CAPTURE, $offset)) {
         $open = $m[0][0];
         $tag = strtolower($m[1][0]);
         $start = (int) $m[0][1];

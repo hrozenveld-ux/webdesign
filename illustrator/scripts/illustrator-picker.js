@@ -29,7 +29,7 @@ import { initLayoutSelect } from "./illustrator-layout-select.js";
 import { initModules, isModuleKeuze, moduleToevoegen } from "./illustrator-modules.js";
 
 /**
- * @typedef {{ kind: 'menubalk'|'rij'|'footer', index?: number, id?: string, label: string }} PickerTarget
+ * @typedef {{ kind: 'menubalk'|'rij'|'footer', index?: number, id?: string, eigenId?: boolean, label: string }} PickerTarget
  * @typedef {{
  *   siteId: string,
  *   rows: { id: string, label: string }[],
@@ -126,7 +126,7 @@ function bouwOnderdeelOpties(onderdelen) {
     opts.push({
       value: `rij:${row.id}`,
       label: row.label,
-      target: { kind: "rij", index: i + 1, id: row.id, label: row.label },
+      target: { kind: "rij", index: i + 1, id: row.id, eigenId: row.eigenId !== false, label: row.label },
     });
   });
   if (onderdelen.hasFooter) {

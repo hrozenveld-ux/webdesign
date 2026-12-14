@@ -203,7 +203,11 @@ export function findPropsTarget(root, templateId) {
  * @param {PreviewProps} props
  * @param {string} [templateId]
  */
-export function embedPreviewPropsInHtml(html, props, templateId = "") {
+/**
+ * @param {{ vrij?: boolean }} [opts] vrij: snippet komt ín de podiumrij en staat absoluut op
+ *   top/links (mil) t.o.v. de rij (de server zet de rij zo nodig op position:relative).
+ */
+export function embedPreviewPropsInHtml(html, props, templateId = "", opts = {}) {
   const raw = String(html ?? "").trim();
   if (!raw) return raw;
   const p = { ...DEFAULT_PREVIEW_PROPS, ...props };
@@ -233,9 +237,11 @@ export function embedPreviewPropsInHtml(html, props, templateId = "") {
       patchOverlayStyle(overlay, p.topMil, p.linksMil);
     }
   } else if (templateId !== "tekst-modal-shell") {
-    const margin = `margin-top:calc(var(--xw)*${p.topMil});margin-left:calc(var(--xw)*${p.linksMil})`;
+    const plaats = opts.vrij
+      ? `position:absolute;top:calc(var(--xw)*${p.topMil});left:calc(var(--xw)*${p.linksMil})`
+      : `margin-top:calc(var(--xw)*${p.topMil});margin-left:calc(var(--xw)*${p.linksMil})`;
     const ps = target.getAttribute("style") || "";
-    target.setAttribute("style", `${ps};${margin}`);
+    target.setAttribute("style", `${ps};${plaats}`);
   }
 
   return doc.body.innerHTML.trim();

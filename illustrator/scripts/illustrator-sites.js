@@ -130,7 +130,7 @@ export function parseOnderdelenUitHtml(html) {
           ".hero-paneel-stack",
           "[data-podium-hero]",
         ].join(", "),
-      );
+      ) || /^PR\d+$/i.test(el.id);
       if (!isRow) continue;
       const id = el.id || `anon-${order}`;
       byId.set(id, { el, order: order++ });
@@ -141,7 +141,7 @@ export function parseOnderdelenUitHtml(html) {
   const rows = sorted.map((item, i) => {
     const n = i + 1;
     const id = item.el.id || `s${n}`;
-    return { id, label: item.el.id ? `Rij ${n} (${id})` : `Rij ${n}` };
+    return { id, label: item.el.id ? `Rij ${n} (${id})` : `Rij ${n}`, eigenId: Boolean(item.el.id) };
   });
 
   const hasFooter = Boolean(
