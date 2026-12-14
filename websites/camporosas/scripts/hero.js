@@ -64,27 +64,23 @@ export function initPodiumHero(root = document) {
     }
 
     // Tekstfade: tijden staan als --hero-tekst-… in scripts/campo.css (sectie 4a).
-    //   uit:        paneel vervaagt kort (de nieuwe plek/tekst springt dan niet zichtbaar)
-    //   vertraging: na zoveel ms (gerekend vanaf de start van de beeldwissel) fadet het paneel in
+    //   voorloop:   zoveel ms vóór de beeldwissel begint het paneel uit te faden
+    //   uit:        duur van het uitfaden
+    //   vertraging: zoveel ms ná de beeldwissel begint het paneel in te faden
     //   in:         duur van het infaden (alleen CSS; JS hoeft die niet te kennen)
+    // Het paneel springt naar zijn nieuwe plek/tekst zodra het uitfaden klaar is (nooit
+    // eerder dan de beeldwissel), dus nooit zichtbaar.
     // Het paneel blijft in de toegankelijkheidsboom (alleen opacity), dus voorlezen werkt altijd.
+    const tekstVoorloopMs = leesMs("--hero-tekst-voorloop-ms", 250, 0);
     const tekstUitMs = leesMs("--hero-tekst-uit-ms", 250, 0);
-    const tekstVertragingMs = Math.max(leesMs("--hero-tekst-vertraging-ms", 250, 0), tekstUitMs);
+    const tekstVertragingMs = leesMs("--hero-tekst-vertraging-ms", 250, 0);
+    const springMs = Math.max(tekstVoorloopMs, tekstUitMs); // gerekend vanaf start uitfaden
+    const inMs = Math.max(tekstVoorloopMs + tekstVertragingMs, springMs);
     /** @type {number[]} */
     let tekstTimers = [];
     const stopTekstTimers = () => {
       for (const t of tekstTimers) window.clearTimeout(t);
       tekstTimers = [];
-    };
-    /** Paneel weg (fade-uit), op de nieuwe plek zetten, en na de vertraging weer infaden. */
-    const tekstWissel = (i) => {
-      if (!(paneel instanceof HTMLElement)) return;
-      stopTekstTimers();
-      paneel.classList.add("is-tekst-uit");
-      tekstTimers.push(
-        window.setTimeout(() => zetPaneel(i), tekstUitMs),
-        window.setTimeout(() => paneel.classList.remove("is-tekst-uit"), tekstVertragingMs),
-      );
     };
 
     // Eerste beeld: geen fade. Het paneel staat al op het scherm voordat dit script draait;
@@ -94,9 +90,8 @@ export function initPodiumHero(root = document) {
     let boven = laagA;
     let onder = laagB;
 
-    const stap = () => {
-      idx = (idx + 1) % beelden.length;
-      tekstWissel(idx);
+    /** Beeldwissel (crossfade van de achtergrondlagen). */
+    const wisselBeeld = () => {
       onder.style.backgroundImage = `url('${beelden[idx].replace(/'/g, "%27")}')`;
       onder.style.backgroundSize = "cover";
       onder.style.backgroundPosition = "center";
@@ -108,6 +103,21 @@ export function initPodiumHero(root = document) {
       boven = onder;
       onder = tmp;
       onder.style.zIndex = "0";
+    };
+
+    /** Eén stap: tekst uit → (voorloop) beeld wisselt → tekst springt → (vertraging) tekst in. */
+    const stap = () => {
+      stopTekstTimers();
+      idx = (idx + 1) % beelden.length;
+      const i = idx;
+      if (paneel instanceof HTMLElement) {
+        paneel.classList.add("is-tekst-uit");
+        tekstTimers.push(
+          window.setTimeout(() => zetPaneel(i), springMs),
+          window.setTimeout(() => paneel.classList.remove("is-tekst-uit"), inMs),
+        );
+      }
+      tekstTimers.push(window.setTimeout(wisselBeeld, tekstVoorloopMs));
     };
 
     const wisselMs = leesMs("--hero-wissel-ms", 4000);

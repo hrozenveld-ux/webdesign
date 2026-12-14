@@ -536,17 +536,18 @@ body,
  * ========================================================================== */
 
 /* ---------- 4a. variabelen: tijden van de tekstfade ----------
-   → Hoe snel en wanneer het tekstpaneel na een beeldwissel verschijnt. Getallen in ms.
+   → Wanneer en hoe snel het tekstpaneel rond een beeldwissel uit- en infadet. Getallen in ms.
      Tijdlijn per wissel (t = 0: nieuw beeld begint in te faden, duur --hero-fade-ms):
-       0 ………… paneel fadet uit in --hero-tekst-uit-ms
-       daarna … paneel springt onzichtbaar naar zijn nieuwe plek / tekst (4c, 4d)
-       --hero-tekst-vertraging-ms … paneel fadet in, duur --hero-tekst-in-ms
-     Vertraging wordt nooit korter dan uit (hero.js bewaakt dat).
-     Wil je de tekst pas als het beeld helemaal staat? Zet vertraging = --hero-fade-ms (1800).
+       −voorloop ……… paneel begint uit te faden, duur --hero-tekst-uit-ms
+       0 …………………… beeldwissel; paneel springt onzichtbaar naar nieuwe plek / tekst (4c, 4d)
+       +vertraging …… paneel begint in te faden, duur --hero-tekst-in-ms
+     Houd uit ≤ voorloop, dan is de tekst weg vóór het beeld wisselt (anders wacht de
+     sprong tot het uitfaden klaar is; hero.js bewaakt dat).
      Alleen bij beweging: met "beweging beperken" (prefers-reduced-motion) wisselt er niets. */
 .geen-leeg[data-podium-hero] {
-  --hero-tekst-uit-ms: 250;         /* uitfaden van het oude paneel */
-  --hero-tekst-vertraging-ms: 250;  /* start infaden, gerekend vanaf de beeldwissel */
+  --hero-tekst-voorloop-ms: 250;    /* start uitfaden, zoveel vóór de beeldwissel */
+  --hero-tekst-uit-ms: 250;         /* duur van het uitfaden */
+  --hero-tekst-vertraging-ms: 250;  /* start infaden, zoveel ná de beeldwissel */
   --hero-tekst-in-ms: 660;          /* duur van het infaden */
 }
 
