@@ -288,6 +288,19 @@ export async function toevoegenAanSite(opts) {
   return postApplyJson(body);
 }
 
+/**
+ * Tekst van één element (tekst-id) opslaan in index.php + i18n/*.nl.json. Opmaak blijft.
+ * @param {{ site: string, id: string, tekst: string }} opts
+ */
+export async function saveTekstOnSite(opts) {
+  return postApplyJson({
+    site: opts.site,
+    applyMode: "tekst-opslaan",
+    id: String(opts.id ?? ""),
+    tekst: String(opts.tekst ?? ""),
+  });
+}
+
 export function htmlIsDeployable(html) {
   const t = String(html ?? "").trim();
   if (!t) return false;

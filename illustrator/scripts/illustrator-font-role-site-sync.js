@@ -16,15 +16,26 @@ function dataRoleElementen(html) {
 
 /** @param {string} html @param {string} dataRole */
 export function readTextForDataRoleFromHtml(html, dataRole) {
-  if (!html || !dataRole) return "";
+  return readSourceForDataRoleFromHtml(html, dataRole).tekst;
+}
+
+/**
+ * Eerste element met deze data-role en tekst: de tekst plus het tekst-id (leeg als het
+ * element geen id heeft; dan kan "Tekst opslaan" niet).
+ * @param {string} html @param {string} dataRole
+ * @returns {{ tekst: string, id: string }}
+ */
+export function readSourceForDataRoleFromHtml(html, dataRole) {
+  if (!html || !dataRole) return { tekst: "", id: "" };
   for (const el of dataRoleElementen(html)) {
     if (!dataRoleMatches(el.getAttribute("data-role"), dataRole)) continue;
     // Na een overzet: bron-tekst in data-tekst; anders de hoofdlaag (lagen herhalen de tekst).
     const hoofd = el.querySelector(".fontlab-glyph__vlak, .fontlab-sier__vlak, .fontlab-crystal__body");
     const text = (el.getAttribute("data-tekst") ?? hoofd?.textContent ?? el.textContent ?? "").trim();
-    if (text) return text;
+    // Spiegel (bv. mobiel menu) zonder eigen id: data-tekst-for wijst naar het tekst-id.
+    if (text) return { tekst: text, id: el.id || el.getAttribute("data-tekst-for") || "" };
   }
-  return "";
+  return { tekst: "", id: "" };
 }
 
 /** @param {Element|null} el */

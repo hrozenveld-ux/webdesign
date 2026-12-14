@@ -112,7 +112,11 @@
               </div>
               <div class="voorbeeld-meta__rij illustrator-meta__rij--font-role-tekst">
                 <label class="illustrator-font-role-tekst__label" for="font-role-tekst">Tekst voor rol</label>
-                <input id="font-role-tekst" type="text" autocomplete="off" spellcheck="true" value="Voorbeeld tekst 357" placeholder="Typ tekst…" data-pane="font" data-pane-keuze="font-role" disabled />
+                <textarea id="font-role-tekst" rows="2" autocomplete="off" spellcheck="true" placeholder="Typ tekst…" data-pane="font" data-pane-keuze="font-role" disabled>Voorbeeld tekst 357</textarea>
+                <div class="illustrator-font-role-tekst__acties">
+                  <button type="button" id="font-role-tekst-opslaan" class="voorbeeld-meta__code-knop" disabled>Tekst opslaan</button>
+                  <span id="font-role-tekst-bron" class="illustrator-font-role-tekst__bron" aria-live="polite"></span>
+                </div>
               </div>
               <p class="illustrator-i18n-link">
                 <a id="illustrator-i18n-link" href="../websites/" target="_blank">Teksten per taal (HTML)</a>

@@ -101,9 +101,9 @@
                 </span>
               </a>
               <nav class="menubalk__nav menubalk__nav--rij" data-aria-id="AR-hoofdnavigatie" aria-label="Hoofdnavigatie">
-                <a href="#PR1"><span id="MN-home" class="tekst-div" data-role="menu">HOME</span></a>
+                <a href="#PR1"><span id="MN-home" class="tekst-div" data-role="menu">Home</span></a>
                 <div class="menubalk__groep menubalk__groep--has-sub">
-                  <a href="#PR3" class="menubalk__knop"><span id="MN-particulier" class="tekst-div" data-role="menu">PARTICULIER</span></a>
+                  <a href="#PR3" class="menubalk__knop"><span id="MN-particulier" class="tekst-div" data-role="menu">Particulier</span></a>
                   <ul class="menubalk__sub" data-aria-id="AR-particulier" aria-label="Particulier">
                     <li>
                       <a href="#bruidswerk"><span id="MN-bruidswerk" class="tekst-div" data-role="menu">Bruidswerk</span></a>
@@ -114,7 +114,7 @@
                   </ul>
                 </div>
                 <div class="menubalk__groep menubalk__groep--has-sub">
-                  <a href="#PR2" class="menubalk__knop"><span id="MN-zakelijk" class="tekst-div" data-role="menu">ZAKELIJK</span></a>
+                  <a href="#PR2" class="menubalk__knop"><span id="MN-zakelijk" class="tekst-div" data-role="menu">Zakelijk</span></a>
                   <ul class="menubalk__sub" data-aria-id="AR-zakelijk" aria-label="Zakelijk">
                     <li>
                       <a href="#PR4"><span id="MN-abonnementen" class="tekst-div" data-role="menu">Abonnementen</span></a>
@@ -123,7 +123,7 @@
                 </div>
                 <div class="menubalk__groep menubalk__groep--has-sub menubalk__groep--info">
                   <button type="button" class="menubalk__knop" aria-haspopup="true">
-                    <span id="MN-info" class="tekst-div" data-role="menu">INFO</span>
+                    <span id="MN-info" class="tekst-div" data-role="menu">Info</span>
                   </button>
                   <ul class="menubalk__sub" data-aria-id="AR-info" aria-label="Info">
                     <li>
@@ -148,8 +148,8 @@
               </div>
             </div>
             <div id="menubalk-paneel-campo" class="menubalk__paneel" hidden>
-              <a href="#PR1"><span class="tekst-div" data-tekst-for="MN-home" data-role="menu">HOME</span></a>
-              <a href="#PR3"><span class="tekst-div" data-tekst-for="MN-particulier" data-role="menu">PARTICULIER</span></a>
+              <a href="#PR1"><span class="tekst-div" data-tekst-for="MN-home" data-role="menu">Home</span></a>
+              <a href="#PR3"><span class="tekst-div" data-tekst-for="MN-particulier" data-role="menu">Particulier</span></a>
               <ul class="menubalk__sub-mob">
                 <li>
                   <a href="#bruidswerk"><span class="tekst-div" data-tekst-for="MN-bruidswerk" data-role="menu">Bruidswerk</span></a>
@@ -158,14 +158,14 @@
                   <a href="#rouwwerk"><span class="tekst-div" data-tekst-for="MN-rouwwerk" data-role="menu">Rouwwerk</span></a>
                 </li>
               </ul>
-              <a href="#PR2"><span class="tekst-div" data-tekst-for="MN-zakelijk" data-role="menu">ZAKELIJK</span></a>
+              <a href="#PR2"><span class="tekst-div" data-tekst-for="MN-zakelijk" data-role="menu">Zakelijk</span></a>
               <ul class="menubalk__sub-mob">
                 <li>
                   <a href="#PR4"><span class="tekst-div" data-tekst-for="MN-abonnementen" data-role="menu">Abonnementen</span></a>
                 </li>
               </ul>
               <button type="button" class="menubalk__knop menubalk__knop--info-mob" aria-expanded="false">
-                <span class="tekst-div" data-tekst-for="MN-info" data-role="menu">INFO</span>
+                <span class="tekst-div" data-tekst-for="MN-info" data-role="menu">Info</span>
               </button>
               <ul class="menubalk__sub-mob" hidden>
                 <li>

@@ -17,11 +17,11 @@
     },
     "MN-home": {
         "role": "menu",
-        "text": "HOME"
+        "text": "Home"
     },
     "MN-particulier": {
         "role": "menu",
-        "text": "PARTICULIER"
+        "text": "Particulier"
     },
     "MN-bruidswerk": {
         "role": "menu",
@@ -33,7 +33,7 @@
     },
     "MN-zakelijk": {
         "role": "menu",
-        "text": "ZAKELIJK"
+        "text": "Zakelijk"
     },
     "MN-abonnementen": {
         "role": "menu",
@@ -41,7 +41,7 @@
     },
     "MN-info": {
         "role": "menu",
-        "text": "INFO"
+        "text": "Info"
     },
     "MN-contact": {
         "role": "menu",
