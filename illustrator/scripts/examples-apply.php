@@ -991,11 +991,13 @@ function tekst_opslaan_in_index(string $index, string $id, string $tekst): array
 
 /**
  * Glas van één podiumrij (paneel- en knopdoorzichtigheid) in de style van de rij zetten:
- * --glas-dekking (0–1) en --glas-blur-mil (× --xw). null = declaratie weghalen (sitestandaard).
+ * --glas-dekking (0–1) en --glas-blur-mil (× --xw), en bij fotorijen eventueel
+ * --rij-veil-kleur/-dekking en --rij-rand-mil/-kleur. $tokens = naam => waarde;
+ * null = declaratie weghalen (sitestandaard). Tokens die niet in $tokens staan blijven.
  * Gerichte vervanging in de broncode: alleen het style-attribuut van de openingstag verandert.
  * @return array{html: string, style: string, error: string}
  */
-function rij_glas_in_index(string $index, string $id, ?float $dekking, ?float $blurMil): array
+function rij_glas_in_index(string $index, string $id, array $tokens): array
 {
     $qid = preg_quote($id, '/');
     $re = '/<[a-zA-Z][\w-]*\b[^>]*\sid="' . $qid . '"[^>]*>/';
@@ -1010,16 +1012,22 @@ function rij_glas_in_index(string $index, string $id, ?float $dekking, ?float $b
     if (preg_match('/\sstyle="([^"]*)"/', $open, $m)) {
         $style = $m[1];
     }
+    // Beheerde tokens eruit; de rest van de style blijft in volgorde staan.
+    $beheerd = array_map('strtolower', array_keys($tokens));
     $decls = array_values(array_filter(
         array_map('trim', explode(';', $style)),
-        static fn (string $d): bool => $d !== '' && !preg_match('/^--glas-(dekking|blur-mil)\s*:/i', $d)
+        static function (string $d) use ($beheerd): bool {
+            if ($d === '') {
+                return false;
+            }
+            $naam = strtolower(trim(explode(':', $d, 2)[0]));
+            return !in_array($naam, $beheerd, true);
+        }
     ));
-    $fmt = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, '.', ''), '0'), '.');
-    if ($dekking !== null) {
-        $decls[] = '--glas-dekking: ' . $fmt($dekking);
-    }
-    if ($blurMil !== null) {
-        $decls[] = '--glas-blur-mil: ' . $fmt($blurMil);
+    foreach ($tokens as $naam => $waarde) {
+        if ($waarde !== null) {
+            $decls[] = $naam . ': ' . $waarde;
+        }
     }
     $nieuweStyle = implode('; ', $decls);
     if (preg_match('/\sstyle="[^"]*"/', $open)) {
@@ -2516,6 +2524,35 @@ if ($applyMode === 'rij-glas') {
         echo json_encode(['ok' => false, 'error' => 'Dekking moet tussen 0 en 1 liggen, vervaging tussen 0 en 40.'], JSON_UNESCAPED_UNICODE);
         exit;
     }
+    $fmt = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, '.', ''), '0'), '.');
+    /** @var array<string, string|null> $tokens  naam => waarde (null = weghalen) */
+    $tokens = [
+        '--glas-dekking' => $dekking === null ? null : $fmt($dekking),
+        '--glas-blur-mil' => $blurMil === null ? null : $fmt($blurMil),
+    ];
+    // Sluier en rand (fotorij): alleen als de client ze meestuurt, anders blijven ze staan.
+    if (array_key_exists('sluier', $data)) {
+        $s = is_array($data['sluier']) ? $data['sluier'] : [];
+        $hex = static function ($v): ?string {
+            if ($v === null || $v === '') {
+                return null;
+            }
+            return is_string($v) && preg_match('/^#[0-9a-f]{6}$/i', $v) ? strtolower($v) : '';
+        };
+        $vk = $hex($s['veilKleur'] ?? null);
+        $rk = $hex($s['randKleur'] ?? null);
+        $vd = $getal($s['veilDekking'] ?? null, 0.0, 1.0);
+        $rm = $getal($s['randMil'] ?? null, 0.0, 200.0);
+        if ($vk === '' || $rk === '' || ($vd !== null && is_nan($vd)) || ($rm !== null && is_nan($rm))) {
+            http_response_code(400);
+            echo json_encode(['ok' => false, 'error' => 'Sluier/rand: kleur als #rrggbb, dekking 0–1, rand 0–200.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        $tokens['--rij-veil-kleur'] = $vk;
+        $tokens['--rij-veil-dekking'] = $vd === null ? null : $fmt($vd);
+        $tokens['--rij-rand-mil'] = $rm === null ? null : $fmt($rm);
+        $tokens['--rij-rand-kleur'] = $rk;
+    }
     $indexPath = site_index_path($siteRoot);
     $index = $indexPath !== null ? file_get_contents($indexPath) : false;
     if ($index === false) {
@@ -2523,7 +2560,7 @@ if ($applyMode === 'rij-glas') {
         echo json_encode(['ok' => false, 'error' => 'index.php ontbreekt of is onleesbaar'], JSON_UNESCAPED_UNICODE);
         exit;
     }
-    $res = rij_glas_in_index($index, $id, $dekking, $blurMil);
+    $res = rij_glas_in_index($index, $id, $tokens);
     if ($res['error'] !== '') {
         http_response_code(422);
         echo json_encode(['ok' => false, 'error' => $res['error']], JSON_UNESCAPED_UNICODE);

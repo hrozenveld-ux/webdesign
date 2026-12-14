@@ -304,9 +304,11 @@ export async function saveTekstOnSite(opts) {
 }
 
 /**
- * Glas van één podiumrij opslaan: --glas-dekking / --glas-blur-mil in de style van de rij.
+ * Glas van één podiumrij opslaan: --glas-dekking / --glas-blur-mil in de style van de rij,
+ * en (als opts.sluier meegegeven is) --rij-veil-kleur/-dekking en --rij-rand-mil/-kleur.
  * null = sitestandaard (declaratie weghalen).
- * @param {{ site: string, id: string, dekking: number|null, blurMil: number|null }} opts
+ * @param {{ site: string, id: string, dekking: number|null, blurMil: number|null,
+ *   sluier?: { veilKleur: string|null, veilDekking: number|null, randMil: number|null, randKleur: string|null } }} opts
  */
 export async function saveRijGlasOnSite(opts) {
   return postApplyJson({
@@ -315,6 +317,7 @@ export async function saveRijGlasOnSite(opts) {
     id: String(opts.id ?? ""),
     dekking: opts.dekking,
     blurMil: opts.blurMil,
+    ...(opts.sluier ? { sluier: opts.sluier } : {}),
   });
 }
 

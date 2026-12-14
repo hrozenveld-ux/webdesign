@@ -9,6 +9,8 @@
  * exports:   renderRijProps, cssVoorDecl
  * ============================================================ */
 
+import { maakKleurVeld } from "./illustrator-kleur-veld.js";
+
 /** @typedef {number|string|{hex:string,alpha:number}|number[]|null} DeclWaarde */
 /** @typedef {Record<string, DeclWaarde>} Decls */
 
@@ -208,10 +210,7 @@ export function renderRijProps(mount, { el, xwPx, pending, onDecl }) {
     const start = huidig ?? (uitCss && uitCss.alpha > 0 ? uitCss : { hex: "#ffffff", alpha: 0 });
     const wrap = document.createElement("div");
     wrap.className = "illustrator-rij-props__kleur";
-    const picker = document.createElement("input");
-    picker.type = "color";
-    picker.value = start.hex;
-    picker.setAttribute("aria-label", label);
+    const veld = maakKleurVeld({ label, waarde: start.hex, onKleur: () => stuur() });
     const dek = document.createElement("input");
     dek.type = "range";
     dek.min = "0";
@@ -221,10 +220,9 @@ export function renderRijProps(mount, { el, xwPx, pending, onDecl }) {
     dek.title = "Dekking";
     dek.setAttribute("aria-label", `${label} — dekking`);
     dek.hidden = !metDekking;
-    const stuur = () => zet({ [prop]: { hex: picker.value.toLowerCase(), alpha: Number(dek.value) / 100 } });
-    picker.addEventListener("input", stuur);
+    const stuur = () => zet({ [prop]: { hex: veld.waarde(), alpha: Number(dek.value) / 100 } });
     dek.addEventListener("input", stuur);
-    wrap.append(picker, dek);
+    wrap.append(veld.el, dek);
     rij(g, label, [prop], wrap);
   }
 
