@@ -72,7 +72,7 @@ export const ILLUSTRATOR_TEKST_TEMPLATES = [
   {
     id: "tekst-knop",
     label: "Knop — enkel",
-    html: `<button type="button" id="tpl-tekst-knop-shell" class="panel-ui__knop" data-tekst-for="tpl-tekst-knop-tekst" data-speech-click>
+    html: `<button type="button" id="tpl-tekst-knop-shell" class="panel-ui__knop" data-knop="primair" data-tekst-for="tpl-tekst-knop-tekst">
   <span id="tpl-tekst-knop-tekst" class="tekst-div" data-role="txt" data-panel-for="tpl-tekst-knop-shell" data-speech-hover>${TEKST_PLACEHOLDER}</span>
 </button>`,
     ...DEPLOY_PANEL,
@@ -81,10 +81,10 @@ export const ILLUSTRATOR_TEKST_TEMPLATES = [
     id: "tekst-knoppen-2",
     label: "Knoppen — duo",
     html: `<div id="tpl-tekst-knoppen-2-shell" class="panel-ui__knopen" data-tekst-knoppen>
-  <button type="button" id="tpl-tekst-knoppen-2-knop-0" class="panel-ui__knop" data-tekst-for="tpl-tekst-knoppen-2-tekst-0" data-speech-click>
+  <button type="button" id="tpl-tekst-knoppen-2-knop-0" class="panel-ui__knop" data-knop="primair" data-tekst-for="tpl-tekst-knoppen-2-tekst-0">
     <span id="tpl-tekst-knoppen-2-tekst-0" class="tekst-div" data-role="txt" data-panel-for="tpl-tekst-knoppen-2-knop-0" data-speech-hover>${TEKST_PLACEHOLDER}</span>
   </button>
-  <button type="button" id="tpl-tekst-knoppen-2-knop-1" class="panel-ui__knop panel-ui__knop--sec" data-tekst-for="tpl-tekst-knoppen-2-tekst-1" data-speech-click>
+  <button type="button" id="tpl-tekst-knoppen-2-knop-1" class="panel-ui__knop panel-ui__knop--sec" data-knop="primair" data-tekst-for="tpl-tekst-knoppen-2-tekst-1">
     <span id="tpl-tekst-knoppen-2-tekst-1" class="tekst-div" data-role="txt" data-panel-for="tpl-tekst-knoppen-2-knop-1" data-speech-hover>${TEKST_PLACEHOLDER}</span>
   </button>
 </div>`,

@@ -29,7 +29,7 @@ const START_SLUIER = { veilKleur: "#ffffff", veilDekking: 0.35, randMil: 10, ran
 const SITE_SLUIER = { kleur: [18, 12, 16], dekking: 0.55 };
 /** Lichte tekst op glaspanelen (--campo-licht). */
 const TEKST_LICHT = [240, 232, 224];
-/** Knoptekst als de rol "knop" geen kleur heeft. */
+/** Knoptekst als knopstijl "primair" geen kleur heeft. */
 const KNOPTEKST_FALLBACK = [250, 2, 124];
 const WCAG_AA = 4.5;
 
@@ -102,13 +102,13 @@ function gelijk(a, b) {
   return Object.keys(a).every((k) => a[k] === b[k]);
 }
 
-/** Kleur van rol "knop" uit websites/<site>/scripts/dataroles.css. @param {string} siteId */
+/** Tekstkleur van knopstijl "primair" (glasknop) uit websites/<site>/scripts/dataroles.css. @param {string} siteId */
 async function knoptekstKleur(siteId) {
   try {
     const r = await fetch(siteUrl(`${siteId}/scripts/dataroles.css`).href, { cache: "no-store" });
     if (!r.ok) return KNOPTEKST_FALLBACK;
     const css = await r.text();
-    const blok = /\[data-role="knop"[^\]]*\]\s*\{([^}]*)\}/i.exec(css)?.[1] ?? "";
+    const blok = /\[data-knop="primair"[^\]]*\]\s*\{([^}]*)\}/i.exec(css)?.[1] ?? "";
     const m = /(?:^|[;\s])color:\s*rgb\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i.exec(blok);
     if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
     const hex = /(?:^|[;\s])color:\s*#([0-9a-f]{6})\b/i.exec(blok)?.[1];
