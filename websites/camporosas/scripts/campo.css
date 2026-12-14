@@ -38,11 +38,11 @@
  *   taupe   #6e635d op licht #f0e8e0 ............ 4,8:1
  *   roze    #c80263 op licht #f0e8e0 ............ 4,75:1
  *   fuchsia #fa027c op paneel #120c10 ........... 4,94:1  (knoptekst)
- *   fuchsia op glasknop in fotopaneel (PR3/PR6) .. ≥ 4,63:1 (ook bij witte foto)
+ *   fuchsia op glasknop in fotopaneel (PR3/PR6) .. ≥ 4,75:1 (gemeten, witte sluier)
  *   licht   #f0e8e0 op paneel #120c10 ........... 15,96:1
  *   knop    #120c10 tegen licht #f0e8e0 ......... 15,96:1 (rand van de knop)
- *   glaspaneel op foto: foto onder 55% sluier, paneel 92% dekkend → slechtst denkbaar
- *   (witte foto) nog ≥ 4,5:1 voor fuchsia en ≥ 12:1 voor licht.
+ *   glaspaneel op foto (hero, PR3, PR6): glas 70% dekkend, tekst licht → gemeten op PR3
+ *   met witte sluier 35%: ≥ 6,4:1 (tekst), knop ≥ 4,75:1. Bij 58% zakt licht naar 4,2:1.
  * Let op: #c80263 op #120c10 is maar 3,36:1. Daarom op donker altijd --campo-fuchsia.
  * ========================================================================== */
 
@@ -85,10 +85,12 @@
      --glas-dekking (0–1) en --glas-blur-mil (× --xw) in de style van de rij. Zonder eigen
      waarde gelden de standaarden hieronder. */
   --campo-glas-rgb: 18 12 16;
-  --campo-glas-hero-dekking: 0.58;   /* hero-glasblokken (4c) en knoppen (2e) */
-  --campo-glas-rij-dekking: 0.92;    /* glaspanelen in fotorijen (2d) */
+  --campo-glas-dekking: 0.7;         /* één kleur voor álle glaspanelen; ≥ 0,7 nodig voor AA op witte sluier */
+  --campo-glas-hero-dekking: var(--campo-glas-dekking);   /* hero-glasblokken (4c) en knoppen (2e) */
+  --campo-glas-rij-dekking: var(--campo-glas-dekking);    /* glaspanelen in fotorijen (2d) */
   --campo-glas-blur-mil: 3;
-  --campo-sluier: rgb(18 12 16 / 0.55);
+  --campo-sluier-kleur: #120c10;     /* standaard-sluier van fotorijen (2d) */
+  --campo-sluier-dekking: 0.55;
   --campo-lijn: calc(var(--fh) * 0.06);
   --campo-hoek: calc(var(--fh) * 0.5);
 }
@@ -249,12 +251,20 @@ body,
 /* → Foto als achtergrond met donkere sluier; tekst staat op glaspanelen (.rij__paneel).
    → De foto zelf staat per rij: zie PR3 (.rij--particulier) en PR6 (.rij--over). */
 
+/* → Sluier en rand per rij instelbaar (illustrator links: "Glas"), zoals --hero-veil-* op PR1:
+     --rij-veil-kleur (hex), --rij-veil-dekking (0–1), --rij-rand-mil (× --xw), --rij-rand-kleur.
+     Zonder eigen waarde: donkere sluier (--campo-sluier-*, 1b) en geen rand.
+   → --rij-sluier is de laag die 6a/9a vóór de foto zetten. */
+
 .rij--foto {
+  --rij-sluier: linear-gradient(var(--rij-veil-mix), var(--rij-veil-mix));
+  --rij-veil-mix: color-mix(in srgb, var(--rij-veil-kleur, var(--campo-sluier-kleur)) calc(var(--rij-veil-dekking, var(--campo-sluier-dekking)) * 100%), transparent);
   color: var(--campo-licht);
   background-color: var(--campo-paneel);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 calc(var(--rij-rand-mil, 0) * var(--xw)) var(--rij-rand-kleur, transparent);
 }
 
 .rij__paneel {
@@ -268,11 +278,11 @@ body,
   border-radius: var(--campo-hoek);
 }
 
-.rij--foto .rij__boven [data-role="ptxt" i],
-.rij--foto .rij__kop,
-.rij--foto .rij__kaartkop {
-  color: var(--campo-fuchsia);
-  -webkit-text-fill-color: var(--campo-fuchsia);
+/* Alle tekst op fotopanelen licht, zoals in de hero. Fuchsia en taupe halen op glas van 0,7
+   boven een lichte foto geen 3:1 (gemeten 14-12: fuchsia ±2:1, taupe ±1,2:1); licht ≥ 6,4:1. */
+.rij--foto .rij__paneel [data-role]:not([data-role="knop" i]) {
+  color: var(--campo-licht);
+  -webkit-text-fill-color: var(--campo-licht);
 }
 
 /* ---------- 2e. knop: doorschijnend glas zoals de hero-panelen, fuchsia tekst (tekststijl via data-role "knop") ----------
@@ -917,10 +927,10 @@ body,
  * ========================================================================== */
 
 /* ---------- 6a. achtergrondfoto ----------
-   → Foto wisselen: pas de url() aan. De sluier (--campo-sluier) houdt de tekst leesbaar. */
+   → Foto wisselen: pas de url() aan. De sluier (2d: --rij-veil-*) houdt de tekst leesbaar. */
 
 .rij--particulier {
-  background-image: linear-gradient(var(--campo-sluier), var(--campo-sluier)), url("../multimedia/images/hero3.png");
+  background-image: var(--rij-sluier), url("../multimedia/images/hero3.png");
 }
 
 /* ---------- 6b. kaarten (bruidswerk, rouwwerk) ----------
@@ -1052,7 +1062,7 @@ body,
    → Foto wisselen: pas de url() aan. */
 
 .rij--over {
-  background-image: linear-gradient(var(--campo-sluier), var(--campo-sluier)), url("../multimedia/images/over-tuin.webp");
+  background-image: var(--rij-sluier), url("../multimedia/images/over-tuin.webp");
 }
 
 

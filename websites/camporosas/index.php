@@ -267,7 +267,7 @@ Maak eventueel een afspraak en kom langs.</span>
 
 <!-- PR3–PR7: rijen in de stijl van PR1/PR2 (opmaak: scripts/campo.css, knoppen: data-role "knop").
      Teksten zijn voorlopig: pas ze aan in de nl-sheet (i18n/home.nl.html). -->
-<section id="PR3" class="rij rij--foto rij--particulier" aria-labelledby="PR3-kop">
+<section id="PR3" class="rij rij--foto rij--particulier" style="--rij-veil-kleur: #ffffff; --rij-veil-dekking: 0.35; --rij-rand-mil: 10; --rij-rand-kleur: #ffffff" aria-labelledby="PR3-kop">
               <div class="rij__binnen">
               <div class="rij__paneel rij__kopblok">
                 <p class="rij__boven"><span id="PR3-boven" class="tekst-div" data-role="sub">Voor particulieren</span></p>
