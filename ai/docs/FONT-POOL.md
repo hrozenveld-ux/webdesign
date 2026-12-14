@@ -26,7 +26,8 @@ Legenda:
 | Liberation Serif Italic | OFL 1.1 | backbone |
 | Lusitana | OFL 1.1 | backbone |
 | Neuton | OFL 1.1 | backbone |
-| Philosopher | OFL 1.1 | backbone |
+| Philosopher | OFL 1.1 (gecontroleerd 14-12-2026, OFL-Philosopher.txt) | backbone (v1.000 ttf), camporosas (v2.001 woff2, 4 stijlen) |
+| Red Rose (Jaikishan Patel) | OFL 1.1 (gecontroleerd 14-12-2026, OFL-RedRose.txt) | backbone, camporosas (variabel woff2, 300–700) |
 | **Primer Print** (Ray Larabie) | **CC0, publiek domein** | backbone, **teruggezet**: het stond bij de verwijderde fonts, dat was te streng |
 
 ## 2. Geel — mag, met naamsvermelding

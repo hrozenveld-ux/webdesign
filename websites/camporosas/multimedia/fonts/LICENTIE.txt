@@ -44,3 +44,9 @@ Anita NL semi square.ttf
     Licentie: CC BY-SA 4.0 (verplicht, ShareAlike): het aangepaste font valt onder dezelfde licentie;
     naamsvermelding van Gustavo Paz L. blijft verplicht, met de vermelding dat het font is aangepast.
     Het origineel (Anita semi square.ttf) blijft ongewijzigd naast deze versie staan. Bouwscript: tools/eenmalig/anita-nl-bouw.py
+
+# Toegevoegd 14-12-2026 (hero-tekstpanelen Campo Rosas)
+RedRose-VariableFont_wght.woff2
+    Red Rose (variabel, gewicht 300–700) — Jaikishan Patel / The Red Rose Project Authors (github.com/magictype/redrose). SIL OFL 1.1 (OFL-RedRose.txt). Bron: Google Fonts-repository, omgezet naar woff2. Bevat ë ï ö ’ – — €.
+Philosopher-Regular.woff2, -Italic, -Bold, -BoldItalic
+    Philosopher (versie 2.001) — Jovanny Lemonad. SIL OFL 1.1 (OFL-Philosopher.txt). Bron: Google Fonts-repository, omgezet naar woff2. Bevat ë ï ö ’ – — €.
