@@ -20,7 +20,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
-    <link rel="stylesheet" href="scripts/campo.css?v=4">
+    <link rel="stylesheet" href="scripts/campo.css?v=5">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud">Naar de inhoud</span></a>
@@ -188,7 +188,7 @@
             <span id="VL-uit" data-voorlees-als="aan" hidden>Voorlezen staat aan. Klik hier om te stoppen</span>
           </button>
           <!-- Vaste hero — buiten inject; examples/illustrator overschrijft dit niet. -->
-          <div class="geen-leeg" id="PR1" tabindex="-1" data-podium-hero data-podium-hero-beelden="multimedia/images/hero1.webp,multimedia/images/hero2.png,multimedia/images/hero3.png" style="--hero-inset-mil: 0; --hero-rand-mil: 10; --hero-rand-kleur: #ffffff; --hero-veil-dekking: 0.28; --hero-veil-gradient: rgb(255 252 250); --hero-blur-mil: 0; --hero-wissel-ms: 8000; --hero-fade-ms: 1800" role="region" data-aria-id="AR-hero" aria-label="Welkom bij Campo Rosas">
+          <div class="geen-leeg" id="PR1" tabindex="-1" data-podium-hero data-podium-hero-beelden="multimedia/images/hero1.webp,multimedia/images/hero2.png,multimedia/images/hero3.png" style="--hero-inset-mil: 0; --hero-rand-mil: 10; --hero-rand-kleur: #ffffff; --hero-veil-dekking: 0.35; --hero-veil-gradient: rgb(255 252 250); --hero-blur-mil: 0; --hero-wissel-ms: 8000; --hero-fade-ms: 1800" role="region" data-aria-id="AR-hero" aria-label="Welkom bij Campo Rosas">
             <div class="hero-paneel hero-paneel--0 is-zichtbaar" data-hero-paneel>
               <h1 class="hero-paneel__glas hero-paneel__tagline">
                 <span id="PR1-tagline" class="tekst-div" data-role="ptxt">Zijdebloemen voor thuis, bedrijf en bijzondere momenten</span>
