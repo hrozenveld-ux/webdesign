@@ -92,7 +92,7 @@
 body,
 .podium,
 .podium__vulling {
-  background: #f0e8e0;
+  background: var(--campo-licht);
 }
 
 /* ---------- 1d. menubalkhoogte --menubalk-h ----------
@@ -355,7 +355,7 @@ body,
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #f0e8e0;
+  background: var(--campo-licht);
   border-bottom: 1px solid rgb(130 118 110 / 0.22);
   box-shadow: 0 calc(var(--xw) * 2) calc(var(--xw) * 10) rgb(40 32 28 / 0.08);
   font-family: "Carlito", "Segoe UI", sans-serif;
@@ -463,7 +463,7 @@ body,
 .menubalk--campo.menubalk--1 .menubalk__sub a:hover {
   background: #2a2420;
   border-color: #2a2420;
-  color: #f0e8e0;
+  color: var(--campo-licht);
 }
 
 @media (orientation: landscape) and (min-width: 45.01em) {
@@ -506,7 +506,7 @@ body,
 }
 
 .menubalk--campo .menubalk__paneel {
-  background: #f0e8e0;
+  background: var(--campo-licht);
   border-bottom-color: rgb(130 118 110 / 0.25);
 }
 
@@ -575,7 +575,7 @@ body,
   font-weight: 400;
   font-size: clamp(0.95rem, 1.7vw, 1.2rem);
   line-height: 1.4;
-  color: #f0e8e0;
+  color: var(--campo-licht);
   background: rgb(18 12 16 / 0.58);
   backdrop-filter: blur(3px) saturate(1.1);
   -webkit-backdrop-filter: blur(3px) saturate(1.1);
@@ -645,12 +645,15 @@ body,
 
 /* ==========================================================================
  * 5. PR2 — BEDRIJVEN / ABONNEMENT (drie stappen)
- *    (breedte en hoogte staan ook inline op #PR2 in index.php; !important hieronder overschrijft die)
+ *    Breedte en hoogte staan ook inline op #PR2 in index.php: die schrijft de illustrator
+ *    (illustrator-layout-props.js) bij elke lay-outwijziging opnieuw. De !important-regels
+ *    hieronder houden PR2 toch over de volle breedte. Niet weghalen zolang de illustrator dat doet.
+ *    De hoogte komt wél uit de inline style (--rij-h-mil = 400); "height: auto" hieronder wint daar niet van.
  * ========================================================================== */
 
 /* ---------- 5a. rij en kleuren ----------
-   → Volle breedte, lichte achtergrond en de twee PR2-kleuren (--pr2-taupe, --pr2-roze).
-   → .pr2__binnen = breedte (900 mil) en binnenmarge, zoals .rij__binnen in 2a. */
+   → Volle breedte, lichte achtergrond, taupe tekst (kleuren uit 1b).
+   → Binnenvlak = bouwsteen .rij__binnen (2a); .pr2__binnen bevat alleen wat PR2 anders doet. */
 
 #PR2.pr2 {
   width: 100% !important;
@@ -666,24 +669,15 @@ body,
   justify-content: center;
   border-left: none;
   border-right: none;
-  /* WCAG 1.4.3: taupe en roze iets donkerder dan het origineel (var(--pr2-taupe) 3,7:1 / var(--pr2-roze) 3,2:1)
-     zodat alle tekst op #f0e8e0 minstens 4,5:1 haalt (taupe 4,8:1, roze 4,75:1, ook als knopachtergrond). */
-  --pr2-taupe: #6e635d;
-  --pr2-roze: #c80263;
-  background: #f0e8e0;
-  color: var(--pr2-taupe);
+  /* Kleuren uit 1b. WCAG 1.4.3: taupe 4,8:1 en roze 4,75:1 op licht (ook als knopachtergrond). */
+  background: var(--campo-licht);
+  color: var(--campo-taupe);
 }
 
+/* Afwijkend van .rij__binnen: minder ruimte boven/onder (ook staand), tekst niet gecentreerd. */
 .pr2__binnen {
-  box-sizing: border-box;
-  width: calc(var(--xw) * 900);
-  max-width: 100%;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(var(--yh) * 28);
   padding: calc(var(--yh) * 40) calc(var(--xw) * 36);
+  text-align: start;
 }
 
 /* ---------- 5b. kopblok ----------
@@ -710,21 +704,21 @@ body,
   letter-spacing: 0.18em;
   line-height: 1.2;
   text-transform: uppercase;
-  color: var(--pr2-roze);
+  color: var(--campo-roze);
 }
 
 /* A2 (WCAG 1.4.3, akkoord Hendrik 11-12): PR2-boven houdt de ptxt-opmaak, maar in roze,
    want de ptxt-kleur is gelijk aan de PR2-achtergrond (1:1). Roze op #f0e8e0 = 4,75:1. */
 #PR2 .pr2__boven [data-role="ptxt" i] {
-  color: var(--pr2-roze);
-  -webkit-text-fill-color: var(--pr2-roze);
+  color: var(--campo-roze);
+  -webkit-text-fill-color: var(--campo-roze);
 }
 
 .pr2__kop {
   font-size: calc(var(--fh-presentatie) * 1.65);
   font-weight: 500;
   line-height: 1.15;
-  color: var(--pr2-roze);
+  color: var(--campo-roze);
 }
 
 .pr2__lead {
@@ -732,7 +726,7 @@ body,
   max-width: calc(var(--xw) * 560);
   font-size: var(--fh);
   line-height: 1.45;
-  color: var(--pr2-taupe);
+  color: var(--campo-taupe);
 }
 
 .pr2__lijn {
@@ -740,7 +734,7 @@ body,
   height: 1px;
   margin: 0;
   border: 0;
-  background: var(--pr2-taupe);
+  background: var(--campo-taupe);
 }
 
 /* ---------- 5c. stappen 01 · 02 · 03 ----------
@@ -755,7 +749,7 @@ body,
 .pr2__stap {
   min-width: 0;
   padding-left: calc(var(--xw) * 20);
-  border-left: 1px solid var(--pr2-taupe);
+  border-left: 1px solid var(--campo-taupe);
 }
 
 .pr2__stap:first-child {
@@ -767,7 +761,7 @@ body,
   margin-bottom: calc(var(--yh) * 8);
   font-size: calc(var(--fh) * 2);
   line-height: 1;
-  color: var(--pr2-roze);
+  color: var(--campo-roze);
 }
 
 .pr2__stapkop {
@@ -775,13 +769,13 @@ body,
   font-size: calc(var(--fh) * 1.2);
   font-weight: 600;
   line-height: 1.2;
-  color: var(--pr2-roze);
+  color: var(--campo-roze);
 }
 
 .pr2__staptekst {
   font-size: calc(var(--fh) * 0.92);
   line-height: 1.4;
-  color: var(--pr2-taupe);
+  color: var(--campo-taupe);
 }
 
 /* ---------- 5d. knop ---------- */
@@ -799,7 +793,7 @@ body,
     padding-left: 0;
     padding-top: calc(var(--yh) * 16);
     border-left: none;
-    border-top: 1px solid var(--pr2-taupe);
+    border-top: 1px solid var(--campo-taupe);
   }
 
   .pr2__stap:first-child {
@@ -1100,7 +1094,7 @@ body,
 
 
 /* ==========================================================================
- * 11. FOOTER (FT) — bedrijfsgegevens + juridische links. Kleuren uit PR2, maten in --xw/--fh.
+ * 11. FOOTER (FT) — bedrijfsgegevens + juridische links. Kleuren uit 1b, maten in --xw/--fh.
  * ========================================================================== */
 
 /* ---------- 11a. opbouw ----------
@@ -1109,8 +1103,8 @@ body,
 .site-voet.geen-footer {
   min-height: 0;
   border: none;
-  border-top: 1px solid #6e635d;
-  background: #f0e8e0;
+  border-top: 1px solid var(--campo-taupe);
+  background: var(--campo-licht);
 }
 
 .site-voet .geen-footer__binnen {
@@ -1118,7 +1112,7 @@ body,
   max-width: 100%;
   margin-inline: auto;
   padding: calc(var(--yh) * 24) calc(var(--xw) * 36);
-  color: #6e635d; /* 4,8:1 op #f0e8e0 */
+  color: var(--campo-taupe); /* 4,8:1 op licht */
 }
 
 /* Ruimte onder de footer, zodat de vaste voorleesknop linksonder niets afdekt. */
@@ -1134,9 +1128,9 @@ body,
 }
 
 .site-voet a {
-  color: #6e635d;
+  color: var(--campo-taupe);
 }
 
 .site-voet a:hover {
-  color: #c80263;
+  color: var(--campo-roze);
 }

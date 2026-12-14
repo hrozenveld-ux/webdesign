@@ -20,7 +20,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
-    <link rel="stylesheet" href="scripts/campo.css?v=1">
+    <link rel="stylesheet" href="scripts/campo.css?v=2">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud">Naar de inhoud</span></a>
@@ -208,7 +208,7 @@ Maak eventueel een afspraak en kom langs.</span>
           </div>
 
 <div id="PR2" class="geen-gecentreerd pr2" style="width: calc(var(--xw) * 900); max-width: 100%; margin-inline: auto; align-self: center; --rij-h-mil: 400; height: calc(var(--xw) * 400); min-height: calc(var(--xw) * 400);">
-              <div class="pr2__binnen">
+              <div class="rij__binnen pr2__binnen">
               <div class="pr2__kopblok">
                 <p class="pr2__boven">
                   <span id="PR2-boven" class="tekst-div" data-role="ptxt">Voor bedrijven</span>
