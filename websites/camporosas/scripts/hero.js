@@ -1,6 +1,7 @@
 /* ============================================================
  * module:    hero
- * doel:      podium-hero — wisselende achtergrondbeelden (crossfade)
+ * doel:      podium-hero — wisselende achtergrondbeelden (crossfade), tekstpaneel dat na
+ *            elke beeldwissel geleidelijk infadet, pauzeknop [data-hero-pauze]
  * exports:   initPodiumHero
  * gebruikt:  kern/dom.js
  * INDEX
@@ -52,23 +53,50 @@ export function initPodiumHero(root = document) {
     };
     zetPaneel(0);
 
+    const leesMs = (naam, fallback, min = 1) => {
+      const v = parseFloat(getComputedStyle(el).getPropertyValue(naam));
+      return Number.isFinite(v) && v >= min ? v : fallback;
+    };
+
     if (beelden.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       ACTIEF.set(el, () => {});
       continue;
     }
 
+    // Tekstfade: tijden staan als --hero-tekst-… in scripts/campo.css (sectie 4a).
+    //   uit:        paneel vervaagt kort (de nieuwe plek/tekst springt dan niet zichtbaar)
+    //   vertraging: na zoveel ms (gerekend vanaf de start van de beeldwissel) fadet het paneel in
+    //   in:         duur van het infaden (alleen CSS; JS hoeft die niet te kennen)
+    // Het paneel blijft in de toegankelijkheidsboom (alleen opacity), dus voorlezen werkt altijd.
+    const tekstUitMs = leesMs("--hero-tekst-uit-ms", 500, 0);
+    const tekstVertragingMs = Math.max(leesMs("--hero-tekst-vertraging-ms", 1500, 0), tekstUitMs);
+    /** @type {number[]} */
+    let tekstTimers = [];
+    const stopTekstTimers = () => {
+      for (const t of tekstTimers) window.clearTimeout(t);
+      tekstTimers = [];
+    };
+    /** Paneel weg (fade-uit), op de nieuwe plek zetten, en na de vertraging weer infaden. */
+    const tekstWissel = (i) => {
+      if (!(paneel instanceof HTMLElement)) return;
+      stopTekstTimers();
+      paneel.classList.add("is-tekst-uit");
+      tekstTimers.push(
+        window.setTimeout(() => zetPaneel(i), tekstUitMs),
+        window.setTimeout(() => paneel.classList.remove("is-tekst-uit"), tekstVertragingMs),
+      );
+    };
+
+    // Eerste beeld: geen fade. Het paneel staat al op het scherm voordat dit script draait;
+    // eerst verbergen en dan infaden zou een flits geven.
+
     let idx = 0;
     let boven = laagA;
     let onder = laagB;
 
-    const leesMs = (naam, fallback) => {
-      const v = parseFloat(getComputedStyle(el).getPropertyValue(naam));
-      return Number.isFinite(v) && v > 0 ? v : fallback;
-    };
-
     const stap = () => {
       idx = (idx + 1) % beelden.length;
-      zetPaneel(idx);
+      tekstWissel(idx);
       onder.style.backgroundImage = `url('${beelden[idx].replace(/'/g, "%27")}')`;
       onder.style.backgroundSize = "cover";
       onder.style.backgroundPosition = "center";
@@ -83,7 +111,41 @@ export function initPodiumHero(root = document) {
     };
 
     const wisselMs = leesMs("--hero-wissel-ms", 4000);
-    const id = window.setInterval(stap, wisselMs);
-    ACTIEF.set(el, () => window.clearInterval(id));
+    /** @type {number | undefined} */
+    let id = window.setInterval(stap, wisselMs);
+    const stopWissel = () => {
+      window.clearInterval(id);
+      id = undefined;
+    };
+    ACTIEF.set(el, () => {
+      stopWissel();
+      stopTekstTimers();
+    });
+
+    // Pauzeknop (WCAG 2.2.2): wissel stoppen en hervatten. Een lopende tekstfade maakt
+    // pauze bewust áf (anders blijft het paneel onzichtbaar); daarna beweegt er niets meer.
+    // Afspelen = meteen een nieuwe wissel, met dezelfde tekstfade. De zichtbare tekst wisselt
+    // ("Beelden pauzeren" ↔ "Beelden afspelen"), net als de voorleesknop: geen aria-pressed.
+    const knop = el.querySelector("[data-hero-pauze]");
+    if (knop instanceof HTMLButtonElement) {
+      const zetKnop = (pauze) => {
+        knop.toggleAttribute("data-pauze", pauze);
+        for (const s of knop.querySelectorAll("[data-hero-pauze-als]")) {
+          if (s instanceof HTMLElement) s.hidden = s.dataset.heroPauzeAls !== (pauze ? "pauze" : "loopt");
+        }
+      };
+      zetKnop(false);
+      knop.hidden = false;
+      knop.addEventListener("click", () => {
+        if (id === undefined) {
+          stap();
+          id = window.setInterval(stap, wisselMs);
+          zetKnop(false);
+        } else {
+          stopWissel();
+          zetKnop(true);
+        }
+      });
+    }
   }
 }

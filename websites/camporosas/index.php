@@ -20,7 +20,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
-    <link rel="stylesheet" href="scripts/campo.css?v=1">
+    <link rel="stylesheet" href="scripts/campo.css?v=2">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud">Naar de inhoud</span></a>
@@ -205,6 +205,13 @@ Bekijk onze collecties en de abonnementen.
 Maak eventueel een afspraak en kom langs.</span>
               </p>
             </div>
+            <!-- Pauzeknop (scripts/hero.js, WCAG 2.2.2): alleen zichtbaar als de beelden wisselen. -->
+            <button type="button" class="hero-pauze" data-hero-pauze hidden>
+              <span class="hero-pauze__icoon" data-hero-pauze-als="loopt" aria-hidden="true">⏸</span>
+              <span class="hero-pauze__icoon" data-hero-pauze-als="pauze" aria-hidden="true" hidden>▶</span>
+              <span id="PR1-pauze" data-hero-pauze-als="loopt">Beelden pauzeren</span>
+              <span id="PR1-verder" data-hero-pauze-als="pauze" hidden>Beelden afspelen</span>
+            </button>
           </div>
 
 <div id="PR2" class="geen-gecentreerd pr2" style="width: calc(var(--xw) * 900); max-width: 100%; margin-inline: auto; align-self: center; --rij-h-mil: 400; height: calc(var(--xw) * 400); min-height: calc(var(--xw) * 400);">
