@@ -591,6 +591,72 @@ function datarole_regel(string $role, array $decls): string
     return $r . '}';
 }
 
+/**
+ * Elk rolblok zet al deze tekst-eigenschappen, zodat een rol nergens iets van zijn plek erft
+ * (rij, kop, paneel). Wat het paneel niet zet, krijgt deze neutrale waarde.
+ */
+const DATAROLE_VOLLEDIG = [
+    'font-family' => 'system-ui, sans-serif',
+    'font-size' => 'var(--fh)',
+    'font-weight' => '400',
+    'font-style' => 'normal',
+    'color' => 'rgb(0, 0, 0)',
+    '-webkit-text-fill-color' => 'currentcolor',
+    'letter-spacing' => 'normal',
+    'text-transform' => 'none',
+    'line-height' => '1.4',
+];
+
+/**
+ * Vult ontbrekende tekst-eigenschappen aan: eerst uit het bestaande rolblok ($oud, zodat
+ * handwerk zoals line-height niet verdwijnt), anders de neutrale waarde uit DATAROLE_VOLLEDIG.
+ * Kleur en fill volgen elkaar: staat er maar één, dan krijgt de ander dezelfde waarde.
+ * @param array<string,string> $decls
+ * @param array<string,string> $oud
+ * @return array<string,string>
+ */
+function datarole_volledig(array $decls, array $oud = []): array
+{
+    if (isset($decls['color']) && !isset($decls['-webkit-text-fill-color'])) {
+        $decls['-webkit-text-fill-color'] = $decls['color'];
+    } elseif (isset($decls['-webkit-text-fill-color']) && !isset($decls['color'])
+        && !preg_match('/^(transparent|currentcolor)$/i', $decls['-webkit-text-fill-color'])) {
+        $decls['color'] = $decls['-webkit-text-fill-color'];
+    }
+    foreach (DATAROLE_VOLLEDIG as $k => $v) {
+        if (!isset($decls[$k])) {
+            $decls[$k] = $oud[$k] ?? $v;
+        }
+    }
+    return $decls;
+}
+
+/**
+ * Basisregel voor élke data-role (ook rollen zonder blok): specificiteit 0 via :where(),
+ * dus elk rolblok wint. Staat één keer bovenaan dataroles.css; met de hand aanpasbaar.
+ */
+function datarole_basis(): string
+{
+    $r = "/* @role-basis\n   Vangnet voor elke data-role, ook nieuwe: tekst erft niets van de ouder. */\n:where([data-role]) {\n";
+    foreach (DATAROLE_VOLLEDIG as $k => $v) {
+        $r .= '  ' . $k . ': ' . $v . ";\n";
+    }
+    return $r . "}\n/* De ouder telt niet mee voor de regelhoogte: alleen die van de rol. */\n"
+        . ":where(:has(> [data-role])) {\n  line-height: 0;\n}\n/* @role-basis-end */";
+}
+
+/** Zet de basisregel bovenaan (na de eerste kopcommentaar), als hij er nog niet staat. */
+function datarole_zorg_voor_basis(string $css): string
+{
+    if (str_contains($css, '@role-basis')) {
+        return $css;
+    }
+    if (preg_match('/^\s*\/\*.*?\*\/\s*/s', $css, $m)) {
+        return $m[0] . datarole_basis() . "\n\n" . substr($css, strlen($m[0]));
+    }
+    return datarole_basis() . "\n\n" . $css;
+}
+
 function datarole_hash(string $body): string
 {
     return substr(sha1(trim($body)), 0, 8);
@@ -2633,6 +2699,9 @@ if ($applyMode === 'font-role-patch') {
     $cssPath = $siteRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, DATAROLES_REL);
     $cssOud = is_file($cssPath) ? (string) file_get_contents($cssPath) : '';
     $blokOud = datarole_zoek($cssOud, $roleKey);
+    if ($decls !== []) {
+        $decls = datarole_volledig($decls, $blokOud !== null ? datarole_decls_uit_regel($blokOud['body'], $roleKey) : []);
+    }
     $keuze = (string) ($data['conflict'] ?? '');
     $handmatig = $blokOud !== null && datarole_hash($blokOud['body']) !== $blokOud['hash'];
     if ($handmatig && !in_array($keuze, ['samenvoegen', 'overschrijven'], true)) {
@@ -2659,6 +2728,7 @@ if ($applyMode === 'font-role-patch') {
                 : rtrim($cssOud) . "\n";
             $cssNieuw = $kop . "\n" . $blok . "\n";
         }
+        $cssNieuw = datarole_zorg_voor_basis($cssNieuw);
     }
 
     $result = patch_font_role_in_index($index, $role, $tekst, $innerHtml, $onderdeel);

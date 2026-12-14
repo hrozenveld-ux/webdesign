@@ -140,7 +140,8 @@ body,
 
 /* ---------- 2a. rij: opbouw en tekstmaten ----------
    → .rij__binnen = breedte (900 mil) en binnenmarge van elke rij.
-   → .rij__boven / __kop / __lead / __kaartkop / __tekst = lettergroottes en regelafstand.
+   → .rij__boven / __kop / __lead / __kaartkop / __tekst = alleen marges; lettertype, maat,
+     kleur en regelafstand komen uit de data-role (dataroles.css).
    → .rij__actie = ruimte boven de knop(pen). */
 
 .rij {
@@ -173,39 +174,18 @@ body,
 
 .rij__boven {
   margin-bottom: calc(var(--yh) * 10);
-  font-size: calc(var(--fh) * 0.72);
-  letter-spacing: 0.18em;
-  line-height: 1.2;
 }
 
-.rij__kop {
-  font-size: calc(var(--fh-presentatie) * 1.65);
-  font-weight: 500;
-  line-height: 1.15;
-}
 
 .rij__lead {
   margin-top: calc(var(--yh) * 12);
-  font-size: var(--fh);
-  line-height: 1.5;
 }
 
 .rij__kaartkop {
   margin-bottom: calc(var(--yh) * 8);
-  font-size: calc(var(--fh) * 1.2);
-  font-weight: 600;
-  line-height: 1.2;
 }
 
-.rij__tekst,
-.rij__noot {
-  font-size: calc(var(--fh) * 0.95);
-  line-height: 1.5;
-}
 
-.rij__noot {
-  font-style: italic;
-}
 
 .rij__actie {
   margin-top: calc(var(--yh) * 8);
@@ -219,33 +199,22 @@ body,
 }
 
 /* ---------- 2b. variant licht (zoals PR2) — PR4, PR7 ----------
-   → Lichte achtergrond, taupe tekst, roze koppen. In index.php: class="rij rij--licht". */
+   → Lichte achtergrond. In index.php: class="rij rij--licht". Tekstkleur: data-role. */
 
 .rij--licht {
   background: var(--campo-licht);
   color: var(--campo-taupe);
 }
 
-/* Geen kleur op [data-role]-elementen: tekstopmaak komt alleen uit dataroles.css.
-   Dit kleurt alleen de ouders (geldt voor rollen zonder eigen kleur, zoals "kop"). */
-.rij--licht .rij__kop,
-.rij--licht .rij__kaartkop {
-  color: var(--campo-roze);
-  -webkit-text-fill-color: var(--campo-roze);
-}
 
 /* ---------- 2c. variant donker (paneelkleur) — PR5 ----------
-   → Donkere achtergrond, lichte tekst, fuchsia koppen. In index.php: class="rij rij--donker". */
+   → Donkere achtergrond. In index.php: class="rij rij--donker". Tekstkleur: data-role. */
 
 .rij--donker {
   background: var(--campo-paneel);
   color: var(--campo-licht);
 }
 
-.rij--donker .rij__kop {
-  color: var(--campo-fuchsia);
-  -webkit-text-fill-color: var(--campo-fuchsia);
-}
 
 /* ---------- 2d. variant foto met glaspanelen (zoals de hero) — PR3, PR6 ---------- */
 /* → Foto als achtergrond met donkere sluier; tekst staat op glaspanelen (.rij__paneel).
@@ -630,11 +599,6 @@ body,
   width: 100%;
   max-width: 100%;
   padding: 0.9rem 1.15rem;
-  font-family: "Andika", "Carlito", "Segoe UI", sans-serif;
-  font-weight: 400;
-  font-size: clamp(0.95rem, 1.7vw, 1.2rem);
-  line-height: 1.4;
-  color: var(--campo-licht);
   background: rgb(var(--campo-glas-rgb) / var(--glas-dekking, var(--campo-glas-hero-dekking)));
   backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
   -webkit-backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
@@ -813,27 +777,12 @@ body,
 
 .pr2__boven {
   margin-bottom: calc(var(--yh) * 10);
-  font-size: calc(var(--fh) * 0.72);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--campo-roze);
 }
 
-.pr2__kop {
-  font-size: calc(var(--fh-presentatie) * 1.65);
-  font-weight: 500;
-  line-height: 1.15;
-  color: var(--campo-roze);
-}
 
 .pr2__lead {
   margin-top: calc(var(--yh) * 12);
   max-width: calc(var(--xw) * 560);
-  font-size: var(--fh);
-  line-height: 1.45;
-  color: var(--campo-taupe);
 }
 
 .pr2__lijn {
@@ -866,24 +815,12 @@ body,
 
 .pr2__nr {
   margin-bottom: calc(var(--yh) * 8);
-  font-size: calc(var(--fh) * 2);
-  line-height: 1;
-  color: var(--campo-roze);
 }
 
 .pr2__stapkop {
   margin-bottom: calc(var(--yh) * 6);
-  font-size: calc(var(--fh) * 1.2);
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--campo-roze);
 }
 
-.pr2__staptekst {
-  font-size: calc(var(--fh) * 0.92);
-  line-height: 1.4;
-  color: var(--campo-taupe);
-}
 
 /* ---------- 5d. knop ---------- */
 /* .pr2__knop: kleur, maat en focus komen uit 2e (.campo-knop) en dataroles.css (rol "knop"). */
@@ -1025,11 +962,6 @@ body,
   border: var(--campo-lijn) solid rgb(255 255 255 / 0.16);
 }
 
-.collectie__item figcaption {
-  font-size: calc(var(--fh) * 0.95);
-  line-height: 1.3;
-  color: var(--campo-licht);
-}
 
 /* ---------- 8c. staand scherm ----------
    → Twee kolommen. */
@@ -1083,7 +1015,6 @@ body,
 
 .contact__uitleg {
   margin-bottom: calc(var(--fh) * 0.8);
-  font-size: calc(var(--fh) * 0.85);
 }
 
 /* ---------- 10b. velden ----------
@@ -1097,11 +1028,6 @@ body,
   margin-bottom: calc(var(--fh) * 0.9);
 }
 
-.contact label {
-  font-size: calc(var(--fh) * 0.95);
-  font-weight: 600;
-  color: var(--campo-taupe);
-}
 
 .contact input,
 .contact textarea {
@@ -1168,8 +1094,6 @@ body,
 
 .contact__privacy {
   margin: calc(var(--fh) * 0.4) 0 calc(var(--fh) * 0.2);
-  font-size: calc(var(--fh) * 0.85);
-  line-height: 1.45;
 }
 
 .contact__privacy a {
