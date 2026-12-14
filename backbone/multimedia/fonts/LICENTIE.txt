@@ -68,12 +68,12 @@ Anita NL semi square.ttf
 ## Groen: SIL OFL 1.1, mag op het web en voor commercieel gebruik
 aleo/                        Aleo — Alessio Laiso. OFL 1.1, RFN "Aleo".
 coelacanth/                  Coelacanth — Ben Whitmore. OFL 1.1, RFN "Coelacanth" (OFL.txt overgenomen uit de name-tabel). [14-12-2026 verwijderd door Hendrik]
-ColeoStudioMS33558-1.001/    Coleo Studio MS33558 — Coleo Studio. OFL 1.1.
-CrimsonPro_Complete/         Crimson Pro — Jacques Le Bailly. OFL 1.1.
+ColeoStudioMS33558-1.001/    Coleo Studio MS33558 — Coleo Studio. OFL 1.1. [14-12-2026 verwijderd door Hendrik]
+CrimsonPro_Complete/         Crimson Pro — Jacques Le Bailly. OFL 1.1. [14-12-2026 verwijderd door Hendrik]
 Cubellan_v_0_7/              Cubellan — Jyrki Ihalainen. OFL 1.1, RFN "Cubellan" (bèta).
 Epilogue_Complete/           Epilogue — Etcetera Type Co. OFL 1.1 (via Fontshare, maar NIET FFL). [14-12-2026 verwijderd door Hendrik]
 fira-code/                   Fira Code — The Fira Code Project Authors. OFL 1.1. [14-12-2026 verwijderd door Hendrik]
-JetBrainsMono_Complete/      JetBrains Mono — JetBrains. OFL 1.1.
+JetBrainsMono_Complete/      JetBrains Mono — JetBrains. OFL 1.1 (Fonts/OTF/JetBrains-OFL.txt). [14-12-2026: webmap Fonts/WEB verwijderd door Hendrik]
 laverick/                    Laverick — Daniel Pimley. OFL 1.1, RFN "Laverick".
 Literata_Complete/           Literata — TypeTogether. OFL 1.1. [14-12-2026 verwijderd door Hendrik]
 Lora_Complete/               Lora — Cyreal. OFL 1.1, RFN "Lora". [14-12-2026 verwijderd door Hendrik]
@@ -105,7 +105,7 @@ RedRose-VariableFont_wght.woff2
 # zodat ze de originele naam mogen houden (OFL FAQ: een formaatomzetting is geen Modified Version).
 # De originele mappen blijven staan als bron. De illustrator ziet alleen bestanden in deze map zelf (geen submappen).
 ## SIL OFL 1.1
-Ballet-Variable.woff2              Ballet (variabel, opsz) — Omnibus-Type. OFL-Ballet.txt. Bron: Ballet/ (ook dubbel in charm/Ballet/).
+Ballet-Variable.woff2              Ballet (variabel, opsz) — Omnibus-Type. OFL-Ballet.txt. Bron: Ballet/.
 Caramel-Regular.woff2              Caramel — The Caramel Project Authors (googlefonts/caramel). OFL-Caramel.txt. Bron: Caramel/.
 Goldman-Regular.woff2              Goldman Regular — Jaikishan Patel (magictype/goldman). OFL-Goldman.txt. Bron: Goldman/.
 Goldman-Bold.woff2                 Goldman Bold — idem.
@@ -113,22 +113,25 @@ Quantico-Italic.woff2              Quantico Italic — Matthew Desmond. OFL-Quan
 Quantico-BoldItalic.woff2          Quantico Bold Italic — idem.
 ScienceGothic-Variable.woff2       Science Gothic (variabel: gewicht, breedte, helling, contrast) — Font Detective LLC (googlefonts/science-gothic). OFL-ScienceGothic.txt. 880 kB. Bron: Science_Gothic/.
 Slabo27px-Regular.woff2            Slabo 27px — Tiro Typeworks. OFL-Slabo.txt. Bron: Slabo_27px/.
-VesperLibre-Regular.woff2          Vesper Libre — Robert Keller (Mota Italic). OFL-VesperLibre.txt. Bron: Vesper_Libre/ (ook dubbel in charm/Vesper_Libre/).
+VesperLibre-Regular.woff2          Vesper Libre — Robert Keller (Mota Italic). OFL-VesperLibre.txt. Bron: Vesper_Libre/.
 VesperLibre-Medium.woff2           Vesper Libre Medium — idem.
 VesperLibre-Bold.woff2             Vesper Libre Bold — idem.
 VesperLibre-Black.woff2            Vesper Libre Heavy — idem.
 Carlito-Italic.woff2               Carlito Italic — tyPoland Łukasz Dziedzic. OFL-Carlito.txt (RFN "Carlito"). Bron: carlito/. Ongewijzigd, dus naam blijft.
 Carlito-BoldItalic.woff2           Carlito Bold Italic — idem.
-Carattere-Regular.woff2            Carattere — Ania Kruk (googlefonts/carattere). OFL-Carattere.txt. Bron: charm/Carattere/.
+Carattere-Regular.woff2            Carattere — Ania Kruk (googlefonts/carattere). OFL-Carattere.txt. Bron: Carattere/.
 DigitalNumbers-Regular.woff2       Digital Numbers — Stephan Ahlf. OFL-DigitalNumbers.txt. Alleen cijfers/LCD-stijl; geen ’ – — €. Bron: digital_numbers/.
 DotMatrix-ExpandedItalic.woff2     DotMatrix Expanded Italic — Gissio (github.com/Gissio/font_DotMatrix). OFL 1.1 volgens de name-tabel.
-                                   OFL-DotMatrix.txt met de juiste copyrightregel; dot_matrix/OFL.txt noemt per abuis "Tiny5" (zo staat het ook in de repository van de maker). Geen ’ ‘ – —. Bron: dot_matrix/.
+                                   OFL-DotMatrix.txt met de juiste copyrightregel; dot_matrix/DotMatrix-OFL.txt noemt per abuis "Tiny5" (zo staat het ook in de repository van de maker). Geen ’ ‘ – —. Bron: dot_matrix/.
 RubikVinyl-Regular.woff2           Rubik Vinyl — The Rubik Filtered Project Authors (NaN-xyz). OFL-RubikVinyl.txt. Bron: rubik-vinyl/.
 ## Apache License 2.0 (LICENSE-Apache-2.0.txt)
-Arimo-Regular.woff2 (+ Bold, Italic, BoldItalic)      Arimo — Steve Matteson / Google. Metrisch gelijk aan Arial. Bron: arimo/.
-Caladea-Regular.woff2 (+ Bold, Italic, BoldItalic)    Caladea — Andrés Torresi & Carolina Giovagnoli (Huerta Tipográfica). Metrisch gelijk aan Cambria. Bron: caladea/.
-Tinos-Regular.woff2 (+ Bold, Italic, BoldItalic)      Tinos — Steve Matteson / Google. Metrisch gelijk aan Times New Roman. Bron: tinos/.
-FontdinerSwanky-Regular.woff2      Fontdiner Swanky — Font Diner. Apache 2.0 (charm/Fontdiner_Swanky/LICENSE.txt). Bron: charm/Fontdiner_Swanky/.
+Arimo-Regular.woff2, Arimo-Bold.woff2, Arimo-Italic.woff2, Arimo-BoldItalic.woff2
+                                   Arimo — Steve Matteson / Google. Metrisch gelijk aan Arial. Bron: arimo/.
+Caladea-Regular.woff2, Caladea-Bold.woff2, Caladea-Italic.woff2, Caladea-BoldItalic.woff2
+                                   Caladea — Andrés Torresi & Carolina Giovagnoli (Huerta Tipográfica). Metrisch gelijk aan Cambria. Bron: caladea/.
+Tinos-Regular.woff2, Tinos-Bold.woff2, Tinos-Italic.woff2, Tinos-BoldItalic.woff2
+                                   Tinos — Steve Matteson / Google. Metrisch gelijk aan Times New Roman. Bron: tinos/.
+FontdinerSwanky-Regular.woff2      Fontdiner Swanky — Font Diner. Apache 2.0 (Fontdiner_Swanky/FontdinerSwanky-LICENSE.txt). Bron: Fontdiner_Swanky/.
 ## Al aanwezig, alleen bronmap toegevoegd
 Red_Rose/                          Red Rose — bron van RedRose-VariableFont_wght.woff2 (PR 11). OFL.
 Quantico/                          Quantico 4 stijlen (versie 2.002). Regular/Bold staan al als .ttf in deze map.
@@ -137,3 +140,8 @@ Quantico/                          Quantico 4 stijlen (versie 2.002). Regular/Bo
 Orpheus Bold.otf                   Orpheus — Vasiliy Shishkin. Alleen "Free for Personal and Commercial Use" (Orpheus.txt), copyright "All rights reserved",
                                    fsType 4 (insluiten alleen voor bekijken/afdrukken). Geen toestemming voor herverspreiding of webfont. Mist ook ë ï ö ’.
 Samuel Morse.otf                   Geen copyright, maker of licentie in het bestand, geen licentiebestand, online niet terug te vinden. Herkomst onbewezen.
+
+# 14-12-2026: licentiebestanden in de submappen hernoemd door Hendrik (bijv. Red_Rose/RedRose-OFL.txt,
+# arimo/"Arimo License.txt"); charm/ opgeheven (Carattere/ en Fontdiner_Swanky/ staan nu direct hier,
+# de dubbele Ballet en Vesper_Libre zijn weg); digital_numbers/fonts/* staat nu in digital_numbers/.
+# De publicatiebuild (dist/) herkent licentiebestanden aan OFL/LICENSE/LICENCE in de naam.

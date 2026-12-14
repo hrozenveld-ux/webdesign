@@ -46,7 +46,6 @@ const SITE_ARG = args.find((a) => !a.startsWith("--")) || null;
 const CONFIG = JSON.parse(readFileSync(CONFIG_PAD, "utf8"));
 const UITSLUITEN = CONFIG.uitsluiten || [];
 const FONT_EXT = new Set((CONFIG.fonts?.extensies || []).map((e) => e.toLowerCase()));
-const LICENTIE_NAMEN = new Set(CONFIG.fonts?.licentiebestanden || []);
 const VERBODEN_JS = CONFIG.verboden_in_js || [];
 
 function log(msg) {
@@ -113,21 +112,58 @@ function listSites() {
 }
 
 /* ---------- fontfilter ---------------------------------------------------
- * Een fontbestand mag alleen mee als het met naam in de LICENTIE.txt van zijn
- * eigen map staat, OF als zijn map een los licentiebestand bevat.
+ * Een fontbestand mag alleen mee als:
+ *  1) het met naam in de LICENTIE.txt van zijn eigen map staat (hoofdmap multimedia/fonts), OF
+ *  2) zijn map, of een bovenliggende map tot en met de fontsmap, een los licentiebestand heeft
+ *     (bijv. RedRose-OFL.txt, "Arimo License.txt", OFL.txt, LICENSE). Herkenning via
+ *     fonts.licentiepatroon (publicatie.json), zodat een hernoemd licentiebestand blijft tellen.
+ *     LICENTIE.txt zelf telt hier NIET: dat is het register, daar moet het font met naam in staan.
  */
-function fontToegestaan(absPad, siteRoot) {
-  const map = dirname(absPad);
-  const bestand = basename(absPad);
-  // 1) los licentiebestand in de map?
-  for (const lic of LICENTIE_NAMEN) {
-    if (existsSync(join(map, lic))) return true;
+const LICENTIE_PATROON = new RegExp(CONFIG.fonts?.licentiepatroon || "(OFL|LICEN[CS]E)", "i");
+const LICENTIE_EXT = new Set(["", ".txt", ".md"]);
+
+function isLicentiebestand(naam) {
+  if (naam === "LICENTIE.txt") return false;
+  const ext = extname(naam).toLowerCase();
+  return LICENTIE_EXT.has(ext) && LICENTIE_PATROON.test(basename(naam, extname(naam)));
+}
+
+function fontsMapVan(absPad, siteRoot) {
+  // De bovenste map "fonts" binnen de site (multimedia/fonts); anders de siteroot.
+  // Bovenste, zodat een familiemap met een eigen fonts/-submap niet als grens telt.
+  let gevonden = siteRoot;
+  let map = dirname(absPad);
+  while (map.length > siteRoot.length) {
+    if (basename(map) === "fonts") gevonden = map;
+    map = dirname(map);
   }
-  // 2) met naam genoemd in LICENTIE.txt van de map?
-  const licPad = join(map, "LICENTIE.txt");
-  if (existsSync(licPad)) {
-    const tekst = readFileSync(licPad, "utf8");
-    if (tekst.includes(bestand)) return true;
+  return gevonden;
+}
+
+function fontToegestaan(absPad, siteRoot) {
+  const eigenMap = dirname(absPad);
+  const bestand = basename(absPad);
+  // 1) met naam genoemd in LICENTIE.txt van de eigen map?
+  const licPad = join(eigenMap, "LICENTIE.txt");
+  if (existsSync(licPad) && readFileSync(licPad, "utf8").includes(bestand)) return true;
+  // 2) los licentiebestand ergens in de familiemap (de submap direct onder de fontsmap)?
+  //    Zo telt bijv. JetBrainsMono_Complete/Fonts/OTF/JetBrains-OFL.txt ook voor Fonts/TTF/,
+  //    en Red_Rose/RedRose-OFL.txt voor Red_Rose/static/.
+  const grens = fontsMapVan(absPad, siteRoot);
+  if (eigenMap.length <= grens.length) return false;
+  let familie = eigenMap;
+  while (dirname(familie).length > grens.length) familie = dirname(familie);
+  return heeftLicentiebestand(familie);
+}
+
+function heeftLicentiebestand(map) {
+  for (const naam of readdirSync(map)) {
+    const pad = join(map, naam);
+    if (statSync(pad).isDirectory()) {
+      if (heeftLicentiebestand(pad)) return true;
+    } else if (isLicentiebestand(naam)) {
+      return true;
+    }
   }
   return false;
 }

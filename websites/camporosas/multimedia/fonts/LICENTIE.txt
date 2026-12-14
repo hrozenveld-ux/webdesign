@@ -48,5 +48,11 @@ Anita NL semi square.ttf
 # Toegevoegd 14-12-2026 (hero-tekstpanelen Campo Rosas)
 RedRose-VariableFont_wght.woff2
     Red Rose (variabel, gewicht 300–700) — Jaikishan Patel / The Red Rose Project Authors (github.com/magictype/redrose). SIL OFL 1.1 (OFL-RedRose.txt). Bron: Google Fonts-repository, omgezet naar woff2. Bevat ë ï ö ’ – — €.
-Philosopher-Regular.woff2, -Italic, -Bold, -BoldItalic
+Philosopher-Regular.woff2, Philosopher-Italic.woff2, Philosopher-Bold.woff2, Philosopher-BoldItalic.woff2
     Philosopher (versie 2.001) — Jovanny Lemonad. SIL OFL 1.1 (OFL-Philosopher.txt). Bron: Google Fonts-repository, omgezet naar woff2. Bevat ë ï ö ’ – — €.
+
+# Bronbestanden die Hendrik in deze map heeft gezet (register aangevuld 14-12-2026)
+RedRose-VariableFont_wght.ttf, RedRose-Light.ttf, RedRose-Regular.ttf, RedRose-Medium.ttf, RedRose-SemiBold.ttf, RedRose-Bold.ttf
+    Red Rose — The Red Rose Project Authors. SIL OFL 1.1 (OFL-RedRose.txt / Red-Rose OFL.txt).
+Philosopher-Regular.ttf
+    Philosopher — Jovanny Lemonad. SIL OFL 1.1 (OFL-Philosopher.txt).

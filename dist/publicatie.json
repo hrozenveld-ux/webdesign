@@ -33,9 +33,9 @@
     "galerij/beheer.js"
   ],
   "fonts": {
-    "_uitleg": "Een fontbestand gaat alleen mee als het in de LICENTIE.txt van zijn eigen map staat, of als zijn submap een licentiebestand heeft.",
+    "_uitleg": "Een fontbestand gaat alleen mee als het met naam in de LICENTIE.txt van zijn eigen map staat, of als zijn submap (of een map erboven, binnen de fontsmap) een licentiebestand heeft. Licentiebestand = .txt/.md/zonder extensie met OFL, LICENSE of LICENCE in de naam (bijv. RedRose-OFL.txt, Arimo License.txt).",
     "extensies": [".ttf", ".otf", ".woff", ".woff2", ".eot"],
-    "licentiebestanden": ["LICENTIE.txt", "OFL.txt", "LICENSE", "LICENSE.txt", "LICENSE.md", "OFL-1.1.txt"]
+    "licentiepatroon": "(OFL|LICEN[CS]E)"
   },
   "verboden_in_js": ["eval(", "new Function", "Function(\"return this\")", "Function('return this')", "setTimeout(\"", "setInterval(\""]
 }

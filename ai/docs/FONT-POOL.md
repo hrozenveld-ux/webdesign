@@ -206,6 +206,8 @@ Gecontroleerd: de name-tabel van elk bestand (copyright, licentie, licentie-URL,
 
 Dubbel: `charm/Ballet/` en `charm/Vesper_Libre/` zijn identiek aan `Ballet/` en `Vesper_Libre/`.
 
+**Opgeruimd door Hendrik (14-12-2026):** `charm/` bestaat niet meer (Carattere en Fontdiner Swanky staan nu direct in de fontsmap, de dubbele Ballet en Vesper Libre zijn weg). `ColeoStudioMS33558-1.001/` en `CrimsonPro_Complete/` zijn verwijderd, net als `JetBrainsMono_Complete/Fonts/WEB/`. De licentiebestanden in de submappen hebben nu de fontnaam in hun bestandsnaam (bijv. `Red_Rose/RedRose-OFL.txt`, `aleo/ALeo SIL Open Font License.txt`, `JetBrainsMono_Complete/Fonts/OTF/JetBrains-OFL.txt`). De tabel hierboven noemt nog de oude bestandsnamen; de actuele staan in `backbone/multimedia/fonts/LICENTIE.txt`. De publicatiebuild herkent een licentiebestand aan OFL, LICENSE of LICENCE in de naam, ergens in de familiemap.
+
 ### 7.2 Rood: verplaatst naar `WebDesign/fonts-zonder-weblicentie/` (niet verwijderd)
 
 | Font | Waarom |
