@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="scripts/cam.css?v=1796281860">
     <link rel="stylesheet" href="scripts/cat-text.css?v=1">
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
-    <link rel="stylesheet" href="scripts/dataroles.css?v=1797040100" />
+    <link rel="stylesheet" href="scripts/dataroles.css?v=1797040000" />
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->

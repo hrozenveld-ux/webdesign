@@ -5,13 +5,13 @@
 /* lettertypen (niet aan één rolblok gekoppeld) */
 @font-face{font-family:"LabAndika";src:url("../multimedia/fonts/Andika-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
 
-/* @role ptxt #25c4e81f */
-@font-face{font-family:"LabRedrose";src:url("../multimedia/fonts/RedRose-VariableFont_wght.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap;}
+/* @role ptxt #0d284db9 */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita NL semi square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
 :root [data-role="ptxt" i] {
   -webkit-text-fill-color: rgb(240, 232, 224);
   opacity: 1;
   font-synthesis: none;
-  font-family: LabRedrose;
+  font-family: LabAnitanlsemisquare;
   font-size: calc(var(--fh) * 0.815);
   font-weight: 400;
   font-style: normal;
