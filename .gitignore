@@ -5,3 +5,6 @@ dist/output/
 .DS_Store
 .gitkey*
 websites/*/.notities.rev
+.historie/
+*.zip
+illustrator/_weg/

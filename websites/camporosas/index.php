@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="scripts/cam.css?v=1796281860">
     <link rel="stylesheet" href="scripts/cat-text.css?v=1">
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
-    <link rel="stylesheet" href="scripts/dataroles.css?v=1797237048">
+    <link rel="stylesheet" href="scripts/dataroles.css?v=1797256514">
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
@@ -258,7 +258,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 </div>
               </div>
               <p class="pr2__actie">
-                <a class="pr2__knop campo-knop" href="#PR4">
+                <a style="margin-top: calc(var(--xw) * 25); background-color: #ffbdde; border-width: calc(var(--xw) * 1); border-style: solid; border-color: rgb(255 5 188 / 0.15);" class="pr2__knop campo-knop" href="#PR4">
                   <span id="PR2-knop" class="tekst-div" data-role="knop">Bekijk abonnementen</span>
                 </a>
               </p>
@@ -269,7 +269,7 @@ Maak eventueel een afspraak en kom langs.</span>
      Teksten zijn voorlopig: pas ze aan in de nl-sheet (i18n/home.nl.html). -->
 <section id="PR3" class="rij rij--foto rij--particulier" style="--rij-veil-kleur: #ffffff; --rij-veil-dekking: 0.35; --rij-rand-mil: 10; --rij-rand-kleur: #ffffff" aria-labelledby="PR3-kop">
               <div class="rij__binnen">
-              <div class="rij__paneel rij__kopblok">
+              <div style="background-color: rgb(255 240 240 / 0.85);" class="rij__paneel rij__kopblok">
                 <p class="rij__boven"><span id="PR3-boven" class="tekst-div" data-role="sub">Voor particulieren</span></p>
                 <h2 class="rij__kop"><span id="PR3-kop" class="tekst-div" data-role="kop">Bloemen voor de momenten die ertoe doen</span></h2>
                 <p class="rij__lead"><span id="PR3-lead" class="tekst-div" data-role="txt">Zijden bloemen blijven mooi, de hele dag en lang daarna. Wij maken ze op maat, voor een feest of als laatste groet.</span></p>

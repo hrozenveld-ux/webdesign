@@ -930,7 +930,7 @@ body,
    → Foto wisselen: pas de url() aan. De sluier (2d: --rij-veil-*) houdt de tekst leesbaar. */
 
 .rij--particulier {
-  background-image: var(--rij-sluier), url("../multimedia/images/hero3.png");
+  background-image: var(--rij-sluier), url("../multimedia/images/over-tuin.webp");
 }
 
 /* ---------- 6b. kaarten (bruidswerk, rouwwerk) ----------

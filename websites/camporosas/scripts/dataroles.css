@@ -36,8 +36,8 @@
 /* @role-end mtxt */
 
 
-/* @role knop #b618e14e */
-@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita NL semi square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+/* @role knop #cd979ccd */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
 :root [data-role="knop" i] {
   -webkit-text-fill-color: rgb(250, 2, 124);
   opacity: 1;
@@ -46,8 +46,8 @@
   font-size: calc(var(--fh) * 0.8);
   font-weight: 400;
   font-style: normal;
-  color: #FFF;
-  letter-spacing: 0.08em;
+  color: rgb(250, 2, 124);
+  letter-spacing: calc(var(--fh) * 0.064);
   text-transform: uppercase;
 }
 /* @role-end knop */
