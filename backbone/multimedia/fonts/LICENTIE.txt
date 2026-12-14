@@ -93,3 +93,7 @@ Boxing_Complete/ ClashDisplay_Complete/ Rowan_Complete/ Synonym_Complete/ Tanker
 
 ## Geen font
 Delta/                       Applicatiebundel (AI-code-editor dev.zed.Delta). VERWIJDERD 11-12-2026 (git: commit 774a516).
+
+# Toegevoegd 14-12-2026 (hero-tekstpanelen Campo Rosas)
+RedRose-VariableFont_wght.woff2
+    Red Rose (variabel, gewicht 300–700) — Jaikishan Patel / The Red Rose Project Authors (github.com/magictype/redrose). SIL OFL 1.1 (OFL-RedRose.txt). Bron: Google Fonts-repository, omgezet naar woff2. Bevat ë ï ö ’ – — €.
