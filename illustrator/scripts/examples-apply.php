@@ -12,6 +12,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/dev-veilig.php';
 
 header('Content-Type: application/json; charset=utf-8');
+// PHP-crash → leesbare JSON-fout i.p.v. kale "Serverfout (500)".
+dev_json_fouten();
 // Alleen deze computer via localhost, same-origin, JSON (zie dev-veilig.php).
 dev_guard();
 

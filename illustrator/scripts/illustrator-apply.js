@@ -116,9 +116,12 @@ function parseApplyResponse(r, raw) {
       werkplaatsServerOk = false;
       notifyServerStatus();
     }
+    // Geen JSON (bv. PHP-foutmelding als HTML): toon het begin, anders blijft de oorzaak onzichtbaar.
+    const kort = trimmed.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+    const basis = r.ok ? "Ongeldig antwoord van server." : formatApplyError("server", r.status);
     return {
       ok: false,
-      error: r.ok ? "Ongeldig antwoord van server." : formatApplyError("server", r.status),
+      error: kort ? `${basis} ${kort}` : basis,
     };
   }
 }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 /* ============================================================
  * module:    dev-veilig
  * doel:      gedeelde beveiliging + veilig schrijven voor lokale dev-endpoints
- * exports:   dev_guard, dev_fout, dev_schrijf, dev_repl
+ * exports:   dev_guard, dev_fout, dev_json_fouten, dev_schrijf, dev_repl
  * gebruikt:  door examples-apply.php, i18n-export.php, illustrator-*.php
  * INDEX
  *   instellingen / guard / schrijven / regex
@@ -112,6 +112,43 @@ if (!function_exists('dev_guard')) {
                 dev_fout(415, 'Content-Type application/json vereist.');
             }
         }
+    }
+
+    /* ---------- fouten als JSON -------------------------------------
+     * Een PHP-crash (fatal error, ongevangen exception) geeft anders een lege
+     * 500 of HTML-ruis vóór de JSON; de illustrator kan dan alleen "Serverfout (500)"
+     * melden en zonder log is de oorzaak onvindbaar. Na dev_json_fouten() gaat de
+     * echte melding (met bestand:regel) als JSON terug én naar de PHP-foutlog.
+     * Alleen aanroepen in endpoints die uitsluitend JSON teruggeven.
+     */
+    function dev_json_fouten(): void
+    {
+        ob_start();
+        $stuur = static function (string $soort, string $msg, string $bestand, int $regel): void {
+            $waar = basename($bestand) . ':' . $regel;
+            error_log('[dev] ' . $soort . ': ' . $msg . ' in ' . $bestand . ':' . $regel);
+            while (ob_get_level() > 0) {
+                ob_end_clean();
+            }
+            if (!headers_sent()) {
+                http_response_code(500);
+                header('Content-Type: application/json; charset=utf-8');
+            }
+            echo json_encode(
+                ['ok' => false, 'error' => 'PHP-fout: ' . $msg . ' (' . $waar . ')'],
+                JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
+            );
+        };
+        set_exception_handler(static function (\Throwable $e) use ($stuur): void {
+            $stuur(get_class($e), $e->getMessage(), $e->getFile(), $e->getLine());
+        });
+        register_shutdown_function(static function () use ($stuur): void {
+            $f = error_get_last();
+            $fataal = E_ERROR | E_PARSE | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR | E_RECOVERABLE_ERROR;
+            if ($f !== null && ($f['type'] & $fataal) !== 0) {
+                $stuur('Fatal', (string) $f['message'], (string) $f['file'], (int) $f['line']);
+            }
+        });
     }
 
     /* ---------- schrijven ------------------------------------------- */
