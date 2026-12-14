@@ -547,7 +547,7 @@ body,
 .geen-leeg[data-podium-hero] {
   --hero-tekst-uit-ms: 250;         /* uitfaden van het oude paneel */
   --hero-tekst-vertraging-ms: 1500; /* start infaden, gerekend vanaf de beeldwissel */
-  --hero-tekst-in-ms: 660;          /* duur van het infaden */
+  --hero-tekst-in-ms: 250;          /* duur van het infaden */
 }
 
 /* ---------- 4b. hoogte ----------
@@ -577,7 +577,7 @@ body,
   opacity: 1;
   pointer-events: none;
   /* infaden (zie 4a); de uitfade-duur staat bij .is-tekst-uit hieronder */
-  transition: opacity calc(var(--hero-tekst-in-ms, 660) * 1ms) ease-out;
+  transition: opacity calc(var(--hero-tekst-in-ms, 250) * 1ms) ease-out;
 }
 
 /* Tekstfade (hero.js zet .is-tekst-uit bij elke beeldwissel). Alleen opacity: het paneel
