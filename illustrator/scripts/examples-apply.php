@@ -851,8 +851,10 @@ function index_html_naar_dom(string $index): ?DOMDocument
  * DOM terug naar index.php-tekst. null = serialiseren mislukt.
  * - de kunstmatige xml-encoding PI van loadHTML gaat eruit (saveHTML zet hem ná de doctype,
  *   dus overal zoeken; anders stapelt hij op en breekt index.php met short_open_tag aan);
- * - tekens buiten het BMP (emoji, bv. 🔊) die libxml als &#nnnnnn; schrijft, worden weer het
- *   teken zelf, zodat index.php handleesbaar blijft. Entiteiten die al in de bron stonden blijven.
+ * - libxml schrijft niet-ASCII-tekens als entiteit (é → &eacute;, → → &rarr;, 🔊 → &#128266;),
+ *   ook in commentaar. Die gaan terug naar het UTF-8-teken zelf, zodat index.php handleesbaar
+ *   blijft. Blijven staan: &amp; &lt; &gt; &quot; &#39; &nbsp; (nodig of onzichtbaar) en elke
+ *   entiteit die al letterlijk in de bron stond.
  */
 function index_dom_naar_html(DOMDocument $dom, string $index): ?string
 {
@@ -861,11 +863,14 @@ function index_dom_naar_html(DOMDocument $dom, string $index): ?string
         return null;
     }
     $html = strip_xml_encoding_pi($html);
-    return (string) preg_replace_callback('/&#(\d{5,7});/', static function (array $m) use ($index): string {
-        $cp = (int) $m[1];
-        return ($cp >= 0x10000 && $cp <= 0x10FFFF && !str_contains($index, $m[0]))
-            ? html_entity_decode($m[0], ENT_QUOTES | ENT_HTML5, 'UTF-8')
-            : $m[0];
+    $houden = ['&amp;', '&lt;', '&gt;', '&quot;', '&#39;', '&#039;', '&apos;', '&nbsp;', '&#160;', '&#xa0;'];
+    return (string) preg_replace_callback('/&(?:#\d{1,7}|#x[0-9a-f]{1,6}|[a-z][a-z0-9]{1,31});/i', static function (array $m) use ($index, $houden): string {
+        if (in_array(strtolower($m[0]), $houden, true) || str_contains($index, $m[0])) {
+            return $m[0];
+        }
+        $teken = html_entity_decode($m[0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // Onbekende entiteit of een teken dat in HTML-tekst escaped moet blijven: ongemoeid.
+        return ($teken === $m[0] || strpbrk($teken, '<>&"\'') !== false) ? $m[0] : $teken;
     }, $html);
 }
 
