@@ -72,7 +72,7 @@ export function initPodiumHero(root = document) {
     // eerder dan de beeldwissel), dus nooit zichtbaar.
     // Het paneel blijft in de toegankelijkheidsboom (alleen opacity), dus voorlezen werkt altijd.
     const tekstVoorloopMs = leesMs("--hero-tekst-voorloop-ms", 500, 0);
-    const tekstUitMs = leesMs("--hero-tekst-uit-ms", 350, 0);
+    const tekstUitMs = leesMs("--hero-tekst-uit-ms", 800, 0);
     const tekstVertragingMs = leesMs("--hero-tekst-vertraging-ms", 500, 0);
     const springMs = Math.max(tekstVoorloopMs, tekstUitMs); // gerekend vanaf start uitfaden
     const inMs = Math.max(tekstVoorloopMs + tekstVertragingMs, springMs);

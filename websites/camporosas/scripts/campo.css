@@ -546,7 +546,7 @@ body,
      Alleen bij beweging: met "beweging beperken" (prefers-reduced-motion) wisselt er niets. */
 .geen-leeg[data-podium-hero] {
   --hero-tekst-voorloop-ms: 500;    /* start uitfaden, zoveel vóór de beeldwissel */
-  --hero-tekst-uit-ms: 350;         /* duur van het uitfaden */
+  --hero-tekst-uit-ms: 800;         /* duur van het uitfaden */
   --hero-tekst-vertraging-ms: 500;  /* start infaden, zoveel ná de beeldwissel */
   --hero-tekst-in-ms: 800;          /* duur van het infaden */
 }
@@ -585,7 +585,7 @@ body,
    blijft in de toegankelijkheidsboom, schermlezers en voorlees.js lezen het gewoon. */
 .podium-hero.podium-hero > .hero-paneel.is-tekst-uit {
   opacity: 0;
-  transition-duration: calc(var(--hero-tekst-uit-ms, 350) * 1ms);
+  transition-duration: calc(var(--hero-tekst-uit-ms, 800) * 1ms);
   transition-timing-function: ease-in;
 }
 
