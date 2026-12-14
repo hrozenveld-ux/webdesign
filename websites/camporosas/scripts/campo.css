@@ -545,7 +545,7 @@ body,
      sprong tot het uitfaden klaar is; hero.js bewaakt dat).
      Alleen bij beweging: met "beweging beperken" (prefers-reduced-motion) wisselt er niets. */
 .geen-leeg[data-podium-hero] {
-  --hero-tekst-voorloop-ms: 500;    /* start uitfaden, zoveel vóór de beeldwissel */
+  --hero-tekst-voorloop-ms: 1250;   /* start uitfaden, zoveel vóór de beeldwissel */
   --hero-tekst-uit-ms: 800;         /* duur van het uitfaden */
   --hero-tekst-vertraging-ms: 500;  /* start infaden, zoveel ná de beeldwissel */
   --hero-tekst-in-ms: 800;          /* duur van het infaden */
