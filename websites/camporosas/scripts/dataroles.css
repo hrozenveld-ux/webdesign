@@ -46,8 +46,49 @@
   font-size: calc(var(--fh) * 0.8);
   font-weight: 400;
   font-style: normal;
-  color: rgb(250, 2, 124);
+  color: #FFF;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 /* @role-end knop */
+
+/* @role sub #899429c2 */
+:root [data-role="sub" i] {
+  -webkit-text-fill-color: rgb(129, 117, 109);
+  opacity: 1;
+  font-family: system-ui;
+  font-size: calc(var(--fh) * 0.963);
+  font-weight: 600;
+  font-style: normal;
+  color: rgb(129, 117, 109);
+  text-transform: uppercase;
+}
+/* @role-end sub */
+
+/* @role txt #e98941c5 */
+@font-face{font-family:"LabPhilosopherregular";src:url("../multimedia/fonts/Philosopher-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-role="txt" i] {
+  -webkit-text-fill-color: rgb(110, 99, 93);
+  opacity: 1;
+  font-synthesis: none;
+  font-family: LabPhilosopherregular;
+  font-size: calc(var(--fh) * 1);
+  font-weight: 400;
+  font-style: normal;
+  color: rgb(110, 99, 93);
+  text-transform: none;
+}
+/* @role-end txt */
+
+/* @role ttl #865b190f */
+:root [data-role="ttl" i] {
+  -webkit-text-fill-color: rgb(200, 2, 99);
+  opacity: 1;
+  font-family: system-ui;
+  font-size: calc(var(--fh) * 1.2);
+  font-weight: 600;
+  font-style: normal;
+  color: rgb(200, 2, 99);
+  text-transform: none;
+}
+/* @role-end ttl */

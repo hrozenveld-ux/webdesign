@@ -1,127 +1,7 @@
 {
-    "HD-titel": {
+    "AR-hero": {
         "role": "txt",
-        "text": "Campo Rosas"
-    },
-    "HD-omschrijving": {
-        "role": "txt",
-        "text": "Zijdebloemen voor thuis, bedrijf en bijzondere momenten"
-    },
-    "MN-logo-alt": {
-        "role": "menu",
-        "text": "Campo Rosas"
-    },
-    "MN-merk-alt": {
-        "role": "menu",
-        "text": "Campo Rosas"
-    },
-    "MN-home": {
-        "role": "menu",
-        "text": "Home"
-    },
-    "MN-particulier": {
-        "role": "menu",
-        "text": "Particulier"
-    },
-    "MN-bruidswerk": {
-        "role": "menu",
-        "text": "Bruidswerk"
-    },
-    "MN-rouwwerk": {
-        "role": "menu",
-        "text": "Rouwwerk"
-    },
-    "MN-zakelijk": {
-        "role": "menu",
-        "text": "Zakelijk"
-    },
-    "MN-abonnementen": {
-        "role": "menu",
-        "text": "Abonnementen"
-    },
-    "MN-info": {
-        "role": "menu",
-        "text": "Info"
-    },
-    "MN-contact": {
-        "role": "menu",
-        "text": "Contact"
-    },
-    "MN-over": {
-        "role": "menu",
-        "text": "Over"
-    },
-    "PR1-tagline": {
-        "role": "ptxt",
-        "text": "Zijdebloemen voor thuis, bedrijf en bijzondere momenten"
-    },
-    "PR1-links-1": {
-        "role": "ptxt",
-        "text": "Zijde met karakter\nVoor de dag die je nooit vergeet\nSfeer zonder zorgen\nDetails die de ruimte maken"
-    },
-    "PR1-rechts-1": {
-        "role": "ptxt",
-        "text": "Wij verhuren boeketten, maar wij verkopen ze ook.\nBekijk onze collecties en de abonnementen.\nMaak eventueel een afspraak en kom langs."
-    },
-    "PR1-pauze": {
-        "role": "txt",
-        "text": "Beelden pauzeren"
-    },
-    "PR1-verder": {
-        "role": "txt",
-        "text": "Beelden afspelen"
-    },
-    "PR2-boven": {
-        "role": "ptxt",
-        "text": "Voor bedrijven"
-    },
-    "PR2-kop": {
-        "role": "kop",
-        "text": "Bloemstukken die meebewegen met jullie ruimte"
-    },
-    "PR2-lead": {
-        "role": "txt",
-        "text": "Camporosas verhuurt zijden bloemstukken per abonnement. Elke maand wisselen we — zonder omkijken voor jullie."
-    },
-    "PR2-s1-nr": {
-        "role": "mtxt",
-        "text": "01"
-    },
-    "PR2-s1-kop": {
-        "role": "sub",
-        "text": "Aanvragen"
-    },
-    "PR2-s1-txt": {
-        "role": "txt",
-        "text": "Kies een abonnement dat past bij jullie locaties en budget."
-    },
-    "PR2-s2-nr": {
-        "role": "mtxt",
-        "text": "02"
-    },
-    "PR2-s2-kop": {
-        "role": "sub",
-        "text": "Plaatsen"
-    },
-    "PR2-s2-txt": {
-        "role": "txt",
-        "text": "Wij leveren het eerste bloemstuk en zetten het stijlvol neer."
-    },
-    "PR2-s3-nr": {
-        "role": "mtxt",
-        "text": "03"
-    },
-    "PR2-s3-kop": {
-        "role": "sub",
-        "text": "Wisselen"
-    },
-    "PR2-s3-txt": {
-        "role": "txt",
-        "text": "Elke maand een nieuwe compositie. Het vorige stuk nemen we mee."
-    },
-    "PR2-knop": {
-        "role": "knop",
-        "text": "Bekijk abonnementen"
+        "text": "Welkom bij Campo Rosas"
     },
     "AR-hoofdmenu": {
         "role": "txt",
@@ -131,14 +11,6 @@
         "role": "txt",
         "text": "Hoofdnavigatie"
     },
-    "AR-particulier": {
-        "role": "txt",
-        "text": "Particulier"
-    },
-    "AR-zakelijk": {
-        "role": "txt",
-        "text": "Zakelijk"
-    },
     "AR-info": {
         "role": "txt",
         "text": "Info"
@@ -147,81 +19,193 @@
         "role": "txt",
         "text": "Menu openen"
     },
-    "AR-hero": {
+    "AR-particulier": {
         "role": "txt",
-        "text": "Welkom bij Campo Rosas"
-    },
-    "VL-welkom": {
-        "role": "txt",
-        "text": "Welkom, klik op een tekst om deze te beluisteren"
-    },
-    "VL-uit": {
-        "role": "txt",
-        "text": "Voorlezen staat aan. Klik hier om te stoppen"
-    },
-    "MN-naar-inhoud": {
-        "role": "",
-        "text": "Naar de inhoud"
-    },
-    "MN-toegankelijkheid": {
-        "role": "menu",
-        "text": "Toegankelijkheid"
+        "text": "Particulier"
     },
     "AR-voet": {
-        "role": "",
+        "role": "txt",
         "text": "Bedrijfsgegevens"
     },
     "AR-voetlinks": {
-        "role": "",
+        "role": "txt",
         "text": "Voorwaarden en informatie"
+    },
+    "AR-zakelijk": {
+        "role": "txt",
+        "text": "Zakelijk"
     },
     "FT-adres": {
         "role": "txt",
         "text": "Industrieweg-West 4-B21, 9665 PX Oude Pekela"
     },
+    "FT-colofon": {
+        "role": "txt",
+        "text": "Lettertype Anita NL: aangepaste versie (2026) van Anita semi-square door Gustavo Paz L., licentie CC BY-SA 4.0"
+    },
     "FT-contact": {
         "role": "txt",
         "text": "f.rozenveld.86@outlook.com · 06 24 27 14 31"
-    },
-    "FT-kvk": {
-        "role": "txt",
-        "text": "KvK [nummer] · btw-id [nummer]"
-    },
-    "FT-privacy": {
-        "role": "txt",
-        "text": "Privacy"
-    },
-    "FT-voorwaarden": {
-        "role": "txt",
-        "text": "Algemene voorwaarden"
     },
     "FT-herroepen": {
         "role": "txt",
         "text": "Retourneren en herroepen"
     },
-    "FT-toegankelijkheid": {
+    "FT-kvk": {
         "role": "txt",
-        "text": "Toegankelijkheid"
+        "text": "KvK [nummer] · btw-id [nummer]"
     },
     "FT-naam": {
         "role": "txt",
         "text": "Campo Rosas"
     },
-    "FT-colofon": {
+    "FT-privacy": {
         "role": "txt",
-        "text": "Lettertype Anita NL: aangepaste versie (2026) van Anita semi-square door Gustavo Paz L., licentie CC BY-SA 4.0"
+        "text": "Privacy"
+    },
+    "FT-toegankelijkheid": {
+        "role": "txt",
+        "text": "Toegankelijkheid"
+    },
+    "FT-voorwaarden": {
+        "role": "txt",
+        "text": "Algemene voorwaarden"
+    },
+    "HD-omschrijving": {
+        "role": "txt",
+        "text": "Zijdebloemen voor thuis, bedrijf en bijzondere momenten"
+    },
+    "HD-titel": {
+        "role": "txt",
+        "text": "Campo Rosas"
+    },
+    "MN-abonnementen": {
+        "role": "menu",
+        "text": "Abonnementen"
+    },
+    "MN-bruidswerk": {
+        "role": "menu",
+        "text": "Bruidswerk"
+    },
+    "MN-contact": {
+        "role": "menu",
+        "text": "Contact"
+    },
+    "MN-home": {
+        "role": "menu",
+        "text": "Home"
+    },
+    "MN-info": {
+        "role": "menu",
+        "text": "Info"
+    },
+    "MN-merk-alt": {
+        "role": "menu",
+        "text": "Campo Rosas"
+    },
+    "MN-naar-inhoud": {
+        "role": "txt",
+        "text": "Naar de inhoud"
+    },
+    "MN-over": {
+        "role": "menu",
+        "text": "Over"
+    },
+    "MN-particulier": {
+        "role": "menu",
+        "text": "Particulier"
+    },
+    "MN-rouwwerk": {
+        "role": "menu",
+        "text": "Rouwwerk"
+    },
+    "MN-toegankelijkheid": {
+        "role": "menu",
+        "text": "Toegankelijkheid"
+    },
+    "MN-zakelijk": {
+        "role": "menu",
+        "text": "Zakelijk"
+    },
+    "PR1-links-1": {
+        "role": "ptxt",
+        "text": "Zijde met karakter\nVoor de dag die je nooit vergeet\nSfeer zonder zorgen\nDetails die de ruimte maken"
+    },
+    "PR1-pauze": {
+        "role": "txt",
+        "text": "Beelden pauzeren"
+    },
+    "PR1-rechts-1": {
+        "role": "ptxt",
+        "text": "Wij verhuren boeketten, maar wij verkopen ze ook.\nBekijk onze collecties en de abonnementen.\nMaak eventueel een afspraak en kom langs."
+    },
+    "PR1-tagline": {
+        "role": "ptxt",
+        "text": "Zijdebloemen voor thuis, bedrijf en bijzondere momenten"
+    },
+    "PR1-verder": {
+        "role": "txt",
+        "text": "Beelden afspelen"
+    },
+    "PR2-boven": {
+        "role": "sub",
+        "text": "Voor bedrijven"
+    },
+    "PR2-knop": {
+        "role": "knop",
+        "text": "Bekijk abonnementen"
+    },
+    "PR2-kop": {
+        "role": "kop",
+        "text": "Bloemstukken die meebewegen met jullie ruimte"
+    },
+    "PR2-lead": {
+        "role": "txt",
+        "text": "Camporosas verhuurt zijden bloemstukken per abonnement. Elke maand wisselen we — zonder omkijken voor jullie."
+    },
+    "PR2-s1-kop": {
+        "role": "ttl",
+        "text": "Aanvragen"
+    },
+    "PR2-s1-nr": {
+        "role": "mtxt",
+        "text": "01"
+    },
+    "PR2-s1-txt": {
+        "role": "txt",
+        "text": "Kies een abonnement dat past bij jullie locaties en budget."
+    },
+    "PR2-s2-kop": {
+        "role": "ttl",
+        "text": "Plaatsen"
+    },
+    "PR2-s2-nr": {
+        "role": "mtxt",
+        "text": "02"
+    },
+    "PR2-s2-txt": {
+        "role": "txt",
+        "text": "Wij leveren het eerste bloemstuk en zetten het stijlvol neer."
+    },
+    "PR2-s3-kop": {
+        "role": "ttl",
+        "text": "Wisselen"
+    },
+    "PR2-s3-nr": {
+        "role": "mtxt",
+        "text": "03"
+    },
+    "PR2-s3-txt": {
+        "role": "txt",
+        "text": "Elke maand een nieuwe compositie. Het vorige stuk nemen we mee."
     },
     "PR3-boven": {
-        "role": "ptxt",
+        "role": "sub",
         "text": "Voor particulieren"
     },
-    "PR3-kop": {
-        "role": "kop",
-        "text": "Bloemen voor de momenten die ertoe doen"
-    },
-    "PR3-lead": {
-        "role": "txt",
-        "text": "Zijden bloemen blijven mooi, de hele dag en lang daarna. Wij maken ze op maat, voor een feest of als laatste groet."
+    "PR3-bruid-knop": {
+        "role": "knop",
+        "text": "Plan een afspraak"
     },
     "PR3-bruid-kop": {
         "role": "sub",
@@ -231,9 +215,17 @@
         "role": "txt",
         "text": "Bruidsboeket, corsages en tafelstukken in jullie kleuren. Te huur of te koop, en na de trouwdag nog net zo mooi."
     },
-    "PR3-bruid-knop": {
+    "PR3-kop": {
+        "role": "kop",
+        "text": "Bloemen voor de momenten die ertoe doen"
+    },
+    "PR3-lead": {
+        "role": "txt",
+        "text": "Zijden bloemen blijven mooi, de hele dag en lang daarna. Wij maken ze op maat, voor een feest of als laatste groet."
+    },
+    "PR3-rouw-knop": {
         "role": "knop",
-        "text": "Plan een afspraak"
+        "text": "Neem contact op"
     },
     "PR3-rouw-kop": {
         "role": "sub",
@@ -243,13 +235,13 @@
         "role": "txt",
         "text": "Een blijvend bloemstuk, met rust en zorg gemaakt. Wij denken met u mee over vorm, kleur en tekst."
     },
-    "PR3-rouw-knop": {
-        "role": "knop",
-        "text": "Neem contact op"
-    },
     "PR4-boven": {
-        "role": "ptxt",
+        "role": "sub",
         "text": "Abonnementen"
+    },
+    "PR4-knop": {
+        "role": "knop",
+        "text": "Vraag een voorstel aan"
     },
     "PR4-kop": {
         "role": "kop",
@@ -258,6 +250,10 @@
     "PR4-lead": {
         "role": "txt",
         "text": "Kies de grootte en het aantal plekken. Wij plaatsen, wisselen en nemen het vorige stuk weer mee."
+    },
+    "PR4-noot": {
+        "role": "txt",
+        "text": "Prijzen op aanvraag, afhankelijk van grootte en aantal."
     },
     "PR4-p1-kop": {
         "role": "sub",
@@ -283,21 +279,9 @@
         "role": "txt",
         "text": "Meerdere locaties of een eigen huisstijl. Wij maken een voorstel."
     },
-    "PR4-noot": {
-        "role": "txt",
-        "text": "Prijzen op aanvraag, afhankelijk van grootte en aantal."
-    },
-    "PR4-knop": {
-        "role": "knop",
-        "text": "Vraag een voorstel aan"
-    },
     "PR5-boven": {
         "role": "ptxt",
         "text": "Collectie"
-    },
-    "PR5-kop": {
-        "role": "kop",
-        "text": "Een greep uit ons werk"
     },
     "PR5-c1": {
         "role": "sub",
@@ -327,9 +311,17 @@
         "role": "knop",
         "text": "Maak een afspraak"
     },
+    "PR5-kop": {
+        "role": "kop",
+        "text": "Een greep uit ons werk"
+    },
     "PR6-boven": {
         "role": "ptxt",
         "text": "Over Campo Rosas"
+    },
+    "PR6-knop": {
+        "role": "knop",
+        "text": "Kom kennismaken"
     },
     "PR6-kop": {
         "role": "kop",
@@ -339,13 +331,57 @@
         "role": "txt",
         "text": "Campo Rosas maakt bloemstukken van zijde, met de hand en met oog voor kleur en ruimte. Omdat we stukken verhuren en opnieuw gebruiken, gaat er weinig verloren."
     },
-    "PR6-knop": {
+    "PR7-bel": {
         "role": "knop",
-        "text": "Kom kennismaken"
+        "text": "Bel ons"
     },
     "PR7-boven": {
         "role": "ptxt",
         "text": "Contact"
+    },
+    "PR7-form-bericht": {
+        "role": "txt",
+        "text": "Je bericht"
+    },
+    "PR7-form-email": {
+        "role": "txt",
+        "text": "E-mailadres"
+    },
+    "PR7-form-knop": {
+        "role": "knop",
+        "text": "Verstuur bericht"
+    },
+    "PR7-form-kop": {
+        "role": "sub",
+        "text": "Of stuur ons een bericht"
+    },
+    "PR7-form-naam": {
+        "role": "txt",
+        "text": "Naam"
+    },
+    "PR7-form-privacy": {
+        "role": "txt",
+        "text": "We gebruiken je gegevens alleen om je vraag te beantwoorden. Je bericht gaat per e-mail naar ons en wordt niet op de website bewaard."
+    },
+    "PR7-form-privacylink": {
+        "role": "txt",
+        "text": "Lees de privacyverklaring"
+    },
+    "PR7-form-uitleg": {
+        "role": "txt",
+        "text": "Alle velden zijn verplicht."
+    },
+    "PR7-fout-bericht": {
+        "role": "txt",
+        "text": "Schrijf een bericht van minimaal 10 tekens."
+    },
+    "PR7-fout-email": {
+        "role": "txt",
+        "text": "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."
+    },
+    "PR7-fout-naam": {
+        "role": "txt",
+        "text": "Vul je naam in (minimaal 2 tekens)."
     },
     "PR7-kop": {
         "role": "kop",
@@ -359,62 +395,6 @@
         "role": "knop",
         "text": "Mail ons"
     },
-    "PR7-bel": {
-        "role": "knop",
-        "text": "Bel ons"
-    },
-    "PR7-whatsapp": {
-        "role": "knop",
-        "text": "WhatsApp"
-    },
-    "PR7-form-kop": {
-        "role": "sub",
-        "text": "Of stuur ons een bericht"
-    },
-    "PR7-form-uitleg": {
-        "role": "txt",
-        "text": "Alle velden zijn verplicht."
-    },
-    "PR7-form-naam": {
-        "role": "txt",
-        "text": "Naam"
-    },
-    "PR7-fout-naam": {
-        "role": "txt",
-        "text": "Vul je naam in (minimaal 2 tekens)."
-    },
-    "PR7-form-email": {
-        "role": "txt",
-        "text": "E-mailadres"
-    },
-    "PR7-fout-email": {
-        "role": "txt",
-        "text": "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."
-    },
-    "PR7-form-bericht": {
-        "role": "txt",
-        "text": "Je bericht"
-    },
-    "PR7-fout-bericht": {
-        "role": "txt",
-        "text": "Schrijf een bericht van minimaal 10 tekens."
-    },
-    "PR7-form-privacy": {
-        "role": "txt",
-        "text": "We gebruiken je gegevens alleen om je vraag te beantwoorden. Je bericht gaat per e-mail naar ons en wordt niet op de website bewaard."
-    },
-    "PR7-form-privacylink": {
-        "role": "txt",
-        "text": "Lees de privacyverklaring"
-    },
-    "PR7-form-knop": {
-        "role": "knop",
-        "text": "Verstuur bericht"
-    },
-    "PR7-msg-velden": {
-        "role": "txt",
-        "text": "Controleer de gemarkeerde velden."
-    },
     "PR7-msg-bezig": {
         "role": "txt",
         "text": "Je bericht wordt verstuurd…"
@@ -423,12 +403,28 @@
         "role": "txt",
         "text": "Dank je wel! Je bericht is verstuurd. We reageren zo snel mogelijk."
     },
+    "PR7-msg-stuk": {
+        "role": "txt",
+        "text": "Versturen lukt nu niet. Bel of WhatsApp ons op 06 24 27 14 31."
+    },
     "PR7-msg-vaak": {
         "role": "txt",
         "text": "Je hebt al een paar berichten gestuurd. Probeer het over een uur opnieuw, of bel ons."
     },
-    "PR7-msg-stuk": {
+    "PR7-msg-velden": {
         "role": "txt",
-        "text": "Versturen lukt nu niet. Bel of WhatsApp ons op 06 24 27 14 31."
+        "text": "Controleer de gemarkeerde velden."
+    },
+    "PR7-whatsapp": {
+        "role": "knop",
+        "text": "WhatsApp"
+    },
+    "VL-uit": {
+        "role": "txt",
+        "text": "Voorlezen staat aan. Klik hier om te stoppen"
+    },
+    "VL-welkom": {
+        "role": "txt",
+        "text": "Welkom, klik op een tekst om deze te beluisteren"
     }
 }

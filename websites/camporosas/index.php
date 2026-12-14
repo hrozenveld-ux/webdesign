@@ -16,14 +16,14 @@
     <link rel="stylesheet" href="scripts/cam.css?v=1796281860">
     <link rel="stylesheet" href="scripts/cat-text.css?v=1">
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
-    <link rel="stylesheet" href="scripts/dataroles.css?v=1797040000" />
+    <link rel="stylesheet" href="scripts/dataroles.css?v=1797237048">
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
     <link rel="stylesheet" href="scripts/campo.css?v=7">
 </head>
   <body>
-    <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud">Naar de inhoud</span></a>
+    <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud" data-role="txt" class="tekst-div">Naar de inhoud</span></a>
 <div id="cat-svg-defs" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <filter id="cat-svg-glow" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
       <fegaussianblur in="SourceAlpha" stddeviation="0.8" result="blur"></fegaussianblur>
@@ -184,8 +184,8 @@
           <!-- Voorleesknop (scripts/voorlees.js): eerst tikken, dan leest elke tekst zichzelf voor. -->
           <button type="button" class="voorlees-knop" data-voorlees-knop>
             <span class="voorlees-knop__icoon" aria-hidden="true">🔊</span>
-            <span id="VL-welkom" data-voorlees-als="uit">Welkom, klik op een tekst om deze te beluisteren</span>
-            <span id="VL-uit" data-voorlees-als="aan" hidden>Voorlezen staat aan. Klik hier om te stoppen</span>
+            <span id="VL-welkom" data-voorlees-als="uit" data-role="txt" class="tekst-div">Welkom, klik op een tekst om deze te beluisteren</span>
+            <span id="VL-uit" data-voorlees-als="aan" hidden data-role="txt" class="tekst-div">Voorlezen staat aan. Klik hier om te stoppen</span>
           </button>
           <!-- Vaste hero — buiten inject; examples/illustrator overschrijft dit niet. -->
           <div class="geen-leeg" id="PR1" tabindex="-1" data-podium-hero data-podium-hero-beelden="multimedia/images/hero1.webp,multimedia/images/hero2.png,multimedia/images/hero3.png" style="--hero-inset-mil: 0; --hero-rand-mil: 10; --hero-rand-kleur: #ffffff; --hero-veil-dekking: 0.35; --hero-veil-gradient: #ffffff; --hero-blur-mil: 0; --hero-wissel-ms: 8000; --hero-fade-ms: 1800" role="region" data-aria-id="AR-hero" aria-label="Welkom bij Campo Rosas">
@@ -209,8 +209,8 @@ Maak eventueel een afspraak en kom langs.</span>
             <button type="button" class="hero-pauze" data-hero-pauze hidden>
               <span class="hero-pauze__icoon" data-hero-pauze-als="loopt" aria-hidden="true">⏸</span>
               <span class="hero-pauze__icoon" data-hero-pauze-als="pauze" aria-hidden="true" hidden>▶</span>
-              <span id="PR1-pauze" data-hero-pauze-als="loopt">Beelden pauzeren</span>
-              <span id="PR1-verder" data-hero-pauze-als="pauze" hidden>Beelden afspelen</span>
+              <span id="PR1-pauze" data-hero-pauze-als="loopt" data-role="txt" class="tekst-div">Beelden pauzeren</span>
+              <span id="PR1-verder" data-hero-pauze-als="pauze" hidden data-role="txt" class="tekst-div">Beelden afspelen</span>
             </button>
           </div>
 
@@ -218,7 +218,7 @@ Maak eventueel een afspraak en kom langs.</span>
               <div class="rij__binnen pr2__binnen">
               <div class="pr2__kopblok">
                 <p class="pr2__boven">
-                  <span id="PR2-boven" class="tekst-div" data-role="ptxt">Voor bedrijven</span>
+                  <span id="PR2-boven" class="tekst-div" data-role="sub">Voor bedrijven</span>
                 </p>
                 <h2 class="pr2__kop">
                   <span id="PR2-kop" class="tekst-div" data-role="kop">Bloemstukken die meebewegen met jullie ruimte</span>
@@ -232,7 +232,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 <div class="pr2__stap">
                   <p class="pr2__nr"><span id="PR2-s1-nr" class="tekst-div" data-role="mtxt">01</span></p>
                   <h3 class="pr2__stapkop">
-                    <span id="PR2-s1-kop" class="tekst-div" data-role="sub">Aanvragen</span>
+                    <span id="PR2-s1-kop" class="tekst-div" data-role="ttl">Aanvragen</span>
                   </h3>
                   <p class="pr2__staptekst">
                     <span id="PR2-s1-txt" class="tekst-div" data-role="txt">Kies een abonnement dat past bij jullie locaties en budget.</span>
@@ -241,7 +241,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 <div class="pr2__stap">
                   <p class="pr2__nr"><span id="PR2-s2-nr" class="tekst-div" data-role="mtxt">02</span></p>
                   <h3 class="pr2__stapkop">
-                    <span id="PR2-s2-kop" class="tekst-div" data-role="sub">Plaatsen</span>
+                    <span id="PR2-s2-kop" class="tekst-div" data-role="ttl">Plaatsen</span>
                   </h3>
                   <p class="pr2__staptekst">
                     <span id="PR2-s2-txt" class="tekst-div" data-role="txt">Wij leveren het eerste bloemstuk en zetten het stijlvol neer.</span>
@@ -250,7 +250,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 <div class="pr2__stap">
                   <p class="pr2__nr"><span id="PR2-s3-nr" class="tekst-div" data-role="mtxt">03</span></p>
                   <h3 class="pr2__stapkop">
-                    <span id="PR2-s3-kop" class="tekst-div" data-role="sub">Wisselen</span>
+                    <span id="PR2-s3-kop" class="tekst-div" data-role="ttl">Wisselen</span>
                   </h3>
                   <p class="pr2__staptekst">
                     <span id="PR2-s3-txt" class="tekst-div" data-role="txt">Elke maand een nieuwe compositie. Het vorige stuk nemen we mee.</span>
@@ -270,7 +270,7 @@ Maak eventueel een afspraak en kom langs.</span>
 <section id="PR3" class="rij rij--foto rij--particulier" aria-labelledby="PR3-kop">
               <div class="rij__binnen">
               <div class="rij__paneel rij__kopblok">
-                <p class="rij__boven"><span id="PR3-boven" class="tekst-div" data-role="ptxt">Voor particulieren</span></p>
+                <p class="rij__boven"><span id="PR3-boven" class="tekst-div" data-role="sub">Voor particulieren</span></p>
                 <h2 class="rij__kop"><span id="PR3-kop" class="tekst-div" data-role="kop">Bloemen voor de momenten die ertoe doen</span></h2>
                 <p class="rij__lead"><span id="PR3-lead" class="tekst-div" data-role="txt">Zijden bloemen blijven mooi, de hele dag en lang daarna. Wij maken ze op maat, voor een feest of als laatste groet.</span></p>
               </div>
@@ -292,7 +292,7 @@ Maak eventueel een afspraak en kom langs.</span>
 <section id="PR4" class="rij rij--licht" aria-labelledby="PR4-kop">
               <div class="rij__binnen">
               <div class="rij__kopblok">
-                <p class="rij__boven"><span id="PR4-boven" class="tekst-div" data-role="ptxt">Abonnementen</span></p>
+                <p class="rij__boven"><span id="PR4-boven" class="tekst-div" data-role="sub">Abonnementen</span></p>
                 <h2 class="rij__kop"><span id="PR4-kop" class="tekst-div" data-role="kop">Elke maand een nieuw bloemstuk</span></h2>
                 <p class="rij__lead"><span id="PR4-lead" class="tekst-div" data-role="txt">Kies de grootte en het aantal plekken. Wij plaatsen, wisselen en nemen het vorige stuk weer mee.</span></p>
               </div>
