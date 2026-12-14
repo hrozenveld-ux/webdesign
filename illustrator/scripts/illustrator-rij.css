@@ -7,7 +7,9 @@
 .illustrator-rij-stack {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
+  /* Niet krimpen: instellingen + preview houden hun eigen hoogte, de rechterkolom
+     (.illustrator-shell__right, overflow:auto) scrollt dan als het samen te hoog is. */
+  flex: 0 0 auto;
   min-height: 0;
   min-width: 0;
   gap: calc(var(--xw) * 6);
@@ -22,6 +24,9 @@
   border: var(--rd) solid var(--lijn);
   background: #fff;
   flex: 0 0 auto;
+  /* Boven de preview: rij-inhoud die hoger is dan de rij steekt niet over de velden. */
+  position: relative;
+  z-index: 1;
 }
 
 .illustrator-rij-props--gewijzigd {
@@ -231,11 +236,14 @@
 
 /* ---- preview ---- */
 .illustrator-rij-preview {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: calc(var(--xw) * 160);
   border: 1px dashed var(--lijn);
   background: #fff;
-  overflow: hidden;
+  /* Horizontaal afknippen (rij kan breder zijn), verticaal de volle hoogte tonen.
+     clip i.p.v. hidden: hidden zou overflow-y stilletjes op auto zetten. */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .illustrator-rij-preview__host {
