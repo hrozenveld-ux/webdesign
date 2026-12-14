@@ -3,14 +3,6 @@
   "hint": "Illustrator leest eerst websites/<site>/multimedia/fonts/ (+ manifest). Deze methodiek/fonts/ is fallback + font-generator. catalog.php scant deze map.",
   "fonts": [
     {
-      "id": "anita-semi-square",
-      "label": "Anita semi square",
-      "family": "LabAnitasemisquare",
-      "file": "Anita semi square.ttf",
-      "weight": 400,
-      "style": "normal"
-    },
-    {
       "id": "anita-nl-semi-square",
       "label": "Anita NL semi square",
       "family": "LabAnitanlsemisquare",
@@ -67,18 +59,258 @@
       "style": "normal"
     },
     {
-      "id": "chakrapetch-semibold",
-      "label": "ChakraPetch SemiBold",
-      "family": "LabChakrapetchsemibold",
-      "file": "ChakraPetch-SemiBold.ttf",
-      "weight": 400,
-      "style": "normal"
-    },
-    {
       "id": "electrolize-regular",
       "label": "Electrolize Regular",
       "family": "LabElectrolizeregular",
       "file": "Electrolize-Regular.ttf",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "ballet-variable",
+      "label": "Ballet (variabel)",
+      "family": "LabBalletvariable",
+      "file": "Ballet-Variable.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "caramel-regular",
+      "label": "Caramel Regular",
+      "family": "LabCaramelregular",
+      "file": "Caramel-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "goldman-regular",
+      "label": "Goldman Regular",
+      "family": "LabGoldmanregular",
+      "file": "Goldman-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "goldman-bold",
+      "label": "Goldman Bold",
+      "family": "LabGoldmanbold",
+      "file": "Goldman-Bold.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "quantico-italic",
+      "label": "Quantico Italic",
+      "family": "LabQuanticoitalic",
+      "file": "Quantico-Italic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "quantico-bolditalic",
+      "label": "Quantico Bold Italic",
+      "family": "LabQuanticobolditalic",
+      "file": "Quantico-BoldItalic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "sciencegothic-variable",
+      "label": "Science Gothic (variabel)",
+      "family": "LabSciencegothicvariable",
+      "file": "ScienceGothic-Variable.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "slabo27px-regular",
+      "label": "Slabo 27px Regular",
+      "family": "LabSlabo27pxregular",
+      "file": "Slabo27px-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "vesperlibre-regular",
+      "label": "Vesper Libre Regular",
+      "family": "LabVesperlibreregular",
+      "file": "VesperLibre-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "vesperlibre-medium",
+      "label": "Vesper Libre Medium",
+      "family": "LabVesperlibremedium",
+      "file": "VesperLibre-Medium.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "vesperlibre-bold",
+      "label": "Vesper Libre Bold",
+      "family": "LabVesperlibrebold",
+      "file": "VesperLibre-Bold.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "vesperlibre-black",
+      "label": "Vesper Libre Black",
+      "family": "LabVesperlibreblack",
+      "file": "VesperLibre-Black.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "arimo-regular",
+      "label": "Arimo Regular",
+      "family": "LabArimoregular",
+      "file": "Arimo-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "arimo-bold",
+      "label": "Arimo Bold",
+      "family": "LabArimobold",
+      "file": "Arimo-Bold.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "arimo-italic",
+      "label": "Arimo Italic",
+      "family": "LabArimoitalic",
+      "file": "Arimo-Italic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "arimo-bolditalic",
+      "label": "Arimo Bold Italic",
+      "family": "LabArimobolditalic",
+      "file": "Arimo-BoldItalic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "caladea-regular",
+      "label": "Caladea Regular",
+      "family": "LabCaladearegular",
+      "file": "Caladea-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "caladea-bold",
+      "label": "Caladea Bold",
+      "family": "LabCaladeabold",
+      "file": "Caladea-Bold.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "caladea-italic",
+      "label": "Caladea Italic",
+      "family": "LabCaladeaitalic",
+      "file": "Caladea-Italic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "caladea-bolditalic",
+      "label": "Caladea Bold Italic",
+      "family": "LabCaladeabolditalic",
+      "file": "Caladea-BoldItalic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "tinos-regular",
+      "label": "Tinos Regular",
+      "family": "LabTinosregular",
+      "file": "Tinos-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "tinos-bold",
+      "label": "Tinos Bold",
+      "family": "LabTinosbold",
+      "file": "Tinos-Bold.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "tinos-italic",
+      "label": "Tinos Italic",
+      "family": "LabTinositalic",
+      "file": "Tinos-Italic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "tinos-bolditalic",
+      "label": "Tinos Bold Italic",
+      "family": "LabTinosbolditalic",
+      "file": "Tinos-BoldItalic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "carlito-italic",
+      "label": "Carlito Italic",
+      "family": "LabCarlitoitalic",
+      "file": "Carlito-Italic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "carlito-bolditalic",
+      "label": "Carlito Bold Italic",
+      "family": "LabCarlitobolditalic",
+      "file": "Carlito-BoldItalic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "carattere-regular",
+      "label": "Carattere Regular",
+      "family": "LabCarattereregular",
+      "file": "Carattere-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "fontdinerswanky-regular",
+      "label": "Fontdiner Swanky Regular",
+      "family": "LabFontdinerswankyregular",
+      "file": "FontdinerSwanky-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "digitalnumbers-regular",
+      "label": "Digital Numbers (alleen cijfers)",
+      "family": "LabDigitalnumbersregular",
+      "file": "DigitalNumbers-Regular.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "dotmatrix-expandeditalic",
+      "label": "DotMatrix Expanded Italic",
+      "family": "LabDotmatrixexpandeditalic",
+      "file": "DotMatrix-ExpandedItalic.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "id": "rubikvinyl-regular",
+      "label": "Rubik Vinyl Regular",
+      "family": "LabRubikvinylregular",
+      "file": "RubikVinyl-Regular.woff2",
       "weight": 400,
       "style": "normal"
     }

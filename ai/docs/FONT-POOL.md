@@ -178,6 +178,45 @@ Stand van gebruik: geen enkel CSS-, JS-, PHP-, JSON- of HTML-bestand buiten deze
 
 Bron FFL: `License/FFL.txt` in de mappen zelf (versie 2.0). Een eerdere versie (v1.0) staat op github.com/yakoobkhedri/fontshare (Licenses.html).
 
+## 7. Nieuwe fonts van 14-12-2026 (push "Nieuwe fonts backbone")
+
+Gecontroleerd: de name-tabel van elk bestand (copyright, licentie, licentie-URL, fsType), het licentiebestand in de map, en de Nederlandse tekens ë ï ö é è ü ’ ‘ “ ” – — … €. De illustrator leest alleen bestanden die direct in `multimedia/fonts/` staan, en de overzet naar een site gebruikt alleen de bestandsnaam. Daarom is van elk geldig font een **ongewijzigde** woff2 gemaakt, zonder subset, in de hoofdmap. De naam blijft dus gelijk, ook bij een Reserved Font Name. De bronmappen zijn blijven staan.
+
+### 7.1 Groen
+
+| Font | Licentie | NL-tekens | In de illustrator als |
+|---|---|---|---|
+| Arimo (4 stijlen) | Apache 2.0, fsType 8 | volledig | `Arimo-*.woff2` |
+| Ballet (variabel) | OFL 1.1 | volledig | `Ballet-Variable.woff2` |
+| Caladea (4 stijlen) | Apache 2.0 | volledig | `Caladea-*.woff2` |
+| Caramel | OFL 1.1 | volledig | `Caramel-Regular.woff2` |
+| Carattere | OFL 1.1 | volledig | `Carattere-Regular.woff2` |
+| Carlito Italic, Bold Italic | OFL 1.1, RFN "Carlito" | volledig | `Carlito-Italic.woff2`, `Carlito-BoldItalic.woff2` |
+| Digital Numbers | OFL 1.1 | geen ’ ‘ “ ” – — … € (lcd-cijferfont) | `DigitalNumbers-Regular.woff2` |
+| DotMatrix Expanded Italic | OFL 1.1 (name-tabel). `dot_matrix/OFL.txt` noemt per abuis "Tiny5", net als de repository van de maker. `OFL-DotMatrix.txt` heeft de juiste regel. | geen ’ ‘ “ ” – — … € | `DotMatrix-ExpandedItalic.woff2` |
+| Fontdiner Swanky | Apache 2.0 | volledig | `FontdinerSwanky-Regular.woff2` |
+| Goldman (Regular, Bold) | OFL 1.1 | volledig | `Goldman-*.woff2` |
+| Quantico Italic, Bold Italic | OFL 1.1, RFN "Quantico" | volledig | `Quantico-Italic.woff2`, `Quantico-BoldItalic.woff2` |
+| Rubik Vinyl | OFL 1.1 (licentieveld leeg, URL en OFL.txt wel) | volledig | `RubikVinyl-Regular.woff2` |
+| Science Gothic (variabel) | OFL 1.1 | volledig | `ScienceGothic-Variable.woff2` (880 kB) |
+| Slabo 27px | OFL 1.1 | volledig | `Slabo27px-Regular.woff2` |
+| Tinos (4 stijlen) | Apache 2.0, fsType 8 | volledig | `Tinos-*.woff2` |
+| Vesper Libre (4 gewichten) | OFL 1.1 | volledig | `VesperLibre-*.woff2` |
+| Red Rose (bronmap) | OFL 1.1 | volledig | stond er al (PR 11) |
+
+Dubbel: `charm/Ballet/` en `charm/Vesper_Libre/` zijn identiek aan `Ballet/` en `Vesper_Libre/`.
+
+### 7.2 Rood: verplaatst naar `WebDesign/fonts-zonder-weblicentie/` (niet verwijderd)
+
+| Font | Waarom |
+|---|---|
+| Orpheus Bold (Vasiliy Shishkin) | `Orpheus.txt` zegt alleen "Free for Personal and Commercial Use". Het copyright zegt "All rights reserved" en fsType 4 betekent dat insluiten alleen mag om te bekijken of af te drukken. Er is geen toestemming om het font door te geven of als webfont te gebruiken. Daarnaast ontbreken ë ï ö ’. |
+| Samuel Morse | Er staat geen maker, copyright of licentie in het bestand en er is geen licentiebestand. Online is het niet terug te vinden. |
+
+### 7.3 Uit de backbone gehaald door Hendrik (14-12-2026)
+
+`Anita semi square.ttf` (het origineel; Anita NL blijft), `ChakraPetch-SemiBold.ttf`, `coelacanth/`, `Epilogue_Complete/`, `fira-code/`, `Literata_Complete/`, `Lora_Complete/`, `pinyon-script/`, `RedHatDisplay_Complete/`, `square-grotesk/`, de OTF-map van Crimson Pro, en Nordica Advanced op één bestand na. In `manifest.json` zijn de vermeldingen van Anita semi square en Chakra Petch weggehaald. In `websites/camporosas` staan beide nog.
+
 ## Bronnen
 
 - De name-tabellen van de bestanden zelf, gelezen met fontTools.
@@ -190,3 +229,4 @@ Bron FFL: `License/FFL.txt` in de mappen zelf (versie 2.0). Een eerdere versie (
 - localfonts.eu en online-fonts.com: Lumberjack (OFL 1.1).
 - Google Fonts-repository (github.com/google/fonts): alle OFL-alternatieven.
 - §6: licentiebestanden in de submappen, fontTools-name-tabellen, fontlibrary.org (Draughtsman A, Coelacanth), ctan.org (Coelacanth).
+- §7: name-tabellen (fontTools), licentiebestanden in de nieuwe mappen, raw.githubusercontent.com/Gissio/font_DotMatrix (OFL.txt), zoektocht naar Orpheus (shishkin.ru, freeforfonts.com) en Samuel Morse (niets gevonden).
