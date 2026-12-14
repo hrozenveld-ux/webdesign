@@ -124,7 +124,10 @@ export function initIllustratorTekst() {
         return;
       }
 
-      const metProps = embedPreviewPropsInHtml(tpl.html, propsApi.getProps(), tpl.id);
+      // Rij met eigen id: snippet ín die rij, vrij op top/links. Anders (footer, rij zonder id)
+      // zoals voorheen onder het invoegpunt.
+      const inRij = target.kind === "rij" && target.eigenId && target.id ? target.id : "";
+      const metProps = embedPreviewPropsInHtml(tpl.html, propsApi.getProps(), tpl.id, { vrij: Boolean(inRij) });
       const metIds = stampSnippetInstanceIds(metProps, tpl.id);
       const { role, tekst } = getFontRoleChoice();
       const html = htmlVoorOnderdeel(metRolEnTekst(metIds, role || "txt", tekst), target);
@@ -144,11 +147,12 @@ export function initIllustratorTekst() {
             paths: tpl.paths,
             css: tpl.css,
             inits: tpl.inits,
+            inRij,
           }),
         opOk: (res) => {
           zetStatus(
             status,
-            `Tekst toegevoegd · ${siteId} · ${target.label} · ${tpl.id} · ${res.copied?.length ?? 0} bestanden${bijgewerktBit(res)}`,
+            `Tekst toegevoegd · ${siteId} · ${target.label}${inRij ? " (in de rij)" : target.kind === "rij" ? " (onder het invoegpunt: rij heeft geen id)" : ""} · ${tpl.id} · ${res.copied?.length ?? 0} bestanden${bijgewerktBit(res)}`,
           );
           meldSiteIndexGewijzigd(siteId);
         },

@@ -181,7 +181,7 @@ function buildRijScopeBundle(doc, id) {
   return bundle;
 }
 
-const RIJ_CLASSES = ".geen-leeg, .geen-gecentreerd, .gridshell, .stapel-wrap, .collectie, .hero-paneel-stack, [data-podium-hero]";
+const RIJ_CLASSES = ".geen-leeg, .geen-gecentreerd, .gridshell, .stapel-wrap, .collectie, .hero-paneel-stack, [data-podium-hero], section.rij";
 
 /** @param {Document} doc @param {string} id */
 function findSectionById(doc, id) {

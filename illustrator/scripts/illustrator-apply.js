@@ -264,7 +264,8 @@ const INIT_MAP = {
  *   paths?: string[],
  *   css?: string[],
  *   inits?: string[],
- * }} opts
+ *   inRij?: string,
+ * }} opts  inRij: id van de podiumrij → blok wordt laatste kind van die rij (geen invoegpunt nodig)
  */
 export async function toevoegenAanSite(opts) {
   const paths = [...new Set([...(opts.paths ?? []), "scripts/standaard.css", "scripts/kern/dom.js"])];
@@ -276,6 +277,7 @@ export async function toevoegenAanSite(opts) {
     sjabloonId: opts.sjabloonId,
     html: opts.html,
     injectMode: "append",
+    ...(opts.inRij ? { inRij: opts.inRij } : {}),
     paths,
     css,
     inits,

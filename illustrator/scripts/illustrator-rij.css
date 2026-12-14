@@ -1,0 +1,246 @@
+/* ============================================================
+ * bestand:   scripts/illustrator-rij.css
+ * doel:      paneel "rij": instellingen (boven) + getrouwe rij-preview (onder)
+ *            Schaal: --xw / --fh (px alleen voor haarlijnen).
+ * ============================================================ */
+
+.illustrator-rij-stack {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  gap: calc(var(--xw) * 6);
+}
+
+/* ---- instellingen ---- */
+.illustrator-rij-props {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 8);
+  padding: calc(var(--xw) * 8);
+  border: var(--rd) solid var(--lijn);
+  background: #fff;
+  flex: 0 0 auto;
+}
+
+.illustrator-rij-props--gewijzigd {
+  border-color: #db2777;
+}
+
+.illustrator-rij-props__kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--xw) * 6) calc(var(--xw) * 12);
+}
+
+.illustrator-rij-props__kruimel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--xw) * 2);
+  flex: 1 1 calc(var(--xw) * 300);
+  min-width: 0;
+  font-size: calc(var(--fh) * 0.8);
+}
+
+.illustrator-rij-props__kruimel button {
+  font: inherit;
+  padding: calc(var(--xw) * 2) calc(var(--xw) * 6);
+  border: 1px solid transparent;
+  border-radius: calc(var(--hr) * 0.35);
+  background: none;
+  color: var(--tekst-zacht, #475569);
+  cursor: pointer;
+  max-width: calc(var(--xw) * 220);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.illustrator-rij-props__kruimel button:hover,
+.illustrator-rij-props__kruimel button:focus-visible {
+  border-color: var(--lijn);
+}
+
+.illustrator-rij-props__kruimel button[aria-current="true"] {
+  color: #fff;
+  background: #db2777;
+}
+
+.illustrator-rij-props__sep {
+  color: var(--tekst-zacht, #94a3b8);
+}
+
+.illustrator-rij-props__hint {
+  color: var(--tekst-zacht, #64748b);
+}
+
+.illustrator-rij-props__knoppen {
+  display: flex;
+  gap: calc(var(--xw) * 6);
+  flex: 0 0 auto;
+}
+
+.illustrator-rij-props__knoppen button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.illustrator-rij-props__status {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: calc(var(--fh) * 0.75);
+  color: var(--tekst-zacht, #475569);
+}
+
+.illustrator-rij-props__status:empty,
+.illustrator-rij-props__status[hidden] {
+  display: none;
+}
+
+.illustrator-rij-props__status--fout {
+  color: #b91c1c;
+}
+
+.illustrator-rij-props__velden {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--xw) * 220), 1fr));
+  gap: calc(var(--xw) * 8);
+}
+
+.illustrator-rij-props__velden:empty {
+  display: none;
+}
+
+.illustrator-rij-props__groep {
+  display: grid;
+  gap: calc(var(--xw) * 4);
+  align-content: start;
+  margin: 0;
+  padding: calc(var(--xw) * 6) calc(var(--xw) * 8);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr) * 0.5);
+  min-width: 0;
+}
+
+.illustrator-rij-props__groep > legend {
+  padding: 0 calc(var(--xw) * 4);
+  font-size: calc(var(--fh) * 0.75);
+  font-weight: 600;
+  color: var(--tekst, #1a1a1a);
+}
+
+.illustrator-rij-props__rij {
+  display: grid;
+  grid-template-columns: calc(var(--xw) * 64) minmax(0, 1fr) calc(var(--xw) * 18);
+  align-items: center;
+  gap: calc(var(--xw) * 4);
+}
+
+.illustrator-rij-props__label {
+  font-size: calc(var(--fh) * 0.72);
+  color: var(--tekst-zacht, #64748b);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Waarde staat op het element zelf (niet uit de site-CSS) */
+.illustrator-rij-props__rij--gezet > .illustrator-rij-props__label {
+  color: #db2777;
+  font-weight: 600;
+}
+
+.illustrator-rij-props__wis {
+  width: calc(var(--xw) * 18);
+  height: calc(var(--xw) * 18);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tekst-zacht, #64748b);
+  font-size: calc(var(--fh) * 0.8);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.illustrator-rij-props__wis:hover {
+  color: #db2777;
+}
+
+.illustrator-rij-props__maat,
+.illustrator-rij-props__kleur {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--xw) * 4);
+  min-width: 0;
+}
+
+.illustrator-rij-props__maat input[type="range"],
+.illustrator-rij-props__kleur input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  accent-color: #334155;
+}
+
+.illustrator-rij-props__getal {
+  flex: 0 0 calc(var(--xw) * 46);
+  width: calc(var(--xw) * 46);
+  padding: calc(var(--xw) * 1) calc(var(--xw) * 3);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr) * 0.3);
+  font-size: calc(var(--fh) * 0.72);
+  box-sizing: border-box;
+  text-align: right;
+}
+
+.illustrator-rij-props__kleur input[type="color"] {
+  flex: 0 0 auto;
+  width: calc(var(--xw) * 30);
+  height: calc(var(--xw) * 22);
+  padding: calc(var(--xw) * 1);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr) * 0.3);
+  background: #fff;
+  cursor: pointer;
+}
+
+.illustrator-rij-props__keuzes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 2);
+}
+
+.illustrator-rij-props__keuzes button {
+  flex: 1 1 auto;
+  padding: calc(var(--xw) * 2) calc(var(--xw) * 4);
+  border: 1px solid var(--lijn);
+  border-radius: calc(var(--hr) * 0.3);
+  background: #fff;
+  font-size: calc(var(--fh) * 0.7);
+  cursor: pointer;
+}
+
+.illustrator-rij-props__keuzes button[aria-pressed="true"] {
+  border-color: #334155;
+  background: #334155;
+  color: #fff;
+}
+
+/* ---- preview ---- */
+.illustrator-rij-preview {
+  flex: 1 1 auto;
+  min-height: calc(var(--xw) * 160);
+  border: 1px dashed var(--lijn);
+  background: #fff;
+  overflow: hidden;
+}
+
+.illustrator-rij-preview__host {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}

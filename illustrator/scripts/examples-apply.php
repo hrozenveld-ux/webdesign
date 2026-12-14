@@ -10,6 +10,7 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/dev-veilig.php';
+require_once __DIR__ . '/illustrator-bron-scan.php';
 
 header('Content-Type: application/json; charset=utf-8');
 // PHP-crash → leesbare JSON-fout i.p.v. kale "Serverfout (500)".
@@ -492,6 +493,53 @@ function inject_na_marker(string $index, string $blok): string
     $inspring = preg_match('/^[ \t]*$/', $inspring) ? $inspring : '';
     $na = $pos + strlen(INJECT_HIER);
     return substr($index, 0, $na) . "\n" . $inspring . trim($blok) . substr($index, $na);
+}
+
+/**
+ * Zet $blok als laatste kind in de podiumrij met id $rijId (bron-scanner, geen markers nodig).
+ * Heeft de rij geen eigen `position` in haar style, dan krijgt ze position:relative, zodat
+ * een vrij geplaatst (absolute) snippet ten opzichte van de rij staat.
+ * @return array{html: string, error: string, relatief: bool}
+ */
+function inject_in_rij(string $index, string $rijId, string $blok): array
+{
+    $els = ill_scan_elementen($index);
+    $rij = ill_scan_rij($index, $els, $rijId);
+    if ($rij === null) {
+        return ['html' => $index, 'error' => "Rij $rijId niet gevonden in de index.", 'relatief' => false];
+    }
+    $el = $els[$rij['root']];
+    if ($el['sluit'] < 0) {
+        return ['html' => $index, 'error' => "Rij $rijId heeft geen eindtag </{$el['tag']}>.", 'relatief' => false];
+    }
+    $sluitStart = strripos(substr($index, 0, $el['sluit']), '</' . $el['tag']);
+    if ($sluitStart === false || $sluitStart < $el['end']) {
+        return ['html' => $index, 'error' => "Eindtag van rij $rijId niet gevonden.", 'relatief' => false];
+    }
+    // Inspringing: die van de eindtag + één niveau.
+    $regelStart = strrpos(substr($index, 0, $sluitStart), "\n");
+    $voor = substr($index, $regelStart === false ? 0 : $regelStart + 1, $sluitStart - ($regelStart === false ? 0 : $regelStart + 1));
+    $eigenRegel = $regelStart !== false && preg_match('/^[ \t]*$/', $voor) === 1;
+    $kindInspring = ($eigenRegel ? $voor : '') . '  ';
+    $regels = preg_split('/\R/', trim($blok)) ?: [];
+    $blokIn = implode("\n", array_map(static fn (string $r): string => $r === '' ? '' : $kindInspring . $r, $regels));
+    if ($eigenRegel) {
+        // Eindtag staat op een eigen regel: blok erboven op eigen regels.
+        $html = substr($index, 0, $regelStart + 1) . $blokIn . "\n" . substr($index, $regelStart + 1);
+    } else {
+        $html = substr($index, 0, $sluitStart) . "\n" . $blokIn . "\n" . substr($index, $sluitStart);
+    }
+
+    // Openingstag ligt vóór het invoegpunt: offsets kloppen nog.
+    $open = substr($html, $el['start'], $el['end'] - $el['start']);
+    $style = trim((string) ill_attr_lees($open, 'style'));
+    $relatief = false;
+    if (!preg_match('/(?:^|;)\s*position\s*:/i', $style)) {
+        $style = ($style === '' ? '' : rtrim($style, '; ') . '; ') . 'position: relative';
+        $html = substr_replace($html, ill_tag_zet_attr($open, 'style', $style), $el['start'], $el['end'] - $el['start']);
+        $relatief = true;
+    }
+    return ['html' => $html, 'error' => '', 'relatief' => $relatief];
 }
 
 /** @return array<string,string> opgeschoonde declaraties uit de preview-style (zonder schaal-tokens). */
@@ -2717,6 +2765,13 @@ if (trim($html) === '') {
 }
 
 // injectMode 'replace' ("Vervang blok") vervallen: er is één invoegpunt, altijd toevoegen.
+// inRij (bv. "PR2"): snippet als laatste kind ín die rij (vrij geplaatst), geen invoegpunt nodig.
+$inRij = trim((string) ($data['inRij'] ?? ''));
+if ($inRij !== '' && !preg_match('/^[A-Za-z][\w-]{0,63}$/', $inRij)) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'error' => 'Ongeldige rij-id.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 $paths = $data['paths'] ?? [];
 if (!is_array($paths)) {
@@ -2786,7 +2841,7 @@ if (!str_contains($index, INJECT_HIER) && str_contains($index, $startInj) && str
     $index = migreer_inject_markers($index);
 }
 $aantalHier = substr_count($index, INJECT_HIER);
-if ($aantalHier !== 1) {
+if ($inRij === '' && $aantalHier !== 1) {
     http_response_code(400);
     echo json_encode([
         'ok' => false,
@@ -2830,12 +2885,24 @@ if (str_contains($incoming, 'id="cam-sjabloon"')) {
     if (str_contains($incoming, 'menubalk--1')) {
         $incoming = apply_slots_to_menubalk($incoming, $slots);
     }
-    if (str_contains($index, 'id="cam-sjabloon"')) {
+    if ($inRij === '' && str_contains($index, 'id="cam-sjabloon"')) {
         // CAM: elke podiumrij is een .sectie; nummering over de hele pagina.
         $incoming = wrap_loose_rows_as_secties($incoming, max_sectie_n($index) + 1);
     }
 }
-$index = inject_na_marker($index, $incoming);
+$rijRelatief = false;
+if ($inRij !== '') {
+    $inj = inject_in_rij($index, $inRij, $incoming);
+    if ($inj['error'] !== '') {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => $inj['error']], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $index = $inj['html'];
+    $rijRelatief = $inj['relatief'];
+} else {
+    $index = inject_na_marker($index, $incoming);
+}
 
 if (str_contains($index, 'id="cam-sjabloon"')) {
     $camInner = extract_inject_inner($index);
@@ -3021,5 +3088,7 @@ echo json_encode([
     'copied' => $copied,
     'missed' => $missed,
     'inits' => $inits,
+    'inRij' => $inRij !== '' ? $inRij : null,
+    'rijRelatief' => $rijRelatief,
     'open' => "../websites/$siteId/$indexFile",
 ]);
