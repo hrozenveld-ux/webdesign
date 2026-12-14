@@ -20,9 +20,9 @@ zelfstandige webroot: wat je online zet, moet hierin compleet zitten.
 Nieuw project
 -------------
   cd methodiek/websites
-  cp -a ../backbone <naam>
+  cp -a ../backbone <naam> && rm -r <naam>/modules
   # Bestaande site herstarten (voorbeeld Campo Rosas):
-  #   mv camporosas camporosas_oud && cp -a ../backbone camporosas
+  #   mv camporosas camporosas_oud && cp -a ../backbone camporosas && rm -r camporosas/modules
 
 Bewerk alleen websites/<naam>/ (niet backbone/).
 
@@ -52,7 +52,7 @@ Backbone bevat al cam.js, cat-config, hero.js en podium-rows.json.
   - <div class="geen-leeg" data-podium-hero> …  ← vaste hero; examples laat dit met rust
 
 Workflow nieuwe site:
-  1. cd methodiek/websites && cp -a ../backbone mijnsite
+  1. cd methodiek/websites && cp -a ../backbone mijnsite && rm -r mijnsite/modules
      (niet over een bestaande site heen kopiëren)
   2. Hero-beelden: data-podium-hero-beelden of examples → multimedia
   3. examples.html → website mijnsite → **logobalk + menubalk gelaagd**

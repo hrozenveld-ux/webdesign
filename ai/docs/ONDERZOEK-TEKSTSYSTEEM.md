@@ -231,7 +231,7 @@ Drie tools schrijven met **verschillende sleutels** (id of data-role) en **versc
 
 ## 11. Stap 2 modules + data-map (11-12, getest op kopie)
 
-- **modules/<naam>/module.json** (galerij, webshop): `code` (Bijwerken vervangt, met backup), `inhoud` (alleen als het ontbreekt: beelden, artikelen), `data` (naar de data-map, nooit overschreven), `publiek` (publieke kopie van data, bv. galerij/data/items.json als fallback zonder PHP), `i18n` (alleen `.nl.` + `.template.`, alleen als het ontbreekt), `dev` (niet publiceren — voor stap 3), `vereist` (gedeelde scripts uit illustrator/scripts), `menu`.
+- **backbone/modules/<naam>/module.json** (sinds 14-12; was modules/) (galerij, webshop): `code` (Bijwerken vervangt, met backup), `inhoud` (alleen als het ontbreekt: beelden, artikelen), `data` (naar de data-map, nooit overschreven), `publiek` (publieke kopie van data, bv. galerij/data/items.json als fallback zonder PHP), `i18n` (alleen `.nl.` + `.template.`, alleen als het ontbreekt), `dev` (niet publiceren — voor stap 3), `vereist` (gedeelde scripts uit illustrator/scripts), `menu`.
 - **scripts/data-pad.php** (`site_data_dir`): SITE_DATA_DIR → `<webroot>/../data` (server) → `WebDesign/data/<site>` (ontwikkeling). Weigert een map binnen de webroot, slaat mappen met index.* over, valt nooit stil terug. In het sync-manifest (startset + site-runtime).
 - **Webshop**: sqlite, `bestellingen/` (persoonsgegevens) en `config.php` (Mollie-sleutel) in `<data-map>/webshop/`; `sqlite` in config is alleen nog een bestandsnaam.
 - **Galerij**: bron `<data-map>/galerij/items.json`; POST via dev_guard (CSRF), atomair schrijven; publieke kopie alleen bij lokaal opslaan → op de server schrijft niets in de webroot.
@@ -244,7 +244,7 @@ Drie tools schrijven met **verschillende sleutels** (id of data-role) en **versc
 ## 12. Stap 3 beveiliging + PDO (11-12, getest met echte Apache 2.4, nginx 1.24 en php -S)
 
 - **Webshop-catalogus**: PDO-sqlite, alleen-lezen (`SQLITE_OPEN_READONLY` + `PRAGMA query_only`); het sqlite3-programma is alleen nog terugval. Module webshop → v1.1.0 (testte meteen de update-flow).
-- **tools/dev-router.php**: `cd WebDesign && php -S localhost:8080 tools/dev-router.php`. Weigert dotfiles/-mappen (.historie), `data/`, `modules/*/data/`, *.sqlite/.db/.bak/.tmp/.log/.zip, `php/config.php`; ook URL-gecodeerde varianten (%2E, %2F). Startcommando in illustrator en LEESMIJ bijgewerkt.
+- **tools/dev-router.php**: `cd WebDesign && php -S localhost:8080 tools/dev-router.php`. Weigert dotfiles/-mappen (.historie), `data/`, `backbone/modules/*/data/`, *.sqlite/.db/.bak/.tmp/.log/.zip, `php/config.php`; ook URL-gecodeerde varianten (%2E, %2F). Startcommando in illustrator en LEESMIJ bijgewerkt.
 - **backbone/.htaccess** → websites/*/.htaccess (sync-manifest groep "site-beveiliging"): geen mapindex; headers nosniff, Referrer-Policy, X-Frame-Options SAMEORIGIN, Permissions-Policy; weigert dotfiles (behalve .well-known), databases/backups/zip/md, LEESMIJ/clone/notities, i18n/*.html, scripts/*.php, galerij/beheer.*, php/config*.php en catalogus.php. Publiek blijft: index.php, i18n/*.json, galerij.php/webshop.php, assets, robots.txt.
 - **tools/nginx-site.conf.voorbeeld**: dezelfde regels voor nginx.
 - Gevonden: websites/camporosas/Archief.zip stond in de webroot (nu geweigerd; beter verwijderen of buiten de webroot).

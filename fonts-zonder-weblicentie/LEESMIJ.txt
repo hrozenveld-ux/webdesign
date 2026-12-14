@@ -9,7 +9,7 @@ zet het bestand in websites/<site>/multimedia/fonts/ en noteer het in LICENTIE.t
 
 Waarom hier: "personal use only" / "demo" / "all rights reserved" zonder licentiebewijs, of
 Microsoft-fonts (Calibri, Georgia) die je niet zelf op een webserver mag zetten.
-Herkomst: websites/camporosas/multimedia/fonts, backbone/multimedia/fonts, modules/webshop/webshop/partners.
+Herkomst: websites/camporosas/multimedia/fonts, backbone/multimedia/fonts, backbone/modules/webshop/webshop/partners.
 
 14-12-2026 uit backbone/multimedia/fonts hierheen verplaatst:
   Orpheus Bold.otf + Orpheus.txt  (Vasiliy Shishkin; "free for personal and commercial use" maar geen weblicentie of

@@ -16,7 +16,7 @@ $pad = '/' . ltrim(str_replace('\\', '/', $pad), '/');
 $geweigerd = [
     '#/\.(?!well-known/)#',                         // dotfiles en -mappen (.historie, .htaccess, .git, …)
     '#^/data(/|$)#',                                // data-mappen van sites
-    '#^/modules/[^/]+/data(/|$)#',                  // startdata van modules
+    '#^/(?:backbone/)?modules/[^/]+/data(/|$)#',    // startdata van modules (backbone/modules/)
     '#\.(sqlite3?|db|bak|tmp|log|zip)$#i',          // databases, backups, archieven
     '#/php/config\.php$#',                          // sleutels (horen in de data-map)
 ];

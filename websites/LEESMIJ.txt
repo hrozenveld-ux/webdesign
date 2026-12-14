@@ -14,8 +14,8 @@ zelfstandige webroot: wat je online zet, moet hierin compleet zitten.
 Nieuw project
 -------------
   cd methodiek/websites
-  cp -a ../backbone <naam>
-  # Herstart voorbeeld: mv camporosas camporosas_oud && cp -a ../backbone camporosas
+  cp -a ../backbone <naam> && rm -r <naam>/modules
+  # Herstart voorbeeld: mv camporosas camporosas_oud && cp -a ../backbone camporosas && rm -r camporosas/modules
 
 Bewerk alleen websites/<naam>/ (niet backbone/).
 

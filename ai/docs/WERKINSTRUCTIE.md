@@ -171,9 +171,9 @@ Als je een afwijking van `methodiek/` voorstelt: noem het, zeg wat de bezoeker o
 
 ```bash
 cd methodiek/websites
-cp -a ../backbone <naam>          # nooit over een bestaande map heen
+cp -a ../backbone <naam> && rm -r <naam>/modules          # nooit over een bestaande map heen
 # Voorbeeld herstart Campo Rosas:
-#   mv camporosas camporosas_oud && cp -a ../backbone camporosas
+#   mv camporosas camporosas_oud && cp -a ../backbone camporosas && rm -r camporosas/modules
 ```
 
 Je krijgt **`index.php`** (geen `index.html`). Backbone neemt mee: CAM/CAT + hero, **`i18n/`** (HTML-sheets + JSON), `scripts/i18n-apply.js`, plus optioneel **`galerij/`** en **`webshop/`**. Die modules zijn niet verplicht: na de kopie mag je `galerij/` en/of `webshop/` (en bijbehorende pagina’s/menulinks) **weglaten** als de site ze niet nodig heeft.
@@ -801,7 +801,7 @@ Geen PDO-SQLite vereist: `sqlite3 -json` CLI. Config: `config.voorbeeld.php` →
 ## 13. Stappenplan nieuwe site
 
 1. Doel van *deze* site in één zin: wat de bezoeker moet kunnen. Niet starten met “de demo nadoen”.
-2. **Kopieer backbone:** `cd methodiek/websites && cp -a ../backbone <naam>` (nooit over een bestaande map). Bestaande site herstarten (voorbeeld Campo Rosas): `mv camporosas camporosas_oud && cp -a ../backbone camporosas`. Test met `php -S` in die map — URL `/` → **`index.php`**. Podium + `standaard.css` + `kern` + `spiegel.js` + `pwa.js`; `initSpiegel()` / `initPwa()` / `initI18n()` op home. Pas `manifest.webmanifest` + iconen aan. Geen tweede schaal.
+2. **Kopieer backbone:** `cd methodiek/websites && cp -a ../backbone <naam> && rm -r <naam>/modules` (nooit over een bestaande map). Bestaande site herstarten (voorbeeld Campo Rosas): `mv camporosas camporosas_oud && cp -a ../backbone camporosas && rm -r camporosas/modules`. Test met `php -S` in die map — URL `/` → **`index.php`**. Podium + `standaard.css` + `kern` + `spiegel.js` + `pwa.js`; `initSpiegel()` / `initPwa()` / `initI18n()` op home. Pas `manifest.webmanifest` + iconen aan. Geen tweede schaal.
 3. **Optioneel weglaten:** geen winkel/galerij nodig? Verwijder `webshop/` en/of `galerij/` (en bijbehorende HTML/menulinks) uit `websites/<naam>/`. Site blijft werken.
 4. **i18n:** map `websites/<naam>/i18n/` komt mee uit backbone. Sheets: `home|galerij|webshop.<taal>.html`. Tekst-Id: **`MN-`** / **`PR#-`** / **`FT-`**. INFO = home-menupaneel (geen aparte sheet). `PR#-` doornummeren site-breed (landing + INFO). Runtime: `<module>.<taal>.json` + `text.<taal>.json` op `div.tekst-div` (`id` / `data-tekst-for`). Zie `backbone/LEESMIJ.txt`.
 5. **Fonts:** controleer `multimedia/fonts/` (uit backbone). Illustrator-catalogus leest die map; leeg → `methodiek/fonts/`.

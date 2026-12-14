@@ -16,7 +16,7 @@ Legenda:
 |---|---|---|
 | Carlito Regular/Bold (vervangt Calibri, zelfde maten) | OFL 1.1 | backbone, camporosas (nieuw) |
 | Andika Regular (vervangt Wence) | OFL 1.1 | backbone, camporosas (nieuw) |
-| Cinzel Decorative Bold, Josefin Sans (partners webshop) | OFL 1.1 | modules/webshop (nieuw) |
+| Cinzel Decorative Bold, Josefin Sans (partners webshop) | OFL 1.1 | backbone/modules/webshop |
 | Cinzel | OFL 1.1 | backbone |
 | Cormorant Upright | OFL 1.1 | backbone |
 | Expletus Sans (+ italic, variabel) | OFL 1.1 | backbone, camporosas |

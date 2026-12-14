@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /* ============================================================
  * module:    illustrator-modules
- * doel:      optionele modules (WebDesign/modules/<naam>/module.json) in een
+ * doel:      optionele modules (WebDesign/backbone/modules/<naam>/module.json) in een
  *            site adopteren, bijwerken of verwijderen.
  * API:       GET  ?doen=lijst[&site=<id>]          → modules + status voor die site
  *            POST {doen, site, module, forceer?}   doen = toevoegen | bijwerken | verwijderen
@@ -26,7 +26,7 @@ require_once __DIR__ . '/scripts/data-pad.php';
 dev_guard();
 
 $WD = realpath(__DIR__ . '/..') ?: dirname(__DIR__);
-$MODULES_ROOT = $WD . '/modules';
+$MODULES_ROOT = $WD . '/backbone/modules';
 $WEBSITES_ROOT = $WD . '/websites';
 $BRON_SCRIPTS = __DIR__ . '/scripts';
 

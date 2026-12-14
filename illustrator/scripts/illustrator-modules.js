@@ -2,7 +2,7 @@
  * module:    illustrator-modules
  * doel:      groep "Modules" in #sjabloon (Galerij, Webshop, …) + paneel rechts
  *            met status per website en Toevoegen / Bijwerken / Verwijderen.
- *            Bron: WebDesign/modules/<naam>/module.json via illustrator-modules.php.
+ *            Bron: WebDesign/backbone/modules/<naam>/module.json via illustrator-modules.php.
  * exports:   initModules, isModuleKeuze, moduleToevoegen, MODULE_PREFIX
  * luistert:  illustrator:picker (siteId + sjabloonId)
  * ============================================================ */

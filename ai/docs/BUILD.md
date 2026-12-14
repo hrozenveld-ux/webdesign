@@ -37,8 +37,8 @@ Tools (lokaal, gratis): [esbuild](https://esbuild.github.io) · [javascript-obfu
 Nieuwe site:
 
 ```bash
-cd methodiek/websites && cp -a ../backbone <naam>
-# herstart voorbeeld: mv camporosas camporosas_oud && cp -a ../backbone camporosas
+cd methodiek/websites && cp -a ../backbone <naam> && rm -r <naam>/modules
+# herstart voorbeeld: mv camporosas camporosas_oud && cp -a ../backbone camporosas && rm -r camporosas/modules
 ```
 
 Start **`index.php`**. Optioneel: `galerij/` / `webshop/` uit de kopie verwijderen als niet nodig. Bouw in `websites/`, daarna kant-en-klare site naar `dist/input/`. Zie `backbone/LEESMIJ.txt` en `websites/LEESMIJ.txt`.
