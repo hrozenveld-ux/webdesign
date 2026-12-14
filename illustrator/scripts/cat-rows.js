@@ -248,6 +248,10 @@ export async function loadPodiumRowsForSite(siteId, pageHref = globalThis.locati
   }
   const siteUrl = new URL(`../websites/${id}/podium-rows.json`, pageHref);
   const rows = await loadPodiumRows(siteUrl);
-  if (rows.length) return rows;
-  return loadPodiumRows();
+  if (!rows.length) return loadPodiumRows();
+  /* Foto-paden in de site-podium-rows zijn site-relatief: absoluut maken. */
+  for (const row of rows) {
+    if (row.foto && !/^[a-z]+:|^\//i.test(row.foto)) row.foto = new URL(row.foto, siteUrl).href;
+  }
+  return rows;
 }

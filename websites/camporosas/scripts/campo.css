@@ -81,8 +81,13 @@
   --campo-roze: #c80263;       /* fuchsia op licht */
   --campo-paneel: #120c10;     /* kleur van de hero-glaspanelen, dekkend */
   --campo-fuchsia: #fa027c;    /* fuchsia op donker */
-  --campo-glas: rgb(18 12 16 / 0.92);
-  --campo-glas-hero: rgb(18 12 16 / 0.58);  /* doorschijnend glas: hero-glasblokken (4c) én knoppen (2e) */
+  /* Glas: panelen en knoppen. Per rij instelbaar in de illustrator (links: "Glas"), die zet
+     --glas-dekking (0–1) en --glas-blur-mil (× --xw) in de style van de rij. Zonder eigen
+     waarde gelden de standaarden hieronder. */
+  --campo-glas-rgb: 18 12 16;
+  --campo-glas-hero-dekking: 0.58;   /* hero-glasblokken (4c) en knoppen (2e) */
+  --campo-glas-rij-dekking: 0.92;    /* glaspanelen in fotorijen (2d) */
+  --campo-glas-blur-mil: 3;
   --campo-sluier: rgb(18 12 16 / 0.55);
   --campo-lijn: calc(var(--fh) * 0.06);
   --campo-hoek: calc(var(--fh) * 0.5);
@@ -255,9 +260,9 @@ body,
 .rij__paneel {
   box-sizing: border-box;
   padding: calc(var(--fh) * 1.4) calc(var(--fh) * 1.6);
-  background: var(--campo-glas);
-  backdrop-filter: blur(calc(var(--xw) * 3)) saturate(1.1);
-  -webkit-backdrop-filter: blur(calc(var(--xw) * 3)) saturate(1.1);
+  background: rgb(var(--campo-glas-rgb) / var(--glas-dekking, var(--campo-glas-rij-dekking)));
+  backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
+  -webkit-backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
   border: var(--campo-lijn) solid rgb(255 255 255 / 0.16);
   box-shadow: inset 0 var(--campo-lijn) 0 rgb(255 255 255 / 0.14);
   border-radius: var(--campo-hoek);
@@ -282,9 +287,9 @@ body,
   justify-content: center;
   min-height: var(--knop-h);
   padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
-  background: var(--campo-glas-hero);
-  backdrop-filter: blur(calc(var(--xw) * 3)) saturate(1.1);
-  -webkit-backdrop-filter: blur(calc(var(--xw) * 3)) saturate(1.1);
+  background: rgb(var(--campo-glas-rgb) / var(--glas-dekking, var(--campo-glas-hero-dekking)));
+  backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
+  -webkit-backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
   border: var(--campo-lijn) solid rgb(255 255 255 / 0.16);
   box-shadow: inset 0 var(--campo-lijn) 0 rgb(255 255 255 / 0.14);
   border-radius: var(--campo-hoek);
@@ -577,7 +582,7 @@ body,
 
 /* ---------- 4c. paneel en glasblokken ----------
    → .hero-paneel = de houder; .hero-paneel__glas = elk donker glasblok met tekst
-     (lettertype, grootte, kleur, doorzichtigheid). Welk blok zichtbaar is, hangt af van het beeld. */
+     (lettertype, grootte, kleur). Doorzichtigheid/vervaging: illustrator "Glas" op rij PR1, of 1b. Welk blok zichtbaar is, hangt af van het beeld. */
 
 .podium-hero.podium-hero > .hero-paneel {
   position: absolute;
@@ -624,9 +629,9 @@ body,
   font-size: clamp(0.95rem, 1.7vw, 1.2rem);
   line-height: 1.4;
   color: var(--campo-licht);
-  background: var(--campo-glas-hero);
-  backdrop-filter: blur(3px) saturate(1.1);
-  -webkit-backdrop-filter: blur(3px) saturate(1.1);
+  background: rgb(var(--campo-glas-rgb) / var(--glas-dekking, var(--campo-glas-hero-dekking)));
+  backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
+  -webkit-backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
   border: 1px solid rgb(255 255 255 / 0.16);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
   border-radius: 0.5rem;

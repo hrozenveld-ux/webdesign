@@ -71,6 +71,45 @@
   flex: 0 1 auto;
 }
 
+/* Glas per rij (illustrator-rij-glas.js): onder de websitekeuze, alleen bij een gekozen rij. */
+.illustrator-rij-glas {
+  display: grid;
+  gap: calc(var(--xw) * 4);
+}
+
+.illustrator-rij-glas[hidden] {
+  display: none;
+}
+
+.illustrator-rij-glas__eigen {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--xw) * 4);
+  font-size: calc(var(--fh) * 0.8);
+}
+
+.illustrator-rij-glas input[type="range"]:disabled {
+  opacity: 0.45;
+}
+
+.illustrator-rij-glas__contrast,
+.illustrator-rij-glas__status {
+  margin: 0;
+  font-size: calc(var(--fh) * 0.75);
+  color: var(--tekst-zacht, #64748b);
+}
+
+.illustrator-rij-glas__contrast--fout,
+.illustrator-rij-glas__status--fout {
+  color: #b91c1c;
+}
+
+.illustrator-rij-glas__acties {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--xw) * 6);
+}
+
 /* Notitie-veld: vult de rest van de linkerkolom tot onderaan het scherm. */
 .illustrator-notities {
   display: flex;

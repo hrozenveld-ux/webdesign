@@ -34,6 +34,7 @@ const FEATURES = [
   { naam: "tekst", module: "./illustrator-tekst.js", init: "initIllustratorTekst" },
   { naam: "font", module: "./illustrator-font-roles.js", init: "initFontRolePanel" },
   { naam: "notities", module: "./illustrator-notities.js", init: "initNotities" },
+  { naam: "rij-glas", module: "./illustrator-rij-glas.js", init: "initRijGlas" },
 ];
 
 function initWerkplaatsBanner() {

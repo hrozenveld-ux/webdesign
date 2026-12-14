@@ -942,6 +942,52 @@ function tekst_opslaan_in_index(string $index, string $id, string $tekst): array
 }
 
 /**
+ * Glas van één podiumrij (paneel- en knopdoorzichtigheid) in de style van de rij zetten:
+ * --glas-dekking (0–1) en --glas-blur-mil (× --xw). null = declaratie weghalen (sitestandaard).
+ * Gerichte vervanging in de broncode: alleen het style-attribuut van de openingstag verandert.
+ * @return array{html: string, style: string, error: string}
+ */
+function rij_glas_in_index(string $index, string $id, ?float $dekking, ?float $blurMil): array
+{
+    $qid = preg_quote($id, '/');
+    $re = '/<[a-zA-Z][\w-]*\b[^>]*\sid="' . $qid . '"[^>]*>/';
+    if (!preg_match_all($re, $index, $tags, PREG_OFFSET_CAPTURE) || count($tags[0]) !== 1) {
+        return ['html' => $index, 'style' => '', 'error' => count($tags[0] ?? []) > 1
+            ? 'Id #' . $id . ' komt meer dan eens voor in index.php.'
+            : 'Rij #' . $id . ' staat niet in index.php.'];
+    }
+    $open = $tags[0][0][0];
+    $start = (int) $tags[0][0][1];
+    $style = '';
+    if (preg_match('/\sstyle="([^"]*)"/', $open, $m)) {
+        $style = $m[1];
+    }
+    $decls = array_values(array_filter(
+        array_map('trim', explode(';', $style)),
+        static fn (string $d): bool => $d !== '' && !preg_match('/^--glas-(dekking|blur-mil)\s*:/i', $d)
+    ));
+    $fmt = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, '.', ''), '0'), '.');
+    if ($dekking !== null) {
+        $decls[] = '--glas-dekking: ' . $fmt($dekking);
+    }
+    if ($blurMil !== null) {
+        $decls[] = '--glas-blur-mil: ' . $fmt($blurMil);
+    }
+    $nieuweStyle = implode('; ', $decls);
+    if (preg_match('/\sstyle="[^"]*"/', $open)) {
+        $openNieuw = $nieuweStyle === ''
+            ? (string) preg_replace('/\sstyle="[^"]*"/', '', $open, 1)
+            : (string) preg_replace_callback('/\sstyle="[^"]*"/', static fn () => ' style="' . $nieuweStyle . '"', $open, 1);
+    } elseif ($nieuweStyle !== '') {
+        $openNieuw = (string) preg_replace('/\s*(\/?)>$/', ' style="' . $nieuweStyle . '"$1>', $open, 1);
+    } else {
+        $openNieuw = $open;
+    }
+    $html = substr($index, 0, $start) . $openNieuw . substr($index, $start + strlen($open));
+    return ['html' => $html, 'style' => $nieuweStyle, 'error' => ''];
+}
+
+/**
  * Brontekst (nl) van een tekst-id bijwerken in i18n/*.nl.json waar die id al in staat
  * (module-bestanden én text.nl.json). Andere talen worden nooit aangeraakt.
  * @return list<string> bijgewerkte bestanden (relatief aan de site)
@@ -2394,6 +2440,56 @@ if ($applyMode === 'tekst-opslaan') {
         'gezet' => $res['gezet'],
         'i18n' => tekst_opslaan_in_i18n_nl($siteRoot, $id, $tekst, $historie),
     ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($applyMode === 'rij-glas') {
+    // Glas per podiumrij: --glas-dekking / --glas-blur-mil in de style van de rij (index.php).
+    $id = trim((string) ($data['id'] ?? ''));
+    if ($id === '' || !preg_match('/^[A-Za-z][\w-]*$/', $id)) {
+        http_response_code(400);
+        echo json_encode(['ok' => false, 'error' => 'Geen geldig rij-id.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $getal = static function ($v, float $min, float $max): ?float {
+        if ($v === null || $v === '') {
+            return null;
+        }
+        if (!is_numeric($v)) {
+            return NAN;
+        }
+        $f = (float) $v;
+        return ($f < $min || $f > $max) ? NAN : $f;
+    };
+    $dekking = $getal($data['dekking'] ?? null, 0.0, 1.0);
+    $blurMil = $getal($data['blurMil'] ?? null, 0.0, 40.0);
+    if (($dekking !== null && is_nan($dekking)) || ($blurMil !== null && is_nan($blurMil))) {
+        http_response_code(400);
+        echo json_encode(['ok' => false, 'error' => 'Dekking moet tussen 0 en 1 liggen, vervaging tussen 0 en 40.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $indexPath = site_index_path($siteRoot);
+    $index = $indexPath !== null ? file_get_contents($indexPath) : false;
+    if ($index === false) {
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'error' => 'index.php ontbreekt of is onleesbaar'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $res = rij_glas_in_index($index, $id, $dekking, $blurMil);
+    if ($res['error'] !== '') {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => $res['error']], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    if ($res['html'] !== $index) {
+        $historie = historie_map($websitesRoot, $siteRoot);
+        if (!dev_schrijf($indexPath, $res['html'], $historie)) {
+            http_response_code(500);
+            echo json_encode(['ok' => false, 'error' => 'index schrijven mislukt'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+    }
+    echo json_encode(['ok' => true, 'id' => $id, 'style' => $res['style']], JSON_UNESCAPED_UNICODE);
     exit;
 }
 

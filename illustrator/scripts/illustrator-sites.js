@@ -121,6 +121,7 @@ export function parseOnderdelenUitHtml(html) {
       }
       const isRow = el.matches(
         [
+          "section.rij",
           ".geen-leeg",
           ".geen-gecentreerd",
           ".gridshell",
@@ -140,7 +141,7 @@ export function parseOnderdelenUitHtml(html) {
   const rows = sorted.map((item, i) => {
     const n = i + 1;
     const id = item.el.id || `s${n}`;
-    return { id, label: `Rij ${n}` };
+    return { id, label: item.el.id ? `Rij ${n} (${id})` : `Rij ${n}` };
   });
 
   const hasFooter = Boolean(

@@ -4,7 +4,8 @@
  * exports:   initFontRolePicks, paintFontRolePreviewBg, getFontRoleCatPreset, getFontRoleBgChoice
  * ============================================================ */
 
-import { loadPodiumRows, ROW_BG } from "./cat-rows.js";
+import { loadPodiumRows, loadPodiumRowsForSite, ROW_BG } from "./cat-rows.js";
+import { getPickerState } from "./illustrator-picker.js";
 import { illustratorUrl } from "./illustrator-url.js";
 import { FONTART_PRESET_OPTIONS, isFontRoleCatPreset } from "./illustrator-font-role-preset-catalog.js";
 
@@ -178,10 +179,27 @@ export function initFontRolePicks(mount, hooks = {}) {
   async function bootstrap() {
     vulPresetSelect();
     vulAchtergrondSelect();
-    await loadPodiumRows();
+    await laadRijenVoorSite(getPickerState().siteId);
     klaar = true;
     vulAchtergrondSelect();
   }
+
+  /* Rij-achtergronden van de gekozen website (websites/<id>/podium-rows.json);
+     zonder website de demo-rijen van de illustrator. */
+  let rijenSite = "";
+  /** @param {string} siteId */
+  async function laadRijenVoorSite(siteId) {
+    rijenSite = siteId || "";
+    if (rijenSite) await loadPodiumRowsForSite(rijenSite);
+    else await loadPodiumRows();
+  }
+  window.addEventListener("illustrator:picker", (ev) => {
+    const siteId = /** @type {CustomEvent} */ (ev).detail?.siteId ?? "";
+    if (siteId === rijenSite) return;
+    void laadRijenVoorSite(siteId).then(() => {
+      if (siteId === rijenSite) vulAchtergrondSelect();
+    });
+  });
 
   if (mount) {
     mount.replaceChildren();

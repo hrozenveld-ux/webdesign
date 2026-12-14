@@ -2,7 +2,7 @@
  * module:    illustrator-apply
  * doel:      dunne client → illustrator-apply.php (alleen Toevoegen/write)
  *            géén sites-discovery (dat is illustrator-sites.js)
- * exports:   toevoegenAanSite, htmlIsDeployable, patchFontRoleOnSite,
+ * exports:   toevoegenAanSite, htmlIsDeployable, patchFontRoleOnSite, saveRijGlasOnSite,
  *            probeWerkplaatsServer, runIllustratorApply, formatApplyError
  * ============================================================ */
 
@@ -298,6 +298,21 @@ export async function saveTekstOnSite(opts) {
     applyMode: "tekst-opslaan",
     id: String(opts.id ?? ""),
     tekst: String(opts.tekst ?? ""),
+  });
+}
+
+/**
+ * Glas van één podiumrij opslaan: --glas-dekking / --glas-blur-mil in de style van de rij.
+ * null = sitestandaard (declaratie weghalen).
+ * @param {{ site: string, id: string, dekking: number|null, blurMil: number|null }} opts
+ */
+export async function saveRijGlasOnSite(opts) {
+  return postApplyJson({
+    site: opts.site,
+    applyMode: "rij-glas",
+    id: String(opts.id ?? ""),
+    dekking: opts.dekking,
+    blurMil: opts.blurMil,
   });
 }
 
