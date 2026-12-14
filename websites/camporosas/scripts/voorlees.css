@@ -67,6 +67,13 @@
   border-radius: calc(var(--fh) * 0.2);
 }
 
+/* Voorlezen aan: knoppen vasthouden (aanraakscherm) = voorlezen, dus geen browsermenu of tekstselectie. */
+.voorlees-aan :is([data-knop], button, [role="button"]) {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .voorlees-knop {
     transition: none;

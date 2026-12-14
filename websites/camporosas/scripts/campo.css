@@ -250,68 +250,13 @@ body,
 /* Tekstkleur op panelen komt uit de data-role (dataroles.css), niet per rij.
    Contrast regel je met het paneel (achtergrond/glas), niet met de tekstkleur. */
 
-/* ---------- 2e. knop: doorschijnend glas zoals de hero-panelen, fuchsia tekst (tekststijl via data-role "knop") ----------
-   → Vorm, vlak en rand van álle knoppen (class="campo-knop"), daarna de toestanden:
-     hover (omgekeerde kleuren), focus (rand voor toetsenbord), disabled (tijdens versturen).
-   → Op lichte rijen (PR2, PR4, PR7) blijft de knop dekkend: doorschijnend glas over licht
-     geeft fuchsia op grijs = 1,4:1 (WCAG-eis 4,5:1). Op donker/foto: 4,6–4,9:1. */
-
-.campo-knop {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--knop-h);
-  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
-  background: rgb(var(--campo-glas-rgb) / var(--glas-dekking, var(--campo-glas-hero-dekking)));
-  backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
-  -webkit-backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--campo-glas-blur-mil)))) saturate(1.1);
-  border: var(--campo-lijn) solid rgb(255 255 255 / 0.16);
-  box-shadow: inset 0 var(--campo-lijn) 0 rgb(255 255 255 / 0.14);
-  border-radius: var(--campo-hoek);
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-/* Lichte rijen: dekkend paneel houden (contrast, zie kopje). */
-.rij--licht .campo-knop,
-.pr2 .campo-knop {
-  background: var(--campo-paneel);
-}
-
-.campo-knop:hover,
-.rij--licht .campo-knop:hover,
-.pr2 .campo-knop:hover {
-  background: var(--campo-fuchsia);
-}
-
-/* Hover = omgekeerd: donkere tekst op fuchsia (4,94:1). */
-.campo-knop:hover [data-role="knop" i] {
-  color: var(--campo-paneel);
-  -webkit-text-fill-color: var(--campo-paneel);
-}
-
-.campo-knop:focus-visible {
-  outline: calc(var(--fh) * 0.12) solid var(--campo-fuchsia);
-  outline-offset: calc(var(--fh) * 0.2);
-}
-
-.rij--licht .campo-knop:focus-visible,
-.pr2 .campo-knop:focus-visible {
-  outline-color: var(--campo-roze);
-}
-
-.campo-knop:disabled {
-  cursor: progress;
-  opacity: 0.75;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .campo-knop {
-    transition: none;
-  }
-}
+/* ---------- 2e. knop ----------
+   → Vorm, vlak, rand, tekst, hover en focus van álle knoppen staan in dataroles.css als
+     knopstijl (data-knop="primair" / "op-licht"), beheerd in de illustrator (Knopstijl).
+   → primair: doorschijnend glas, volgt het glas van de rij (Glas per rij in de illustrator).
+     op-licht: dekkend paneel voor lichte rijen (PR2, PR4, PR7); glas over licht gaf
+     fuchsia op grijs = 1,4:1 (WCAG-eis 4,5:1).
+   → class="campo-knop" blijft als haakje voor layout; hier staat geen knopopmaak meer. */
 
 /* ---------- 2f. bouwstenen op staand scherm ----------
    → Telefoon staand: smallere binnenmarge, kleinere kop, compacter glaspaneel. */
@@ -823,7 +768,7 @@ body,
 
 
 /* ---------- 5d. knop ---------- */
-/* .pr2__knop: kleur, maat en focus komen uit 2e (.campo-knop) en dataroles.css (rol "knop"). */
+/* .pr2__knop: kleur, maat en focus komen uit de knopstijl "op-licht" (dataroles.css). */
 
 /* ---------- 5e. staand scherm: stappen onder elkaar ----------
    → De verticale scheidingslijnen worden horizontale lijnen. */

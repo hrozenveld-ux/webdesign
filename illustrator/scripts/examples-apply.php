@@ -748,6 +748,296 @@ function datarole_zorg_voor_link(string $html): string
     return (string) preg_replace('/<\/head>/i', dev_repl($link) . '</head>', $html, 1);
 }
 
+/* ---------- knopstijlen (data-knop) in dataroles.css -----------------------
+ * Eén blok per knopstijl, naast de rolblokken. Een knopstijl regelt álles van een knop:
+ * tekst (lettertype, grootte, kleur …), vlak (kleur, dekking, glas), rand, hoek, ruimte,
+ * minimale maat, hover en focus. De knop zelf draagt data-knop="<naam>"; de tekst erin
+ * heeft geen data-role en erft dus van de knop.
+ *   /* @knop primair #1a2b3c4d *\/
+ *   /* @knop-data {"tekst":{…},"vlak":{…},…} *\/   ← wat het paneel inleest
+ *   @font-face { … }
+ *   :root [data-knop="primair" i] { … }  :hover { … }  :focus-visible { … }
+ *   /* handmatig *\/ …                            ← blijft staan bij opslaan
+ *   /* @knop-end primair *\/
+ * De vingerafdruk werkt als bij de rolblokken: klopt hij niet, dan is het blok met de hand
+ * gewijzigd en vraagt de illustrator overschrijven of handwerk behouden.
+ */
+
+/** Ondergrens van de aanraakmaat: 1.5rem = 24px (WCAG 2.5.8, AA), ook op een smal scherm. */
+const KNOP_MIN_REM = '1.5rem';
+
+function knop_basis(): string
+{
+    return "/* @knop-basis\n"
+        . "   Vangnet voor elke knop (data-knop=\"naam\"): vorm, gedrag en minimale aanraakmaat.\n"
+        . "   :where() = specificiteit 0, dus elk @knop-blok hieronder wint. */\n"
+        . ":where([data-knop]) {\n"
+        . "  display: inline-flex;\n"
+        . "  align-items: center;\n"
+        . "  justify-content: center;\n"
+        . "  box-sizing: border-box;\n"
+        . "  min-height: max(calc(var(--xw) * 35), " . KNOP_MIN_REM . ");\n"
+        . "  appearance: none;\n"
+        . "  text-decoration: none;\n"
+        . "  cursor: pointer;\n"
+        . "  transition: background-color 0.2s ease, color 0.2s ease;\n"
+        . "}\n"
+        . ":where([data-knop]):disabled {\n  cursor: progress;\n  opacity: 0.75;\n}\n"
+        . "/* Tekst in een knop volgt de knopstijl, ook als hij (nog) een data-role heeft:\n"
+        . "   (0,3,0) wint van een rolblok (0,2,0); een #id-uitzondering wint nog steeds. */\n"
+        . ":root [data-knop] [data-role] {\n"
+        . "  font: inherit;\n"
+        . "  color: inherit;\n"
+        . "  -webkit-text-fill-color: inherit;\n"
+        . "  letter-spacing: inherit;\n"
+        . "  text-transform: inherit;\n"
+        . "}\n"
+        . "@media (prefers-reduced-motion: reduce) {\n  :where([data-knop]) {\n    transition: none;\n  }\n}\n"
+        . "/* @knop-basis-end */";
+}
+
+/** Zet de knop-basis direct na de role-basis (of bovenaan), als hij er nog niet staat. */
+function knop_zorg_voor_basis(string $css): string
+{
+    if (str_contains($css, '@knop-basis')) {
+        return $css;
+    }
+    $pos = strpos($css, '/* @role-basis-end */');
+    if ($pos !== false) {
+        $na = $pos + strlen('/* @role-basis-end */');
+        return substr($css, 0, $na) . "\n\n" . knop_basis() . substr($css, $na);
+    }
+    return knop_basis() . "\n\n" . $css;
+}
+
+/** @return array{start:int,len:int,hash:string,body:string}|null */
+function knop_zoek(string $css, string $naam): ?array
+{
+    $q = preg_quote($naam, '/');
+    if (!preg_match('/\/\* @knop ' . $q . ' #([0-9a-f]{8}) \*\/\n(.*?)\n?\/\* @knop-end ' . $q . ' \*\//is', $css, $m, PREG_OFFSET_CAPTURE)) {
+        return null;
+    }
+    return ['start' => (int) $m[0][1], 'len' => strlen($m[0][0]), 'hash' => $m[1][0], 'body' => $m[2][0]];
+}
+
+function knop_blok(string $naam, string $body): string
+{
+    $body = trim($body);
+    return '/* @knop ' . $naam . ' #' . datarole_hash($body) . " */\n" . $body . "\n/* @knop-end " . $naam . ' */';
+}
+
+function knop_getal(float $v): string
+{
+    $s = rtrim(rtrim(number_format($v, 3, '.', ''), '0'), '.');
+    return $s === '-0' ? '0' : $s;
+}
+
+/** "#rrggbb" + dekking → hex (dekkend) of rgb(r g b / a). */
+function knop_kleur(string $hex, float $a = 1.0): string
+{
+    if ($a >= 1) {
+        return $hex;
+    }
+    $h = substr($hex, 1);
+    return 'rgb(' . hexdec(substr($h, 0, 2)) . ' ' . hexdec(substr($h, 2, 2)) . ' ' . hexdec(substr($h, 4, 2)) . ' / ' . knop_getal($a) . ')';
+}
+
+/**
+ * Controleert en normaliseert een knopstijl uit het paneel. Fout → string met de reden.
+ * @return array<string,mixed>|string
+ */
+function knop_stijl_valideer($s)
+{
+    if (!is_array($s)) {
+        return 'Knopstijl ontbreekt.';
+    }
+    $fout = '';
+    $getal = static function ($groep, string $k, float $min, float $max) use ($s, &$fout): float {
+        $v = $s[$groep][$k] ?? null;
+        if (!is_numeric($v) || (float) $v < $min || (float) $v > $max) {
+            $fout = $fout ?: "$groep.$k moet tussen $min en $max liggen.";
+            return $min;
+        }
+        return (float) $v;
+    };
+    $hex = static function ($groep, string $k) use ($s, &$fout): string {
+        $v = $s[$groep][$k] ?? null;
+        if (!is_string($v) || !preg_match('/^#[0-9a-f]{6}$/i', $v)) {
+            $fout = $fout ?: "$groep.$k moet een kleur als #rrggbb zijn.";
+            return '#000000';
+        }
+        return strtolower($v);
+    };
+    $font = (string) ($s['tekst']['font'] ?? '');
+    if ($font !== 'system-ui' && !preg_match('/^[A-Za-z0-9][A-Za-z0-9 _-]{0,59}$/', $font)) {
+        $fout = $fout ?: 'Ongeldig lettertype.';
+    }
+    $gewicht = (int) ($s['tekst']['gewicht'] ?? 0);
+    if ($gewicht < 100 || $gewicht > 900 || $gewicht % 100 !== 0) {
+        $fout = $fout ?: 'Fontgewicht moet 100, 200 … 900 zijn.';
+    }
+    $ondergrond = (string) ($s['ondergrond'] ?? '');
+    if (!in_array($ondergrond, ['glas-foto', 'licht', 'donker'], true)) {
+        $fout = $fout ?: 'Ongeldige ondergrond.';
+    }
+    $uit = [
+        'tekst' => [
+            'font' => $font,
+            'grootte' => $getal('tekst', 'grootte', 0.3, 4),
+            'gewicht' => $gewicht,
+            'kleur' => $hex('tekst', 'kleur'),
+            'spatie' => $getal('tekst', 'spatie', -0.1, 0.5),
+            'hoofdletters' => !empty($s['tekst']['hoofdletters']),
+        ],
+        'vlak' => [
+            'kleur' => $hex('vlak', 'kleur'),
+            'dekking' => $getal('vlak', 'dekking', 0, 1),
+            'volgtRijGlas' => !empty($s['vlak']['volgtRijGlas']),
+            'blur' => $getal('vlak', 'blur', 0, 40),
+        ],
+        'rand' => [
+            'dikte' => $getal('rand', 'dikte', 0, 0.5),
+            'kleur' => $hex('rand', 'kleur'),
+            'dekking' => $getal('rand', 'dekking', 0, 1),
+            'hoek' => $getal('rand', 'hoek', 0, 3),
+        ],
+        'ruimte' => [
+            'y' => $getal('ruimte', 'y', 0, 3),
+            'x' => $getal('ruimte', 'x', 0, 6),
+            'minHoogte' => $getal('ruimte', 'minHoogte', 10, 200),
+        ],
+        'hover' => [
+            'vlak' => $hex('hover', 'vlak'),
+            'tekst' => $hex('hover', 'tekst'),
+        ],
+        'focus' => [
+            'kleur' => $hex('focus', 'kleur'),
+            'dikte' => $getal('focus', 'dikte', 0.05, 0.5),
+            'afstand' => $getal('focus', 'afstand', 0, 1),
+        ],
+        'ondergrond' => $ondergrond,
+    ];
+    return $fout !== '' ? $fout : $uit;
+}
+
+/**
+ * CSS-regels van één knopstijl. Moet gelijk blijven aan knopCss() in illustrator-knop-css.js
+ * (de preview in de illustrator).
+ * @param array<string,mixed> $s  gevalideerde stijl
+ */
+function knop_css(string $naam, array $s): string
+{
+    $sel = ':root [data-knop="' . $naam . '" i]';
+    $fh = static fn (float $n): string => $n == 0 ? '0' : 'calc(var(--fh) * ' . knop_getal($n) . ')';
+    $t = $s['tekst'];
+    $v = $s['vlak'];
+    $r = $s['rand'];
+    $ru = $s['ruimte'];
+    $family = $t['font'] === 'system-ui' ? 'system-ui, sans-serif' : '"' . $t['font'] . '", system-ui, sans-serif';
+    $h = substr($v['kleur'], 1);
+    $rgb = hexdec(substr($h, 0, 2)) . ' ' . hexdec(substr($h, 2, 2)) . ' ' . hexdec(substr($h, 4, 2));
+    $decls = [
+        'font-family' => $family,
+        'font-size' => $fh($t['grootte']),
+        'font-weight' => (string) $t['gewicht'],
+        'font-style' => 'normal',
+        'color' => $t['kleur'],
+        '-webkit-text-fill-color' => 'currentcolor',
+        'letter-spacing' => knop_getal($t['spatie']) . 'em',
+        'text-transform' => $t['hoofdletters'] ? 'uppercase' : 'none',
+        'line-height' => '1.2',
+        'min-height' => 'max(calc(var(--xw) * ' . knop_getal($ru['minHoogte']) . '), ' . KNOP_MIN_REM . ')',
+        'padding' => $fh($ru['y']) . ' ' . $fh($ru['x']),
+    ];
+    if ($v['volgtRijGlas']) {
+        // Glas per rij (illustrator: Glas) gaat voor; anders de waarden van deze stijl.
+        $decls['background-color'] = 'rgb(' . $rgb . ' / var(--glas-dekking, ' . knop_getal($v['dekking']) . '))';
+        $blur = 'blur(calc(var(--xw) * var(--glas-blur-mil, ' . knop_getal($v['blur']) . ')))';
+    } else {
+        $decls['background-color'] = knop_kleur($v['kleur'], $v['dekking']);
+        $blur = $v['blur'] > 0 && $v['dekking'] < 1 ? 'blur(calc(var(--xw) * ' . knop_getal($v['blur']) . '))' : 'none';
+    }
+    $decls['backdrop-filter'] = $blur;
+    $decls['-webkit-backdrop-filter'] = $blur;
+    $decls['border'] = $r['dikte'] > 0 ? $fh($r['dikte']) . ' solid ' . knop_kleur($r['kleur'], $r['dekking']) : '0';
+    $decls['border-radius'] = $fh($r['hoek']);
+
+    $regel = static function (string $sel, array $d): string {
+        $o = $sel . " {\n";
+        foreach ($d as $k => $w) {
+            $o .= '  ' . $k . ': ' . $w . ";\n";
+        }
+        return $o . '}';
+    };
+    return implode("\n", [
+        $regel($sel, $decls),
+        $regel($sel . ':hover', ['background-color' => $s['hover']['vlak'], 'color' => $s['hover']['tekst']]),
+        $regel($sel . ':focus-visible', [
+            'outline' => $fh($s['focus']['dikte']) . ' solid ' . $s['focus']['kleur'],
+            'outline-offset' => $fh($s['focus']['afstand']),
+        ]),
+    ]);
+}
+
+/** @font-face van een lettertype zoals het al in dataroles.css staat (rolblok of knopblok), of ''. */
+function knop_font_face(string $css, string $font): string
+{
+    if ($font === 'system-ui' || !preg_match_all('/@font-face\s*\{[^}]*\}/i', $css, $m)) {
+        return '';
+    }
+    foreach ($m[0] as $face) {
+        if (preg_match('/font-family\s*:\s*["\']?([^;"\']+)["\']?\s*;/i', $face, $fm) && trim($fm[1]) === $font) {
+            return $face;
+        }
+    }
+    return '';
+}
+
+/**
+ * Nieuwe blokinhoud: data-comment, @font-face, de regels, en het handwerk na "/* handmatig *\/"
+ * uit het oude blok (tenzij overschrijven).
+ * @param array<string,mixed> $s
+ */
+function knop_body(string $naam, array $s, string $face, ?string $oudBody): string
+{
+    $json = json_encode($s, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    $delen = ['/* @knop-data ' . $json . ' */'];
+    if ($face !== '') {
+        $delen[] = $face;
+    }
+    $delen[] = knop_css($naam, $s);
+    if ($oudBody !== null && ($p = strpos($oudBody, '/* handmatig */')) !== false) {
+        $delen[] = rtrim(substr($oudBody, $p));
+    }
+    return implode("\n", $delen);
+}
+
+/**
+ * data-knop="<naam>" zetten op de knop (<a> of <button>) die direct om de tekst met id $id staat.
+ * Gerichte vervanging van alleen die openingstag; de rest van index.php blijft gelijk.
+ * @return array{html: string, error: string}
+ */
+function knop_toewijzen_in_index(string $index, string $id, string $naam): array
+{
+    $qid = preg_quote($id, '/');
+    if (preg_match_all('/<[a-zA-Z][\w-]*\b[^>]*\sid="' . $qid . '"[^>]*>/', $index, $m, PREG_OFFSET_CAPTURE) !== 1) {
+        return ['html' => $index, 'error' => 'Tekst #' . $id . ' niet (eenduidig) gevonden in index.php.'];
+    }
+    $start = (int) $m[0][0][1];
+    $voor = substr($index, 0, $start);
+    if (!preg_match('/<(a|button)\b[^>]*>\s*$/i', $voor, $om, PREG_OFFSET_CAPTURE)) {
+        return ['html' => $index, 'error' => '#' . $id . ' staat niet direct in een <a> of <button>.'];
+    }
+    $open = $om[0][0];
+    $pos = (int) $om[0][1];
+    $tag = rtrim($open);
+    $tag = preg_match('/\sdata-knop="[^"]*"/', $tag)
+        ? (string) preg_replace('/\sdata-knop="[^"]*"/', ' data-knop="' . $naam . '"', $tag, 1)
+        : (string) preg_replace('/^<(a|button)\b/i', '<$1 data-knop="' . $naam . '"', $tag, 1);
+    $nieuw = $tag . substr($open, strlen(rtrim($open)));
+    return ['html' => substr($index, 0, $pos) . $nieuw . substr($index, $pos + strlen($open)), 'error' => ''];
+}
+
 /** Klassen van glyph/CAT-markup die de illustrator beheert (worden vervangen bij een overzet). */
 const FONT_ROLE_BEHEER_CLASS = '/^(tekst-div$|fontlab-|cat-|menu-glas)/';
 
@@ -1014,7 +1304,9 @@ function tekst_opslaan_in_index(string $index, string $id, string $tekst): array
             : 'Element #' . $id . ' staat niet in index.php.'];
     }
     $el = $bron->item(0);
-    if (!$el->hasAttribute('data-role')) {
+    // Knoptekst heeft geen data-role (opmaak komt uit de knopstijl), maar is wel bewerkbaar.
+    $inKnop = $el->parentNode instanceof DOMElement && $el->parentNode->hasAttribute('data-knop');
+    if (!$el->hasAttribute('data-role') && !$inKnop) {
         return ['html' => $index, 'gezet' => 0, 'error' => '#' . $id . ' heeft geen data-role; alleen tekst-elementen zijn hier te bewerken.'];
     }
     $doelen = [$el];
@@ -2641,6 +2933,104 @@ if ($applyMode === 'rij-glas') {
         }
     }
     echo json_encode(['ok' => true, 'id' => $id, 'style' => $res['style']], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($applyMode === 'knop-stijl') {
+    // Knopstijl opslaan: @knop-blok in scripts/dataroles.css (+ knop-basis en link in index.php).
+    $naam = strtolower(trim((string) ($data['naam'] ?? '')));
+    if (!preg_match('/^[a-z][a-z0-9-]{0,30}$/', $naam)) {
+        http_response_code(400);
+        echo json_encode(['ok' => false, 'error' => 'Naam van de knopstijl: kleine letters, cijfers en -, beginnend met een letter.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $stijl = knop_stijl_valideer($data['stijl'] ?? null);
+    if (is_string($stijl)) {
+        http_response_code(400);
+        echo json_encode(['ok' => false, 'error' => $stijl], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $cssPath = $siteRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, DATAROLES_REL);
+    $cssOud = is_file($cssPath) ? (string) file_get_contents($cssPath) : '';
+    $face = knop_font_face($cssOud, $stijl['tekst']['font']);
+    if ($stijl['tekst']['font'] !== 'system-ui' && $face === '') {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'Lettertype "' . $stijl['tekst']['font'] . '" heeft geen @font-face in ' . DATAROLES_REL . '. Zet het eerst over via een data-role.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $blokOud = knop_zoek($cssOud, $naam);
+    $keuze = (string) ($data['conflict'] ?? '');
+    $handmatig = $blokOud !== null && datarole_hash($blokOud['body']) !== $blokOud['hash'];
+    if ($handmatig && !in_array($keuze, ['samenvoegen', 'overschrijven'], true)) {
+        http_response_code(409);
+        echo json_encode([
+            'ok' => false,
+            'conflict' => true,
+            'naam' => $naam,
+            'error' => 'Het blok voor knopstijl "' . $naam . '" in ' . DATAROLES_REL . ' is met de hand gewijzigd.',
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $houdOud = $blokOud !== null && $keuze !== 'overschrijven';
+    $blok = knop_blok($naam, knop_body($naam, $stijl, $face, $houdOud ? $blokOud['body'] : null));
+    if ($blokOud !== null) {
+        $cssNieuw = substr($cssOud, 0, $blokOud['start']) . $blok . substr($cssOud, $blokOud['start'] + $blokOud['len']);
+    } else {
+        $kop = $cssOud === ''
+            ? "/* dataroles.css — opmaak per data-role en per knopstijl (illustrator). Met de hand bewerken mag:\n   de illustrator herkent wijzigingen en vraagt dan samenvoegen of overschrijven. */\n"
+            : rtrim($cssOud) . "\n";
+        $cssNieuw = $kop . "\n" . $blok . "\n";
+    }
+    $cssNieuw = knop_zorg_voor_basis(datarole_zorg_voor_basis($cssNieuw));
+    $historie = historie_map($websitesRoot, $siteRoot);
+    if ($cssNieuw !== $cssOud && !dev_schrijf($cssPath, $cssNieuw, $historie)) {
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'error' => DATAROLES_REL . ' schrijven mislukt'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    // Link (en ?v=) in index.php, zodat de browser de nieuwe stijl laadt.
+    $indexPath = site_index_path($siteRoot);
+    $index = $indexPath !== null ? file_get_contents($indexPath) : false;
+    if ($index !== false) {
+        $html = datarole_zorg_voor_link($index);
+        if ($html !== $index && !dev_schrijf($indexPath, $html, $historie)) {
+            http_response_code(500);
+            echo json_encode(['ok' => false, 'error' => 'index schrijven mislukt'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+    }
+    echo json_encode(['ok' => true, 'naam' => $naam, 'css' => $blok], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($applyMode === 'knop-toewijzen') {
+    // Knopstijl van één knop zetten: data-knop op de <a>/<button> rond de tekst met dit id.
+    $id = trim((string) ($data['id'] ?? ''));
+    $naam = strtolower(trim((string) ($data['naam'] ?? '')));
+    if (!preg_match('/^[A-Za-z][\w-]*$/', $id) || !preg_match('/^[a-z][a-z0-9-]{0,30}$/', $naam)) {
+        http_response_code(400);
+        echo json_encode(['ok' => false, 'error' => 'Geen geldig tekst-id of stijlnaam.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $indexPath = site_index_path($siteRoot);
+    $index = $indexPath !== null ? file_get_contents($indexPath) : false;
+    if ($index === false) {
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'error' => 'index.php ontbreekt of is onleesbaar'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $res = knop_toewijzen_in_index($index, $id, $naam);
+    if ($res['error'] !== '') {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => $res['error']], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    if ($res['html'] !== $index && !dev_schrijf($indexPath, $res['html'], historie_map($websitesRoot, $siteRoot))) {
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'error' => 'index schrijven mislukt'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    echo json_encode(['ok' => true, 'id' => $id, 'naam' => $naam], JSON_UNESCAPED_UNICODE);
     exit;
 }
 

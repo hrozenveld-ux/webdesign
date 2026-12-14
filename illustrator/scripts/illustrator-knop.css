@@ -1,0 +1,225 @@
+/* ============================================================
+ * bestand:   scripts/illustrator-knop.css
+ * doel:      paneel "Knopstijl": voorbeeld op drie ondergronden (boven),
+ *            instellingen + contrastindicator + knoppenlijst (onder).
+ *            Schaal: --xw / --fh (px alleen voor haarlijnen).
+ * ============================================================ */
+
+.illustrator-knop {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: calc(var(--xw) * 6);
+}
+
+/* ---- voorbeeld ---- */
+.illustrator-knop__voorbeeld {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--xw) * 6);
+}
+
+.illustrator-knop__tegel {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 4);
+  padding: calc(var(--xw) * 8);
+  border: var(--rd, 1px) solid var(--lijn, #94a3b8);
+  min-width: 0;
+}
+
+.illustrator-knop__tegel[aria-current="true"] {
+  outline: calc(var(--xw) * 2) solid #db2777;
+  outline-offset: calc(var(--xw) * 1);
+}
+
+.illustrator-knop__tegel--licht {
+  background: #fff;
+}
+
+.illustrator-knop__tegel--donker {
+  background: #000;
+  color: #fff;
+}
+
+.illustrator-knop__tegel--glas-foto {
+  background: #fff;
+}
+
+.illustrator-knop__tegel-label {
+  font-size: calc(var(--fh) * 0.65);
+}
+
+.illustrator-knop__tegel--glas-foto .illustrator-knop__tegel-vlak {
+  border-radius: calc(var(--fh) * 0.5);
+}
+
+.illustrator-knop__tegel-vlak {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--xw) * 10);
+  padding: calc(var(--xw) * 12) calc(var(--xw) * 6);
+}
+
+.illustrator-knop__cel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--xw) * 2);
+}
+
+.illustrator-knop__cel small {
+  font-size: calc(var(--fh) * 0.55);
+  opacity: 0.7;
+}
+
+/* ---- instellingen ---- */
+.illustrator-knop__props {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--xw) * 8);
+  padding: calc(var(--xw) * 8);
+  border: var(--rd, 1px) solid var(--lijn, #94a3b8);
+  background: #fff;
+}
+
+.illustrator-knop__kop,
+.illustrator-knop__acties {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--xw) * 8);
+}
+
+.illustrator-knop__titel {
+  margin: 0;
+  font-size: calc(var(--fh) * 0.8);
+}
+
+.illustrator-knop__groep {
+  flex: 1 1 calc(var(--xw) * 220);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 4);
+  margin: 0;
+  padding: calc(var(--xw) * 6);
+  border: var(--rd, 1px) solid var(--lijn, #94a3b8);
+}
+
+.illustrator-knop__veld {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 2);
+}
+
+.illustrator-knop__schuif {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--xw) * 6);
+}
+
+.illustrator-knop__schuif input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.illustrator-knop__schuif output {
+  flex: 0 0 calc(var(--fh) * 2.4);
+  font-size: calc(var(--fh) * 0.7);
+  text-align: right;
+}
+
+.illustrator-knop__vink {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--xw) * 4);
+  font-size: calc(var(--fh) * 0.7);
+}
+
+/* ---- contrastindicator ---- */
+.illustrator-knop__contrast {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 3);
+  font-size: calc(var(--fh) * 0.7);
+}
+
+.illustrator-knop__contrast li {
+  display: flex;
+  gap: calc(var(--xw) * 4);
+  padding: calc(var(--xw) * 2) calc(var(--xw) * 4);
+  border-radius: calc(var(--fh) * 0.2);
+}
+
+.illustrator-knop__contrast .is-ok {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.illustrator-knop__contrast .is-fout {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.illustrator-knop__teken {
+  font-weight: 700;
+}
+
+.illustrator-knop__status {
+  font-size: calc(var(--fh) * 0.75);
+}
+
+.illustrator-knop__status--fout {
+  color: #b91c1c;
+}
+
+/* ---- knoppen van de site ---- */
+.illustrator-knop__lijst {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--xw) * 4);
+}
+
+.illustrator-knop__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--xw) * 4);
+}
+
+.illustrator-knop__item input {
+  flex: 1 1 calc(var(--xw) * 120);
+  min-width: 0;
+}
+
+.illustrator-knop__item-plek,
+.illustrator-knop__item-stijl,
+.illustrator-knop__hint {
+  font-size: calc(var(--fh) * 0.65);
+  color: var(--tekst-zacht, #475569);
+}
+
+.illustrator-knop__item-plek {
+  flex: 0 0 calc(var(--fh) * 2.6);
+}
+
+/* ---- dialoog: handwerk in het knopblok ---- */
+.illustrator-knop__dialoog {
+  max-width: calc(var(--xw) * 520);
+  padding: calc(var(--xw) * 12);
+  border: var(--rd, 1px) solid var(--lijn, #94a3b8);
+}
+
+.illustrator-knop__dialoog-kop {
+  font-weight: 700;
+}

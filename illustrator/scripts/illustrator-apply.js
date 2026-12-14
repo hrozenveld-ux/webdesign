@@ -3,6 +3,7 @@
  * doel:      dunne client → illustrator-apply.php (alleen Toevoegen/write)
  *            géén sites-discovery (dat is illustrator-sites.js)
  * exports:   toevoegenAanSite, htmlIsDeployable, patchFontRoleOnSite, saveRijGlasOnSite,
+ *            saveKnopStijlOnSite, knopToewijzenOnSite,
  *            probeWerkplaatsServer, runIllustratorApply, formatApplyError
  * ============================================================ */
 
@@ -349,4 +350,31 @@ export async function patchFontRoleOnSite(opts) {
     };
   }
   return postApplyJson(body);
+}
+/**
+ * Knopstijl opslaan als @knop-blok in scripts/dataroles.css van de site.
+ * conflict: "samenvoegen" (handwerk behouden) | "overschrijven" als het blok met de hand is gewijzigd (409).
+ * @param {{ site: string, naam: string, stijl: Record<string, unknown>, conflict?: string }} opts
+ */
+export async function saveKnopStijlOnSite(opts) {
+  return postApplyJson({
+    site: opts.site,
+    applyMode: "knop-stijl",
+    naam: String(opts.naam ?? ""),
+    stijl: opts.stijl,
+    ...(opts.conflict ? { conflict: String(opts.conflict) } : {}),
+  });
+}
+
+/**
+ * Knopstijl van één knop zetten: data-knop op de <a>/<button> rond de tekst met dit id.
+ * @param {{ site: string, id: string, naam: string }} opts
+ */
+export async function knopToewijzenOnSite(opts) {
+  return postApplyJson({
+    site: opts.site,
+    applyMode: "knop-toewijzen",
+    id: String(opts.id ?? ""),
+    naam: String(opts.naam ?? ""),
+  });
 }

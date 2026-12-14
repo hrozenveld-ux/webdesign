@@ -36,6 +36,7 @@ const FEATURES = [
   { naam: "notities", module: "./illustrator-notities.js", init: "initNotities" },
   { naam: "rij-glas", module: "./illustrator-rij-glas.js", init: "initRijGlas" },
   { naam: "rij", module: "./illustrator-rij.js", init: "initRijPaneel" },
+  { naam: "knop", module: "./illustrator-knop.js", init: "initKnopPaneel" },
 ];
 
 function initWerkplaatsBanner() {

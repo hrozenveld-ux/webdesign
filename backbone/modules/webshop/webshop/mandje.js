@@ -182,9 +182,9 @@ function tekenRegel(r) {
   const p = r.product;
   const img = p.beeld ? maak("img", { src: p.beeld, alt: "" }) : maak("div");
   // Knopnamen noemen het product (WCAG 2.4.6 / 2.5.3: zichtbare tekst "Weg" zit in de naam).
-  const min = maak("button", { type: "button", "aria-label": `Minder ${p.naam}`, "data-knop": "min" }, "−");
-  const plus = maak("button", { type: "button", "aria-label": `Meer ${p.naam}`, "data-knop": "plus" }, "+");
-  const weg = maak("button", { type: "button", class: "knop knop--stil", "aria-label": `Weg: ${p.naam} verwijderen`, "data-knop": "weg" }, "Weg");
+  const min = maak("button", { type: "button", "aria-label": `Minder ${p.naam}`, "data-stap": "min" }, "−");
+  const plus = maak("button", { type: "button", "aria-label": `Meer ${p.naam}`, "data-stap": "plus" }, "+");
+  const weg = maak("button", { type: "button", class: "knop knop--stil", "aria-label": `Weg: ${p.naam} verwijderen`, "data-stap": "weg" }, "Weg");
   min.addEventListener("click", () => zetAantal(p.id, r.aantal - 1, "min"));
   plus.addEventListener("click", () => zetAantal(p.id, r.aantal + 1, "plus"));
   weg.addEventListener("click", () => zetAantal(p.id, 0, "weg"));
@@ -210,7 +210,7 @@ function zetAantal(id, aantal, knopSoort = "") {
   // Focus terug op dezelfde knop van hetzelfde product (WCAG 2.4.3); is de regel weg, dan
   // naar de titel van het mandje, zodat het toetsenbord niet bovenaan de pagina belandt.
   const regel = document.querySelector(`[data-regel="${CSS.escape(id)}"]`);
-  const doel = (regel && knopSoort && regel.querySelector(`[data-knop="${knopSoort}"]`)) || document.getElementById("mandje-titel");
+  const doel = (regel && knopSoort && regel.querySelector(`[data-stap="${knopSoort}"]`)) || document.getElementById("mandje-titel");
   doel?.focus();
   meld(aantal < 1 ? `${naam} verwijderd` : `Aantal ${naam}: ${Math.min(99, aantal)}`);
 }

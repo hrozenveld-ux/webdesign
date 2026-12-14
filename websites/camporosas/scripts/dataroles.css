@@ -1,4 +1,4 @@
-/* dataroles.css — gedeelde opmaak per data-role (illustrator schrijft de @role-blokken).
+/* dataroles.css — gedeelde opmaak per data-role én per knopstijl (data-knop); de illustrator schrijft de @role- en @knop-blokken.
  * Handwerk mag; de illustrator herkent het aan de #hash en vraagt dan samenvoegen/overschrijven.
  * Gemigreerd uit inline styles van index.php op 2026-12-11. */
 
@@ -23,6 +23,40 @@
   line-height: 0;
 }
 /* @role-basis-end */
+
+/* @knop-basis
+   Vangnet voor elke knop (data-knop="naam"): vorm, gedrag en minimale aanraakmaat.
+   :where() = specificiteit 0, dus elk @knop-blok hieronder wint. */
+:where([data-knop]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  appearance: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+:where([data-knop]):disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+/* Tekst in een knop volgt de knopstijl, ook als hij (nog) een data-role heeft:
+   (0,3,0) wint van een rolblok (0,2,0); een #id-uitzondering wint nog steeds. */
+:root [data-knop] [data-role] {
+  font: inherit;
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([data-knop]) {
+    transition: none;
+  }
+}
+/* @knop-basis-end */
 
 /* lettertypen (niet aan één rolblok gekoppeld) */
 @font-face{font-family:"LabAndika";src:url("../multimedia/fonts/Andika-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
@@ -59,24 +93,6 @@
   line-height: 1;
 }
 /* @role-end mtxt */
-
-
-/* @role knop #cd979ccd */
-@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
-:root [data-role="knop" i] {
-  -webkit-text-fill-color: rgb(250, 2, 124);
-  opacity: 1;
-  font-synthesis: none;
-  font-family: LabAnitanlsemisquare;
-  font-size: calc(var(--fh) * 0.8);
-  font-weight: 400;
-  font-style: normal;
-  color: rgb(250, 2, 124);
-  letter-spacing: calc(var(--fh) * 0.064);
-  text-transform: uppercase;
-  line-height: 1.2;
-}
-/* @role-end knop */
 
 /* @role sub #899429c2 */
 :root [data-role="sub" i] {
@@ -141,3 +157,65 @@
   line-height: 1.15;
 }
 /* @role-end kop */
+
+/* @knop primair #b8faa2d7 */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fa027c","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#120c10","dekking":0.7,"volgtRijGlas":true,"blur":3},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fa027c","tekst":"#120c10"},"focus":{"kleur":"#fa027c","dikte":0.12,"afstand":0.2},"ondergrond":"glas-foto"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="primair" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fa027c;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: rgb(18 12 16 / var(--glas-dekking, 0.7));
+  backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, 3)));
+  -webkit-backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, 3)));
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="primair" i]:hover {
+  background-color: #fa027c;
+  color: #120c10;
+}
+:root [data-knop="primair" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #fa027c;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end primair */
+
+/* @knop op-licht #172b3541 */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fa027c","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#120c10","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fa027c","tekst":"#120c10"},"focus":{"kleur":"#c80263","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="op-licht" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fa027c;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #120c10;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="op-licht" i]:hover {
+  background-color: #fa027c;
+  color: #120c10;
+}
+:root [data-knop="op-licht" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #c80263;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end op-licht */

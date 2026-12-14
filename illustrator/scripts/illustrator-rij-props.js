@@ -331,6 +331,15 @@ export function renderRijProps(mount, { el, xwPx, pending, onDecl }) {
   if (gKol) mount.append(gKol);
 
   const gVlak = groep("Vlak");
+  // Knoppen zijn uniform: vlak, rand en tekst komen uit de knopstijl, niet per knop.
+  const knopStijl = el.closest("[data-knop]")?.getAttribute("data-knop");
+  if (knopStijl) {
+    const p = document.createElement("p");
+    p.className = "illustrator-rij-props__hint";
+    p.textContent = `Dit is een knop met knopstijl "${knopStijl}". Vlak, rand, hoek en tekst stel je in bij Knopstijl (links), zodat alle knoppen gelijk blijven.`;
+    gVlak.append(p);
+    return;
+  }
   kleur(gVlak, "Achtergrond", "background-color");
   maat(gVlak, "Hoeken", "border-radius", { min: 0, max: 80 });
   maat(gVlak, "Rand", "border-width", { min: 0, max: 16, extra: { "border-style": "solid" } });
