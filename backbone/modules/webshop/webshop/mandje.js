@@ -103,7 +103,7 @@ function tekenMandje(blad) {
     "div",
     { class: "overlay__kop" },
     maak("h2", { id: "mandje-titel", tabindex: "-1" }, "Winkelmandje"),
-    maak("button", { type: "button", class: "knop knop--stil", "data-overlay-focus": "" }, "Sluiten")
+    maak("button", { type: "button", "data-knop": "stil", "data-overlay-focus": "" }, "Sluiten")
   );
   kop.lastChild.addEventListener("click", sluitOverlay);
 
@@ -159,7 +159,7 @@ function tekenMandje(blad) {
     // role="alert": de foutmelding wordt direct voorgelezen (WCAG 3.3.1 / 4.1.3).
     const fout = maak("p", { class: "mandje__fout", id: "mandje-fout", role: "alert", hidden: "" });
     // Knoptekst volgens de wet: duidelijk dat bestellen een betalingsverplichting meebrengt.
-    const knop = maak("button", { type: "button", class: "knop" }, "Bestellen en betalen");
+    const knop = maak("button", { type: "button", "data-knop": "op-licht" }, "Bestellen en betalen");
     const velden = { naam: naam.input, email: email.input, straat: straat.input, postcode: postcode.input, plaats: plaats.input, akkoord };
     knop.addEventListener("click", () => stuurBetaling(velden, knop, fout));
     form.append(
@@ -184,7 +184,7 @@ function tekenRegel(r) {
   // Knopnamen noemen het product (WCAG 2.4.6 / 2.5.3: zichtbare tekst "Weg" zit in de naam).
   const min = maak("button", { type: "button", "aria-label": `Minder ${p.naam}`, "data-stap": "min" }, "−");
   const plus = maak("button", { type: "button", "aria-label": `Meer ${p.naam}`, "data-stap": "plus" }, "+");
-  const weg = maak("button", { type: "button", class: "knop knop--stil", "aria-label": `Weg: ${p.naam} verwijderen`, "data-stap": "weg" }, "Weg");
+  const weg = maak("button", { type: "button", "data-knop": "stil", "aria-label": `Weg: ${p.naam} verwijderen`, "data-stap": "weg" }, "Weg");
   min.addEventListener("click", () => zetAantal(p.id, r.aantal - 1, "min"));
   plus.addEventListener("click", () => zetAantal(p.id, r.aantal + 1, "plus"));
   weg.addEventListener("click", () => zetAantal(p.id, 0, "weg"));
@@ -241,7 +241,7 @@ function tekenStatus(blad, status, fout) {
     "div",
     { class: "overlay__kop" },
     maak("h2", { id: "mandje-titel" }, titel),
-    maak("button", { type: "button", class: "knop knop--stil", "data-overlay-focus": "" }, "Sluiten")
+    maak("button", { type: "button", "data-knop": "stil", "data-overlay-focus": "" }, "Sluiten")
   );
   kop.lastChild.addEventListener("click", sluitOverlay);
   blad.setAttribute("role", "dialog");

@@ -56,7 +56,7 @@ function tekenProduct(blad, p) {
   sluit.addEventListener("click", sluitOverlay);
   // role="status": "In mandje" wordt voorgelezen (WCAG 4.1.3).
   const melding = maak("p", { class: "product__melding", role: "status" });
-  const inMandje = maak("button", { type: "button", class: "knop product__mandje" }, "In mandje");
+  const inMandje = maak("button", { type: "button", class: "product__mandje", "data-knop": "op-licht" }, "In mandje");
   inMandje.addEventListener("click", () => {
     voegToe(p.id);
     melding.textContent = `${p.naam} ligt in je mandje`;

@@ -1,7 +1,8 @@
 /* dataroles.css — gedeelde opmaak per data-role én per knopstijl (data-knop); de illustrator schrijft de @role- en @knop-blokken.
  * Handwerk mag; de illustrator herkent het aan de #hash en vraagt dan samenvoegen/overschrijven.
  * Backbone-start (14-12-2026): basisblokken uit Campo Rosas, plus neutrale startpunten
- * (rol ptxt = tekst op een donker glaspaneel, knopstijlen primair = glas, op-licht = dekkend).
+ * (rol ptxt = tekst op een donker glaspaneel, knopstijlen primair = glas, op-licht = dekkend,
+ * stil = omlijnd en doorzichtig voor bijzaken zoals "Sluiten").
  * Pas kleuren en lettertypen aan in de illustrator (Tekstrollen / Knopstijl), niet in de site-CSS. */
 
 /* @role-basis
@@ -133,3 +134,33 @@
   outline-offset: calc(var(--fh) * 0.2);
 }
 /* @knop-end op-licht */
+
+/* @knop stil #074249ee */
+/* @knop-data {"tekst":{"font":"system-ui","grootte":0.8,"gewicht":600,"kleur":"#4a5568","spatie":0.04,"hoofdletters":false},"vlak":{"kleur":"#ffffff","dekking":0,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#4a5568","dekking":1,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#e2e5ea","tekst":"#1a1a1a"},"focus":{"kleur":"#1e293b","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+:root [data-knop="stil" i] {
+  font-family: system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 600;
+  font-style: normal;
+  color: #4a5568;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: rgb(255 255 255 / 0);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid #4a5568;
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="stil" i]:hover {
+  background-color: #e2e5ea;
+  color: #1a1a1a;
+}
+:root [data-knop="stil" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #1e293b;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end stil */
