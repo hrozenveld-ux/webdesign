@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lettertypen-test: kleine letters + A t/m Z</title>
+<style>
+  /* Elke @font-face verwijst naar één bestand per familie (Regular waar aanwezig) */
+
+  @font-face { font-family: "lab-aldrich"; src: url("Aldrich-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-aleo"; src: url("aleo/Aleo-Regular.otf") format("opentype"); }
+  @font-face { font-family: "lab-andika"; src: url("Andika-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "lab-anita"; src: url("Anita%20NL%20semi%20square.ttf") format("truetype"); }
+  @font-face { font-family: "lab-arimo"; src: url("arimo/Arimo-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-ballet"; src: url("Ballet/Ballet-Regular-VariableFont_opsz.ttf") format("truetype"); }
+  @font-face { font-family: "lab-caladea"; src: url("caladea/Caladea-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-caramel"; src: url("Caramel/Caramel-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-carattere"; src: url("charm/Carattere/Carattere-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-carlito"; src: url("Carlito-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "lab-chakrapetch"; src: url("ChakraPetch-SemiBold.ttf") format("truetype"); }
+  @font-face { font-family: "lab-cinzel"; src: url("Cinzel-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-civil-manuscript"; src: url("civil-manuscript/Civil%20Manuscript.ttf") format("truetype"); }
+  @font-face { font-family: "lab-coleo"; src: url("ColeoStudioMS33558-1.001/ColeoStudioMS33558-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-cormorant-upright"; src: url("CormorantUpright-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-crimson-pro"; src: url("CrimsonPro_Complete/Fonts/WEB/fonts/CrimsonPro-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "lab-cubellan"; src: url("Cubellan_v_0_7/Cubellan.ttf") format("truetype"); }
+  @font-face { font-family: "lab-digital-numbers"; src: url("digital_numbers/fonts/DigitalNumbers-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-dot-matrix"; src: url("dot_matrix/DotMatrix-ExpandedItalic.otf") format("opentype"); }
+  @font-face { font-family: "lab-elektrik"; src: url("elektrik/Elektrik.otf") format("opentype"); }
+  @font-face { font-family: "lab-electrolize"; src: url("Electrolize-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-epilogue"; src: url("Epilogue_Complete/Fonts/WEB/fonts/Epilogue-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "lab-expletus-sans"; src: url("ExpletusSans-VariableFont_wght.ttf") format("truetype"); }
+  @font-face { font-family: "lab-fenix"; src: url("Fenix-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-foglihten"; src: url("FoglihtenNo03.otf") format("opentype"); }
+  @font-face { font-family: "lab-fontdiner-swanky"; src: url("charm/Fontdiner_Swanky/FontdinerSwanky-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-gelasio"; src: url("gelasio/gelasio-regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-goldman"; src: url("Goldman/Goldman-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-hack"; src: url("Hack-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "lab-jetbrains-mono"; src: url("JetBrainsMono_Complete/Fonts/WEB/fonts/JetBrainsMono-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "lab-laverick"; src: url("laverick/Laverick-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-liberation-serif"; src: url("LiberationSerif-Italic.ttf") format("truetype"); }
+  @font-face { font-family: "lab-literata"; src: url("Literata_Complete/Fonts/WEB/fonts/Literata-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "lab-lusitana"; src: url("Lusitana-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-neuton"; src: url("Neuton.ttf") format("truetype"); }
+  @font-face { font-family: "lab-nordica"; src: url("nordica-advanced/NordicaAdvancedRegularOL.otf") format("opentype"); }
+  @font-face { font-family: "lab-orpheus"; src: url("orpheus/Orpheus%20Bold.otf") format("opentype"); }
+  @font-face { font-family: "lab-philosopher"; src: url("Philosopher-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-primer-print"; src: url("Primer%20Print.otf") format("opentype"); }
+  @font-face { font-family: "lab-quantico"; src: url("Quantico-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-quattrocento"; src: url("quattrocento/quattrocento-v2/Quattrocento-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-red-hat-display"; src: url("RedHatDisplay_Complete/Fonts/WEB/fonts/RedHatDisplay-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "lab-red-rose"; src: url("Red_Rose/static/RedRose-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-rubik-vinyl"; src: url("rubik-vinyl/RubikVinyl-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-samuel-morse"; src: url("dot_matrix/Samuel%20Morse.otf") format("opentype"); }
+  @font-face { font-family: "lab-science-gothic"; src: url("Science_Gothic/static/ScienceGothic-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-slabo"; src: url("Slabo_27px/Slabo27px-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-tinos"; src: url("tinos/Tinos-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-tomorrow"; src: url("Tomorrow-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "lab-vesper-libre"; src: url("Vesper_Libre/VesperLibre-Regular.ttf") format("truetype"); }
+
+  :root {
+    --rand: #e2e8f0;
+    --tekst: #1e293b;
+    --sub: #64748b;
+    --accent: #1e293b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 2rem 1rem 4rem;
+    background: #f8fafc;
+    color: var(--tekst);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+  }
+
+  .page { max-width: 62rem; margin: 0 auto; }
+
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .sub { color: var(--sub); margin: 0 0 2rem; }
+
+  .font {
+    border: 1px solid var(--rand);
+    border-radius: .5rem;
+    background: #fff;
+    padding: 1rem 1.25rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .font h2 {
+    font-size: .95rem;
+    font-weight: 600;
+    margin: 0 0 .75rem;
+    color: var(--accent);
+  }
+
+  .font h2 small {
+    display: block;
+    font-weight: 400;
+    font-size: .75rem;
+    color: var(--sub);
+    font-family: ui-monospace, monospace;
+    margin-top: .15rem;
+    word-break: break-all;
+  }
+
+  .proef {
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .kap {
+    margin: .6rem 0 0;
+    font-size: 1.45rem;
+    line-height: 1.45;
+    letter-spacing: .05em;
+    overflow-wrap: anywhere;
+  }
+
+  /* De pangram-zelf per lettertype */
+  .f-aldrich             { font-family: "lab-aldrich"; }
+  .f-aleo                { font-family: "lab-aleo"; }
+  .f-andika              { font-family: "lab-andika"; }
+  .f-anita               { font-family: "lab-anita"; }
+  .f-arimo               { font-family: "lab-arimo"; }
+  .f-ballet              { font-family: "lab-ballet"; }
+  .f-caladea             { font-family: "lab-caladea"; }
+  .f-caramel             { font-family: "lab-caramel"; }
+  .f-carattere           { font-family: "lab-carattere"; }
+  .f-carlito             { font-family: "lab-carlito"; }
+  .f-chakrapetch         { font-family: "lab-chakrapetch"; }
+  .f-cinzel              { font-family: "lab-cinzel"; }
+  .f-civil-manuscript    { font-family: "lab-civil-manuscript"; }
+  .f-coleo               { font-family: "lab-coleo"; }
+  .f-cormorant-upright   { font-family: "lab-cormorant-upright"; }
+  .f-crimson-pro         { font-family: "lab-crimson-pro"; }
+  .f-cubellan            { font-family: "lab-cubellan"; }
+  .f-digital-numbers     { font-family: "lab-digital-numbers"; }
+  .f-dot-matrix          { font-family: "lab-dot-matrix"; }
+  .f-elektrik            { font-family: "lab-elektrik"; }
+  .f-electrolize         { font-family: "lab-electrolize"; }
+  .f-epilogue            { font-family: "lab-epilogue"; }
+  .f-expletus-sans       { font-family: "lab-expletus-sans"; }
+  .f-fenix               { font-family: "lab-fenix"; }
+  .f-foglihten           { font-family: "lab-foglihten"; }
+  .f-fontdiner-swanky    { font-family: "lab-fontdiner-swanky"; }
+  .f-gelasio             { font-family: "lab-gelasio"; }
+  .f-goldman             { font-family: "lab-goldman"; }
+  .f-hack                { font-family: "lab-hack"; }
+  .f-jetbrains-mono      { font-family: "lab-jetbrains-mono"; }
+  .f-laverick            { font-family: "lab-laverick"; }
+  .f-liberation-serif    { font-family: "lab-liberation-serif"; }
+  .f-literata            { font-family: "lab-literata"; }
+  .f-lusitana            { font-family: "lab-lusitana"; }
+  .f-neuton              { font-family: "lab-neuton"; }
+  .f-nordica             { font-family: "lab-nordica"; }
+  .f-orpheus             { font-family: "lab-orpheus"; }
+  .f-philosopher         { font-family: "lab-philosopher"; }
+  .f-primer-print        { font-family: "lab-primer-print"; }
+  .f-quantico            { font-family: "lab-quantico"; }
+  .f-quattrocento        { font-family: "lab-quattrocento"; }
+  .f-red-hat-display     { font-family: "lab-red-hat-display"; }
+  .f-red-rose            { font-family: "lab-red-rose"; }
+  .f-rubik-vinyl         { font-family: "lab-rubik-vinyl"; }
+  .f-samuel-morse        { font-family: "lab-samuel-morse"; }
+  .f-science-gothic      { font-family: "lab-science-gothic"; }
+  .f-slabo               { font-family: "lab-slabo"; }
+  .f-tinos               { font-family: "lab-tinos"; }
+  .f-tomorrow            { font-family: "lab-tomorrow"; }
+  .f-vesper-libre        { font-family: "lab-vesper-libre"; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Lettertypen-test — kleine letters + A t/m Z</h1>
+  <p class="sub">De pangram in kleine letters plus de hoofdletters A t/m Z, in elk lettertype uit <code>multimedia/fonts/</code>. <a href="lettertypen-test.html">Bekijk ook de versie met gemengde letters</a>.</p>
+
+  <article class="font">
+    <h2>Aldrich <small>Aldrich-Regular.ttf</small></h2>
+    <p class="proef f-aldrich">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-aldrich">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Aleo <small>aleo/Aleo-Regular.otf</small></h2>
+    <p class="proef f-aleo">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-aleo">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Andika <small>Andika-Regular.woff2</small></h2>
+    <p class="proef f-andika">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-andika">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Anita NL semi square <small>Anita NL semi square.ttf</small></h2>
+    <p class="proef f-anita">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-anita">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Arimo <small>arimo/Arimo-Regular.ttf</small></h2>
+    <p class="proef f-arimo">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-arimo">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Ballet <small>Ballet/Ballet-Regular-VariableFont_opsz.ttf</small></h2>
+    <p class="proef f-ballet">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-ballet">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Caladea <small>caladea/Caladea-Regular.ttf</small></h2>
+    <p class="proef f-caladea">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-caladea">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Caramel <small>Caramel/Caramel-Regular.ttf</small></h2>
+    <p class="proef f-caramel">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-caramel">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Carattere <small>charm/Carattere/Carattere-Regular.ttf</small></h2>
+    <p class="proef f-carattere">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-carattere">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Carlito <small>Carlito-Regular.woff2</small></h2>
+    <p class="proef f-carlito">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-carlito">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>ChakraPetch (SemiBold — enige variant) <small>ChakraPetch-SemiBold.ttf</small></h2>
+    <p class="proef f-chakrapetch">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-chakrapetch">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Cinzel <small>Cinzel-Regular.ttf</small></h2>
+    <p class="proef f-cinzel">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-cinzel">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Civil Manuscript <small>civil-manuscript/Civil Manuscript.ttf</small></h2>
+    <p class="proef f-civil-manuscript">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-civil-manuscript">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>ColeoStudio <small>ColeoStudioMS33558-1.001/ColeoStudioMS33558-Regular.ttf</small></h2>
+    <p class="proef f-coleo">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-coleo">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Cormorant Upright <small>CormorantUpright-Regular.ttf</small></h2>
+    <p class="proef f-cormorant-upright">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-cormorant-upright">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Crimson Pro <small>CrimsonPro_Complete/Fonts/WEB/fonts/CrimsonPro-Regular.woff2</small></h2>
+    <p class="proef f-crimson-pro">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-crimson-pro">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Cubellan <small>Cubellan_v_0_7/Cubellan.ttf</small></h2>
+    <p class="proef f-cubellan">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-cubellan">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Digital Numbers <small>digital_numbers/fonts/DigitalNumbers-Regular.ttf</small></h2>
+    <p class="proef f-digital-numbers">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-digital-numbers">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Dot Matrix (Expanded Italic — enige variant) <small>dot_matrix/DotMatrix-ExpandedItalic.otf</small></h2>
+    <p class="proef f-dot-matrix">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-dot-matrix">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Elektrik <small>elektrik/Elektrik.otf</small></h2>
+    <p class="proef f-elektrik">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-elektrik">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Electrolize <small>Electrolize-Regular.ttf</small></h2>
+    <p class="proef f-electrolize">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-electrolize">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Epilogue <small>Epilogue_Complete/Fonts/WEB/fonts/Epilogue-Regular.woff2</small></h2>
+    <p class="proef f-epilogue">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-epilogue">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Expletus Sans <small>ExpletusSans-VariableFont_wght.ttf</small></h2>
+    <p class="proef f-expletus-sans">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-expletus-sans">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Fenix <small>Fenix-Regular.ttf</small></h2>
+    <p class="proef f-fenix">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-fenix">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Foglihten No03 <small>FoglihtenNo03.otf</small></h2>
+    <p class="proef f-foglihten">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-foglihten">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Fontdiner Swanky <small>charm/Fontdiner_Swanky/FontdinerSwanky-Regular.ttf</small></h2>
+    <p class="proef f-fontdiner-swanky">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-fontdiner-swanky">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Gelasio <small>gelasio/gelasio-regular.ttf</small></h2>
+    <p class="proef f-gelasio">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-gelasio">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Goldman <small>Goldman/Goldman-Regular.ttf</small></h2>
+    <p class="proef f-goldman">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-goldman">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Hack (Bold — enige variant) <small>Hack-Bold.ttf</small></h2>
+    <p class="proef f-hack">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-hack">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>JetBrains Mono <small>JetBrainsMono_Complete/Fonts/WEB/fonts/JetBrainsMono-Regular.woff2</small></h2>
+    <p class="proef f-jetbrains-mono">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-jetbrains-mono">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Laverick <small>laverick/Laverick-Regular.ttf</small></h2>
+    <p class="proef f-laverick">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-laverick">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Liberation Serif (Italic — enige variant) <small>LiberationSerif-Italic.ttf</small></h2>
+    <p class="proef f-liberation-serif">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-liberation-serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Literata <small>Literata_Complete/Fonts/WEB/fonts/Literata-Regular.woff2</small></h2>
+    <p class="proef f-literata">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-literata">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Lusitana <small>Lusitana-Regular.ttf</small></h2>
+    <p class="proef f-lusitana">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-lusitana">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Neuton <small>Neuton.ttf</small></h2>
+    <p class="proef f-neuton">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-neuton">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Nordica Advanced <small>nordica-advanced/NordicaAdvancedRegularOL.otf</small></h2>
+    <p class="proef f-nordica">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-nordica">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Orpheus (Bold — enige variant) <small>orpheus/Orpheus Bold.otf</small></h2>
+    <p class="proef f-orpheus">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-orpheus">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Philosopher <small>Philosopher-Regular.ttf</small></h2>
+    <p class="proef f-philosopher">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-philosopher">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Primer Print <small>Primer Print.otf</small></h2>
+    <p class="proef f-primer-print">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-primer-print">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Quantico <small>Quantico-Regular.ttf</small></h2>
+    <p class="proef f-quantico">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-quantico">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Quattrocento <small>quattrocento/quattrocento-v2/Quattrocento-Regular.ttf</small></h2>
+    <p class="proef f-quattrocento">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-quattrocento">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Red Hat Display <small>RedHatDisplay_Complete/Fonts/WEB/fonts/RedHatDisplay-Regular.woff2</small></h2>
+    <p class="proef f-red-hat-display">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-red-hat-display">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Red Rose <small>Red_Rose/static/RedRose-Regular.ttf</small></h2>
+    <p class="proef f-red-rose">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-red-rose">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Rubik Vinyl <small>rubik-vinyl/RubikVinyl-Regular.ttf</small></h2>
+    <p class="proef f-rubik-vinyl">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-rubik-vinyl">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Samuel Morse <small>dot_matrix/Samuel Morse.otf</small></h2>
+    <p class="proef f-samuel-morse">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-samuel-morse">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Science Gothic <small>Science_Gothic/static/ScienceGothic-Regular.ttf</small></h2>
+    <p class="proef f-science-gothic">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-science-gothic">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Slabo 27px <small>Slabo_27px/Slabo27px-Regular.ttf</small></h2>
+    <p class="proef f-slabo">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-slabo">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Tinos <small>tinos/Tinos-Regular.ttf</small></h2>
+    <p class="proef f-tinos">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-tinos">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Tomorrow <small>Tomorrow-Regular.ttf</small></h2>
+    <p class="proef f-tomorrow">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-tomorrow">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+
+  <article class="font">
+    <h2>Vesper Libre <small>Vesper_Libre/VesperLibre-Regular.ttf</small></h2>
+    <p class="proef f-vesper-libre">qua xiaomi chef-volger, pa's wijze lynx bezag vroom het fikse aquaduct.</p>
+    <p class="kap f-vesper-libre">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  </article>
+</div>
+</body>
+</html>
