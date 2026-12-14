@@ -48,6 +48,10 @@ Alleen nodig als de klant actief verkoopt aan consumenten buiten Nederland.
 - [ ] Test met een echte schermlezer: NVDA (Windows) of Orca (Linux), en VoiceOver op een iPhone.
 - [ ] Liefst ook één echte gebruiker met een beperking laten meekijken.
 - [ ] Zoom tot 400%: niets valt weg en er is geen horizontaal scrollen.
+- [ ] Knopstijlen (illustrator, paneel Knopstijl): de contrastindicator is voor elke stijl groen. Tekst op vlak en hover ≥ 4,5:1, focusring ≥ 3:1. Op lichte rijen een dekkende stijl (zoals `op-licht`), geen glas.
+- [ ] Glas per rij: tekst op glaspanelen haalt 4,5:1, ook op de lichtste plek van de foto (glasdekking ≥ 0,7 bij een witte sluier).
+- [ ] Geen tekstopmaak in de site-CSS: zoek op `[data-role` en `.tekst-div` met `color`, `font-*`, `letter-spacing` of `text-transform`. Alleen de rol `menu` mag daar.
+- [ ] Voorleesknop: staat bij een eerste bezoek uit, gaat aan na een klik, en Esc stopt het voorlezen.
 
 ## 8. Vertalingen (als de site meertalig is)
 - [ ] Nieuwe teksten vertaald. Het EN-blad meldt "0 nog niet vertaald".

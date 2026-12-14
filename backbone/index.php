@@ -22,9 +22,12 @@
     <link rel="stylesheet" href="scripts/cat.css?v=1796450627" />
     <link rel="stylesheet" href="scripts/cat-prisma.css?v=1796450627" />
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1796450627" />
-    <link rel="stylesheet" href="scripts/campo-hero.css?v=9" />
-    <link rel="stylesheet" href="scripts/cat-text.css?v=1" />
+    <link rel="stylesheet" href="scripts/cat-text.css?v=2" />
+    <link rel="stylesheet" href="scripts/dataroles.css?v=1" />
 <!-- @examples-css-end -->
+    <link rel="stylesheet" href="scripts/voorlees.css?v=1" />
+    <!-- site-eigen opmaak (rijen, glas, hero); laadt als laatste. Tekstopmaak komt uit dataroles.css. -->
+    <link rel="stylesheet" href="scripts/site.css?v=1" />
   </head>
   <body>
     <!-- Skiplink (WCAG 2.4.1): href wijst naar de eerste inhoudsrij na het menu; die rij krijgt tabindex="-1". -->
@@ -53,6 +56,12 @@
 <section class="sectie sectie--hero-kop" id="s1" aria-label="Menu over hero">
   <div class="inhoud"></div>
 </section>
+<!-- Voorleesknop (scripts/voorlees.js): staat standaard uit; eerst tikken, dan leest elke tekst zichzelf voor. -->
+<button type="button" class="voorlees-knop" data-voorlees-knop>
+  <span class="voorlees-knop__icoon" aria-hidden="true">🔊</span>
+  <span id="VL-welkom" data-voorlees-als="uit" data-role="txt" class="tekst-div">Welkom, klik op een tekst om deze te beluisteren</span>
+  <span id="VL-uit" data-voorlees-als="aan" hidden data-role="txt" class="tekst-div">Voorlezen staat aan. Klik hier om te stoppen</span>
+</button>
 <section class="sectie" id="s2" tabindex="-1">
 <div class="gridshell gridshell--g01" style="--g01-kol-menu-w: 288; --g01-kol-gal-w: 700">
               <aside class="cel kolom kolom--menu"></aside>
@@ -69,14 +78,14 @@
             aria-label="Hero">
             <div class="hero-paneel hero-paneel--0 is-zichtbaar" data-hero-paneel>
               <h1 class="hero-paneel__glas hero-paneel__tagline">
-                <span id="PR1-tagline" class="tekst-div" data-role="kop">Tagline van het bedrijf</span>
+                <span id="PR1-tagline" class="tekst-div" data-role="ptxt">Tagline van het bedrijf</span>
               </h1>
               <p class="hero-paneel__glas hero-paneel__extra" data-hero-blok="1">
-                <span id="PR1-links-1" class="tekst-div" data-role="txt">Korte tekst links
+                <span id="PR1-links-1" class="tekst-div" data-role="ptxt">Korte tekst links
 (meerdere regels mogelijk)</span>
               </p>
               <p class="hero-paneel__glas hero-paneel__extra" data-hero-blok="2">
-                <span id="PR1-rechts-1" class="tekst-div" data-role="txt">Korte tekst rechts
+                <span id="PR1-rechts-1" class="tekst-div" data-role="ptxt">Korte tekst rechts
 (meerdere regels mogelijk)</span>
               </p>
             </div>
@@ -120,5 +129,6 @@
       <div></div>
     </div>
     <script type="module" src="scripts/app.js?v=1796622335"></script>
+    <script type="module" src="scripts/voorlees.js?v=1"></script>
   </body>
 </html>

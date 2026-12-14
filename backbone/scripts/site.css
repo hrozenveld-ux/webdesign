@@ -1,0 +1,252 @@
+/* ==========================================================================
+ * site.css — site-eigen opmaak van de backbone (sjabloon voor een nieuwe site)
+ * ==========================================================================
+ * Opgezet naar het voorbeeld van websites/camporosas/scripts/campo.css (14-12-2026),
+ * met neutrale namen (--site-…). Vervangt het oude campo-hero.css.
+ * Hernoem bij een nieuwe site gerust naar <site>.css en --<site>-…; laadt als laatste stylesheet.
+ *
+ *   1. GLOBAAL ........ variabelen: glas, sluier, lijn, hoek
+ *   2. BOUWSTENEN ..... rij-opbouw, varianten licht/donker/foto, glaspaneel, knop
+ *   3. HERO ........... glaspaneel, plek per hero-beeld
+ *
+ * Regels (zie ook OVERDRACHT-BACKBONE.md):
+ * - Tekstopmaak (lettertype, grootte, kleur, spatiëring, hoofdletters, regelhoogte) komt
+ *   ALLEEN uit scripts/dataroles.css (data-role). Hier staan opbouw en vlakken.
+ *   Contrast regel je met het vlak eronder, niet met de tekstkleur.
+ * - Knoppen: data-knop="primair|op-licht|…"; alle knopopmaak staat in dataroles.css (@knop),
+ *   beheerd in de illustrator (Knopstijl). Hier geen knopopmaak.
+ * - Maten volgens ai/docs/css-methodiek.txt: --xw / --yh / --fh.
+ * ========================================================================== */
+
+
+/* ==========================================================================
+ * 1. GLOBAAL
+ * ========================================================================== */
+
+/* ---------- 1a. variabelen: glas, sluier, lijndikte, hoekafronding ----------
+   → Glas per rij instelbaar in de illustrator (links: "Glas"): die zet --glas-dekking (0–1)
+     en --glas-blur-mil (× --xw) in de style van de rij. Zonder eigen waarde gelden de
+     standaarden hieronder. Knopstijlen met "volgt het glas van de rij" gebruiken dezelfde
+     --glas-dekking en --glas-blur-mil.
+   → Dekking ≥ 0,7 nodig voor AA (4,5:1) met lichte tekst op een witte sluier. */
+
+:root {
+  --site-glas-rgb: 30 41 59;
+  --site-glas-dekking: 0.7;
+  --site-glas-hero-dekking: var(--site-glas-dekking);  /* hero-glasblokken (3b) */
+  --site-glas-rij-dekking: var(--site-glas-dekking);   /* glaspanelen in fotorijen (2d) */
+  --site-glas-blur-mil: 3;
+  --site-sluier-kleur: #1e293b;      /* standaard-sluier van fotorijen (2d) */
+  --site-sluier-dekking: 0.55;
+  --site-licht: #f4f5f7;
+  --site-donker: #1e293b;
+  --site-lijn: calc(var(--fh) * 0.06);
+  --site-hoek: calc(var(--fh) * 0.5);
+}
+
+
+/* ==========================================================================
+ * 2. BOUWSTENEN — gedeeld door alle inhoudsrijen
+ *    Markup: <section class="rij rij--licht|rij--donker|rij--foto" id="PR<n>">
+ *              <div class="rij__binnen"> … <p class="rij__actie"><a data-knop="…">…</a></p>
+ * ========================================================================== */
+
+/* ---------- 2a. rij: opbouw ----------
+   → .rij__binnen = breedte (900 mil) en binnenmarge van elke rij. */
+
+.rij {
+  position: relative;
+  box-sizing: border-box;
+  scroll-margin-top: var(--menubalk-h, 0px);
+}
+
+.rij__binnen {
+  box-sizing: border-box;
+  width: calc(var(--xw) * 900);
+  max-width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--yh) * 28);
+  padding: calc(var(--yh) * 64) calc(var(--xw) * 36);
+  text-align: center;
+}
+
+/* :where() = specificiteit 0, zodat marges per onderdeel wél gelden. */
+:where(.rij) :where(p, h2, h3, ul, figure) {
+  margin: 0;
+}
+
+.rij__actie {
+  margin-top: calc(var(--yh) * 8);
+}
+
+.rij__actie--rij {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--fh) * 0.8);
+}
+
+/* ---------- 2b. variant licht ----------
+   → Knoppen hier: data-knop="op-licht" (dekkend). Glas over licht haalt geen 4,5:1. */
+
+.rij--licht {
+  background: var(--site-licht);
+}
+
+/* ---------- 2c. variant donker ---------- */
+
+.rij--donker {
+  background: var(--site-donker);
+}
+
+/* ---------- 2d. variant foto met glaspanelen (zoals de hero) ----------
+   → Foto per rij: .rij--<naam> { background-image: var(--rij-sluier), url(…); }
+   → Sluier en rand per rij instelbaar (illustrator links: "Glas"):
+     --rij-veil-kleur (hex), --rij-veil-dekking (0–1), --rij-rand-mil (× --xw), --rij-rand-kleur.
+     Zonder eigen waarde: donkere sluier (--site-sluier-*, 1a) en geen rand.
+   → Tekst staat op .rij__paneel; tekstkleur uit de data-role (bijv. ptxt). */
+
+.rij--foto {
+  --rij-sluier: linear-gradient(var(--rij-veil-mix), var(--rij-veil-mix));
+  --rij-veil-mix: color-mix(in srgb, var(--rij-veil-kleur, var(--site-sluier-kleur)) calc(var(--rij-veil-dekking, var(--site-sluier-dekking)) * 100%), transparent);
+  background-color: var(--site-donker);
+  background-image: var(--rij-sluier);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 calc(var(--rij-rand-mil, 0) * var(--xw)) var(--rij-rand-kleur, transparent);
+}
+
+.rij__paneel {
+  box-sizing: border-box;
+  padding: calc(var(--fh) * 1.4) calc(var(--fh) * 1.6);
+  background: rgb(var(--site-glas-rgb) / var(--glas-dekking, var(--site-glas-rij-dekking)));
+  backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--site-glas-blur-mil)))) saturate(1.1);
+  -webkit-backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--site-glas-blur-mil)))) saturate(1.1);
+  border: var(--site-lijn) solid rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 var(--site-lijn) 0 rgb(255 255 255 / 0.14);
+  border-radius: var(--site-hoek);
+}
+
+/* ---------- 2e. knop ----------
+   → Geen knopopmaak hier: zie dataroles.css (@knop primair / op-licht).
+   → Markup: <a data-knop="primair" href="…"><span id="PR<n>-…-knop" class="tekst-div">Tekst</span></a>
+     Echte <a> of <button>, nooit een div met klik-handler. */
+
+/* ---------- 2f. staand scherm ---------- */
+
+@media (orientation: portrait) {
+  .rij__binnen {
+    padding: calc(var(--yh) * 40) calc(var(--xw) * 40);
+  }
+
+  .rij__paneel {
+    padding: calc(var(--fh) * 1) calc(var(--fh) * 0.9);
+  }
+}
+
+
+/* ==========================================================================
+ * 3. HERO — één glaspaneel, plek en tekst per hero-beeld
+ *    (beelden, sluier en wisseltijd staan als style="--hero-…" op de hero in index.php)
+ * ========================================================================== */
+
+/* ---------- 3a. paneel ----------
+   → Ook zonder hero-beelden (dan zet hero.js geen .podium-hero) staat het paneel in de hero.
+     Dubbele klasse: wint van ".podium-hero > :not(.podium-hero__bg) { position: relative }" (standaard.css). */
+
+.geen-leeg[data-podium-hero] {
+  position: relative;
+}
+
+.geen-leeg[data-podium-hero] > .hero-paneel.hero-paneel {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--fh) * 0.45);
+  width: max-content;
+  max-width: calc(100% - var(--fh) * 2.5);
+  margin: 0;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* ---------- 3b. glasblokken ----------
+   → Doorzichtigheid/vervaging: illustrator "Glas" op de hero-rij, of 1a.
+     Tekstopmaak: data-role (ptxt) in dataroles.css. */
+
+.hero-paneel__glas {
+  display: block;
+  margin: 0;
+  /* Het paneel laat kliks door, de glasblokken niet: anders vindt voorlees.js hier niets. */
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: calc(var(--fh) * 0.9) calc(var(--fh) * 1.15);
+  background: rgb(var(--site-glas-rgb) / var(--glas-dekking, var(--site-glas-hero-dekking)));
+  backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--site-glas-blur-mil)))) saturate(1.1);
+  -webkit-backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, var(--site-glas-blur-mil)))) saturate(1.1);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  border-radius: var(--site-hoek);
+}
+
+/* Een blok dat niet aan de beurt is, is alleen VISUEEL weg: schermlezers lezen tagline
+   en beide blokken altijd (geen display:none, dat haalt het uit de toegankelijkheidsboom). */
+.hero-paneel:not(.hero-paneel--1) > [data-hero-blok="1"],
+.hero-paneel:not(.hero-paneel--2) > [data-hero-blok="2"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hero-paneel__extra .tekst-div {
+  white-space: pre-line;
+}
+
+/* ---------- 3c. positie per hero-beeld ----------
+   → .hero-paneel--0 / --1 / --2 = plek bij hero-beeld 1 / 2 / 3. */
+
+.hero-paneel--0 {
+  top: 46%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+
+.hero-paneel--1 {
+  top: calc(var(--fh) * 1.25);
+  left: calc(var(--fh) * 1.25);
+  right: auto;
+  bottom: auto;
+  transform: none;
+}
+
+.hero-paneel--2 {
+  top: 54%;
+  left: auto;
+  right: calc(var(--fh) * 2);
+  bottom: auto;
+  transform: none;
+}
+
+/* Laptop: tagline één regel. */
+@media (min-width: 1024px) {
+  .hero-paneel__tagline {
+    white-space: nowrap;
+  }
+}

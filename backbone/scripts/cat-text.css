@@ -530,11 +530,10 @@ html.fontlab-page.fontlab--ingebouwd .fontlab__schuif {
   letter-spacing: 0.08em;
 }
 
-/* Bron-HTML met data-role="kop|sub|txt": lettertype volgt de rolstijl (vars via text-roles.js) */
-[data-role="kop"]:not(.fontlab-deel),
-[data-role="sub"]:not(.fontlab-deel),
-[data-role="subkop"]:not(.fontlab-deel),
-[data-role="txt"]:not(.fontlab-deel) {
+/* Bron-HTML met data-role="kop|sub|txt": lettertype volgt de rolstijl (vars via text-roles.js).
+   :where() = specificiteit 0: dataroles.css (laadt later) wint altijd, ook het vangnet @role-basis.
+   Zonder :where() kreeg een rol zonder eigen blok hier het CAT-font (--lab-font-family). */
+:where([data-role="kop"], [data-role="sub"], [data-role="subkop"], [data-role="txt"]):where(:not(.fontlab-deel)) {
   font-family: var(--lab-font-family, inherit);
   font-weight: var(--lab-font-weight, inherit);
   letter-spacing: var(--lab-letter-spacing, inherit);

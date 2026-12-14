@@ -14,7 +14,7 @@
     <!-- @examples-css-start -->
     <link rel="stylesheet" href="scripts/standaard.css?v=1797030000">
     <link rel="stylesheet" href="scripts/cam.css?v=1796281860">
-    <link rel="stylesheet" href="scripts/cat-text.css?v=1">
+    <link rel="stylesheet" href="scripts/cat-text.css?v=2">
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
     <link rel="stylesheet" href="scripts/dataroles.css?v=1797256514">
 <!-- @examples-css-end -->

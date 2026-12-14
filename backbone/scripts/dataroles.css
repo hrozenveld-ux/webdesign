@@ -1,0 +1,135 @@
+/* dataroles.css — gedeelde opmaak per data-role én per knopstijl (data-knop); de illustrator schrijft de @role- en @knop-blokken.
+ * Handwerk mag; de illustrator herkent het aan de #hash en vraagt dan samenvoegen/overschrijven.
+ * Backbone-start (14-12-2026): basisblokken uit Campo Rosas, plus neutrale startpunten
+ * (rol ptxt = tekst op een donker glaspaneel, knopstijlen primair = glas, op-licht = dekkend).
+ * Pas kleuren en lettertypen aan in de illustrator (Tekstrollen / Knopstijl), niet in de site-CSS. */
+
+/* @role-basis
+   Vangnet voor élke data-role, ook nieuwe: tekst erft niets van de ouder (rij, kop, paneel).
+   :where() = specificiteit 0, dus elk rolblok hieronder wint; een rol zonder blok valt terug
+   op deze neutrale waarden in plaats van op de opmaak van de plek waar hij staat.
+   "menu" is uitgezonderd tot die rol(len) een eigen blok hebben (menubalk stuurt die nu nog). */
+:where([data-role]:not([data-role="menu" i])) {
+  font-family: system-ui, sans-serif;
+  font-size: var(--fh);
+  font-weight: 400;
+  font-style: normal;
+  color: rgb(0, 0, 0);
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.4;
+}
+/* De ouder (p, h2, h3, a …) telt niet mee voor de regelhoogte: alleen die van de rol. */
+:where(:has(> [data-role]:not([data-role="menu" i]))) {
+  line-height: 0;
+}
+/* @role-basis-end */
+
+/* @knop-basis
+   Vangnet voor elke knop (data-knop="naam"): vorm, gedrag en minimale aanraakmaat.
+   :where() = specificiteit 0, dus elk @knop-blok hieronder wint. */
+:where([data-knop]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  appearance: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+:where([data-knop]):disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+/* Tekst in een knop volgt de knopstijl, ook als hij (nog) een data-role heeft:
+   (0,3,0) wint van een rolblok (0,2,0); een #id-uitzondering wint nog steeds. */
+:root [data-knop] [data-role] {
+  font: inherit;
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([data-knop]) {
+    transition: none;
+  }
+}
+/* @knop-basis-end */
+
+/* @role ptxt #6e98f3af */
+:root [data-role="ptxt" i] {
+  font-family: system-ui, sans-serif;
+  font-size: var(--fh);
+  font-weight: 400;
+  font-style: normal;
+  color: rgb(255, 255, 255);
+  -webkit-text-fill-color: rgb(255, 255, 255);
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.4;
+}
+/* @role-end ptxt */
+
+/* @knop primair #f9ebe5f5 */
+/* @knop-data {"tekst":{"font":"system-ui","grootte":0.8,"gewicht":600,"kleur":"#ffffff","spatie":0.04,"hoofdletters":false},"vlak":{"kleur":"#1e293b","dekking":0.7,"volgtRijGlas":true,"blur":3},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.24,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#ffffff","tekst":"#1e293b"},"focus":{"kleur":"#ffffff","dikte":0.12,"afstand":0.2},"ondergrond":"glas-foto"} */
+:root [data-knop="primair" i] {
+  font-family: system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 600;
+  font-style: normal;
+  color: #ffffff;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: rgb(30 41 59 / var(--glas-dekking, 0.7));
+  backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, 3)));
+  -webkit-backdrop-filter: blur(calc(var(--xw) * var(--glas-blur-mil, 3)));
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.24);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="primair" i]:hover {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+:root [data-knop="primair" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #ffffff;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end primair */
+
+/* @knop op-licht #268a4fa9 */
+/* @knop-data {"tekst":{"font":"system-ui","grootte":0.8,"gewicht":600,"kleur":"#ffffff","spatie":0.04,"hoofdletters":false},"vlak":{"kleur":"#1e293b","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#1e293b","dekking":1,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#334155","tekst":"#ffffff"},"focus":{"kleur":"#1e293b","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+:root [data-knop="op-licht" i] {
+  font-family: system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 600;
+  font-style: normal;
+  color: #ffffff;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #1e293b;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid #1e293b;
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="op-licht" i]:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+:root [data-knop="op-licht" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #1e293b;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end op-licht */
