@@ -1,6 +1,6 @@
 /* service worker — podium PWA shell (zie PWA.md) */
 
-const CACHE = "pwa-shell-v22";
+const CACHE = "pwa-shell-v23";
 const PRECACHE = [
   "./",
   "./index.php",
