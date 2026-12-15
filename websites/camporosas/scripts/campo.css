@@ -965,7 +965,7 @@ body,
 /* ==========================================================================
  * 10. PR7 — CONTACT + FORMULIER — variant licht (2b)
  *     Velden: wit vlak met taupe rand (rand 4,8:1 tegen #f0e8e0, 1.4.11), tekst #120c10.
- *     Lettergrootte = --fh (heeft een ondergrens van 1rem, dus geen inzoomen op iOS).
+ *     Lettergrootte = 0,8 × --fh (normaal formaat); staand scherm --fh (ondergrens 1rem, geen iOS-zoom).
  *     Bovenaan drie knoppen (mail, bel, WhatsApp: 2a .rij__actie--rij + 2e), daaronder het formulier.
  * ========================================================================== */
 
@@ -1008,10 +1008,10 @@ body,
 .contact textarea {
   box-sizing: border-box;
   width: 100%;
-  padding: calc(var(--fh) * 0.55) calc(var(--fh) * 0.7);
+  padding: calc(var(--fh) * 0.35) calc(var(--fh) * 0.55);
   font: inherit;
-  font-size: var(--fh);
-  line-height: 1.4;
+  font-size: calc(var(--fh) * 0.8);
+  line-height: 1.35;
   color: var(--campo-paneel);
   background: #ffffff;
   border: calc(var(--fh) * 0.08) solid var(--campo-taupe);
@@ -1020,7 +1020,7 @@ body,
 
 .contact textarea {
   resize: vertical;
-  min-height: calc(var(--fh) * 8);
+  min-height: calc(var(--fh) * 6);
 }
 
 .contact input:focus-visible,
@@ -1095,6 +1095,11 @@ body,
 @media (orientation: portrait) {
   .contact {
     padding: calc(var(--fh) * 1) calc(var(--fh) * 0.9);
+  }
+  /* Op de telefoon blijft de veldtekst --fh (ondergrens 1rem): kleiner laat iOS inzoomen. */
+  .contact input,
+  .contact textarea {
+    font-size: var(--fh);
   }
 }
 

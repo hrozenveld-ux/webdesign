@@ -48,9 +48,8 @@ RedirectMatch 404 "/php/(config[^/]*|catalogus)\.php$"
   RewriteEngine On
   # /en → /en/
   RewriteRule ^[a-z]{2}$ %{REQUEST_URI}/ [R=301,L]
-  # Home (/ en /en/). /index.php zonder pagina = werkweergave met alle pagina's (illustrator, taalblad; noindex).
-  RewriteRule ^$ scripts/taal-render.php?taal=nl&pagina=home [QSA,END]
-  RewriteRule ^index\.php$ scripts/taal-render.php?taal=nl [QSA,END]
+  # Home (/, /index.php en /en/). /index.php?alles=1 = werkweergave met alle pagina's (illustrator, taalblad; noindex).
+  RewriteRule ^(?:index\.php)?$ scripts/taal-render.php?taal=nl&pagina=home [QSA,END]
   RewriteRule ^([a-z]{2})/(?:index\.php)?$ scripts/taal-render.php?taal=$1&pagina=home [QSA,END]
   # Eigen pagina's uit hetzelfde sjabloon (data-pagina in index.php): /bruidswerk/, /en/bruidswerk/
   RewriteCond %{REQUEST_FILENAME} !-f

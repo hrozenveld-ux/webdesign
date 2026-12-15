@@ -57,7 +57,7 @@ export async function laadPodiumRijInhoud(siteId, target) {
 async function laadPodiumRijInhoudClient(siteId, target) {
   const siteBase = siteBasePad(siteId);
   const bases = [
-    siteUrl(`${siteId}/index.php`),
+    siteUrl(`${siteId}/index.php?alles=1`), // alles=1: alle pagina's (taal-render werkweergave)
     siteUrl(`${siteId}/index.html`),
   ];
   let raw = null;

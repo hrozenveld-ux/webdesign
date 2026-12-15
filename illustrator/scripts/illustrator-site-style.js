@@ -129,7 +129,7 @@ function leesStijlen(siteId) {
       },
       { once: true },
     );
-    frame.src = siteUrl(`${siteId}/index.php`).href;
+    frame.src = siteUrl(`${siteId}/index.php?alles=1`).href;
     document.body.append(frame);
   });
 }
@@ -167,7 +167,7 @@ async function cssLijstVoorSite(siteId) {
     "scripts/standaard.css",
   ];
   if (!lijst.length) {
-    const indexHtml = await tekstVan(siteUrl(`${siteId}/index.php`).href);
+    const indexHtml = await tekstVan(siteUrl(`${siteId}/index.php?alles=1`).href);
     if (indexHtml) {
       const doc = new DOMParser().parseFromString(indexHtml, "text/html");
       for (const link of doc.querySelectorAll('link[rel="stylesheet"][href]')) {

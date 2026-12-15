@@ -34,7 +34,7 @@ export async function laadSites() {
  */
 async function haalSiteIndexHtml(siteId) {
   const bases = [
-    siteUrl(`${siteId}/index.php`),
+    siteUrl(`${siteId}/index.php?alles=1`), // alles=1: alle pagina's (taal-render werkweergave)
     siteUrl(`${siteId}/index.html`),
   ];
   for (const url of bases) {

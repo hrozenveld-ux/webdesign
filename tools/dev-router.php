@@ -55,7 +55,7 @@ if ($cspAan && $isSitePagina) {
 
 /* ---------- Taal- en pagina-URL's, zelfde regels als .htaccess / nginx ----------
  * /websites/<site>/            → <site>/scripts/taal-render.php?taal=nl&pagina=home
- * /websites/<site>/index.php   → idem zonder pagina (werkweergave: alle pagina's, voor de illustrator)
+ * /websites/<site>/index.php   → idem (home); ?alles=1 = werkweergave met alle pagina's (illustrator)
  * /websites/<site>/en/         → ?taal=en&pagina=home  (/en zonder slash → 301)
  * /websites/<site>/bruidswerk/ → ?taal=nl&pagina=bruidswerk, /en/bruidswerk/ → ?taal=en&pagina=…
  *                                (een echte map met die naam gaat voor)
@@ -78,11 +78,16 @@ if (preg_match('#^/((?:websites/[a-z0-9_-]+)|backbone)(/.*)?$#', $pad, $tm)) {
         return true;
     };
     if (is_file($render)) {
+        if ($rest === '') {
+            // /websites/<site> zonder slash: php -S zou index.php rauw serveren (alle pagina's, kapotte paden).
+            header('Location: ' . $sitePad, true, 301);
+            return true;
+        }
         if ($rest === '/') {
             return $start('nl', 'home');
         }
         if ($rest === '/index.php') {
-            return $start('nl', '');
+            return $start('nl', 'home');
         }
         if (preg_match('#^/([a-z]{2})(/.*)?$#', $rest, $lm) && !is_dir($siteMap . '/' . $lm[1])) {
             $taal = $lm[1];

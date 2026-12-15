@@ -34,9 +34,9 @@ location ~ /php/(config[^/]*|catalogus)\.php$ { return 404; }
 # Taal-URL's (fase 4) — regexen met { } moeten tussen "aanhalingstekens" in nginx.
 # Taal-URL's (fase 4): / = Nederlands, /en/ = Engels — scripts/taal-render.php
 # (een taal bestaat zodra i18n/text.<taal>.json er is; anders geeft de renderer 404)
-# / = home; /index.php zonder pagina = werkweergave met alle pagina's (illustrator, noindex)
+# / en /index.php = home; /index.php?alles=1 = werkweergave met alle pagina's (illustrator, noindex)
 location = / { rewrite ^ /scripts/taal-render.php?taal=nl&pagina=home last; }
-location = /index.php { rewrite ^ /scripts/taal-render.php?taal=nl last; }
+location = /index.php { rewrite ^ /scripts/taal-render.php?taal=nl&pagina=home last; }
 location ~ "^/([a-z]{2})$" { return 301 /$1/; }
 location ~ "^/(?<taal>[a-z]{2})/(?:index\.php)?$" { rewrite ^ /scripts/taal-render.php?taal=$taal&pagina=home last; }
 # Eigen pagina's (data-pagina in index.php): /bruidswerk/ en /en/bruidswerk/; een map met eigen index gaat voor

@@ -79,6 +79,14 @@
         "role": "txt",
         "text": "Bruidsboeket, corsages en tafelstukken van zijdebloemen, te huur of te koop"
     },
+    "HD-omschrijving-contact": {
+        "role": "txt",
+        "text": "Maak een afspraak of stel je vraag aan Campo Rosas in Oude Pekela"
+    },
+    "HD-omschrijving-over": {
+        "role": "txt",
+        "text": "Wie Campo Rosas is en hoe wij zijdebloemen maken"
+    },
     "HD-omschrijving-rouwwerk": {
         "role": "txt",
         "text": "Rouwstukken en rouwboeketten van zijdebloemen, met rust en zorg gemaakt"
@@ -94,6 +102,14 @@
     "HD-titel-bruidswerk": {
         "role": "txt",
         "text": "Bruidswerk | Campo Rosas"
+    },
+    "HD-titel-contact": {
+        "role": "txt",
+        "text": "Contact | Campo Rosas"
+    },
+    "HD-titel-over": {
+        "role": "txt",
+        "text": "Over ons | Campo Rosas"
     },
     "HD-titel-rouwwerk": {
         "role": "txt",
@@ -243,34 +259,6 @@
         "role": "txt",
         "text": "Elke maand een nieuwe compositie. Het vorige stuk nemen we mee."
     },
-    "PR3-boven": {
-        "role": "sub",
-        "text": "Voor particulieren"
-    },
-    "PR3-bruid-kop": {
-        "role": "sub",
-        "text": "Bruidswerk"
-    },
-    "PR3-bruid-kort": {
-        "role": "txt",
-        "text": "Boeketten en decoratie voor jullie trouwdag"
-    },
-    "PR3-kop": {
-        "role": "kop",
-        "text": "Bloemen voor de momenten die ertoe doen"
-    },
-    "PR3-lead": {
-        "role": "txt",
-        "text": "Zijden bloemen blijven mooi, de hele dag en lang daarna. Wij maken ze op maat, voor een feest of als laatste groet."
-    },
-    "PR3-rouw-kop": {
-        "role": "sub",
-        "text": "Rouwwerk"
-    },
-    "PR3-rouw-kort": {
-        "role": "txt",
-        "text": "Bloemstukken voor een afscheid"
-    },
     "PR4-boven": {
         "role": "sub",
         "text": "Abonnementen"
@@ -352,7 +340,7 @@
         "text": "Een greep uit ons werk"
     },
     "PR6-boven": {
-        "role": "ptxt",
+        "role": "sub",
         "text": "Over Campo Rosas"
     },
     "PR6-knop": {

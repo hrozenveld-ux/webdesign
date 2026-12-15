@@ -365,7 +365,7 @@ function pageCandidates(mod) {
 async function fetchSiteHtml(mod) {
   for (const name of pageCandidates(mod)) {
     try {
-      const r = await fetch(new URL(`../${name}?actueel=${Date.now()}`, location.href), { cache: "reload" });
+      const r = await fetch(new URL(`../${name}?alles=1&actueel=${Date.now()}`, location.href), { cache: "reload" });
       if (r.ok) return await r.text();
     } catch {
       /* volgende */

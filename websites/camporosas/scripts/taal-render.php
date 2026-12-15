@@ -7,8 +7,8 @@ declare(strict_types=1);
  *              /            → ?taal=nl  (brontaal, index.php ongewijzigd + kop/wisselaar)
  *              /en/         → ?taal=en  (index.php + i18n/text.en.json)
  *              /bruidswerk/ → ?taal=nl&pagina=bruidswerk, /en/bruidswerk/ → ?taal=en&pagina=…
- *              /            → ook &pagina=home; /index.php zonder pagina = het hele sjabloon
- *                             (werkweergave voor illustrator en taalblad, noindex)
+ *              / en /index.php → &pagina=home
+ *              /index.php?alles=1 → het hele sjabloon (werkweergave voor illustrator en taalblad, noindex)
  * doel:      index.php blijft het enige (Nederlandse) sjabloon. Per taal:
  *              - teksten per id uit i18n/text.<taal>.json (zelfde logica als i18n-export,
  *                ontbrekend id → Nederlands blijft staan)
@@ -440,6 +440,9 @@ function taal_param(string $naam, string $standaard): string
 
 $taal = taal_param('taal', TAAL_BRON);
 $pagina = taal_param('pagina', '');
+if ((string) ($_GET['alles'] ?? '') === '1') {
+    $pagina = '';   // werkweergave: alle pagina's tegelijk (illustrator, taalblad)
+}
 if (!preg_match('/^[a-z]{2}$/', $taal) || !in_array($taal, taal_talen($siteRoot), true)
     || ($pagina !== '' && !preg_match(TAAL_PAGINA_RE, $pagina))) {
     http_response_code(404);
@@ -469,6 +472,6 @@ header('Content-Type: text/html; charset=utf-8');
 header('Content-Language: ' . $taal);
 header('Vary: Accept-Encoding');
 if ($pagina === '') {
-    header('X-Robots-Tag: noindex');   // /index.php = werkweergave met alle pagina's tegelijk
+    header('X-Robots-Tag: noindex');   // ?alles=1 = werkweergave met alle pagina's tegelijk
 }
 echo $uit;
