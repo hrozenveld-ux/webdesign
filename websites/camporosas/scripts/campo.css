@@ -1296,7 +1296,8 @@ body,
 
 /* ==========================================================================
  * 13. PR11 — REELS + VERKOOPTEKST (home, direct onder de hero) — variant licht (2b)
- *     Links een staande video (9:16) die wisselt (scripts/campo-reels.js), rechts tekst + knoppen.
+ *     Links een staande video (9:16) die wisselt (scripts/campo-reels.js), met pauze- en geluidicoon
+ *     óp de video; rechts tekst + knoppen.
  *     Zonder video's: het posterbeeld als plaatshouder (zelfde maat).
  * ========================================================================== */
 
@@ -1341,47 +1342,72 @@ body,
   display: none;
 }
 
-/* ---------- 13c. knoppen onder de video (pauze, volgende) ----------
-   → Sober: licht vlak met taupe rand; aanraakdoel ≥ 44px. */
+/* ---------- 13c. iconen óp de video (pauze, geluid) ----------
+   → Twee ronde lichte glasknopjes rechtsonder in het videovlak; icoon taupe (≥ 4,5:1 op wit glas).
+     De knoptekst is visueel verborgen (knopnaam voor schermlezers). Aanraakdoel ≥ 2,75rem (44px). */
 
-.reels__knoppen {
+.reels__iconen {
+  position: absolute;
+  right: calc(var(--fh) * 0.5);
+  bottom: calc(var(--fh) * 0.5);
   display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--fh) * 0.5);
-  margin-top: calc(var(--fh) * 0.6);
+  gap: calc(var(--fh) * 0.35);
 }
 
-.reels__knoppen[hidden],
-.reels__knop[hidden] {
+.reels__iconen[hidden] {
   display: none;
 }
 
-.reels__knop {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--fh) * 0.4);
-  min-height: max(calc(var(--xw) * 35), 2.75rem);
-  padding: calc(var(--fh) * 0.3) calc(var(--fh) * 0.7);
-  font: inherit;
-  color: inherit;
-  background: rgb(255 255 255 / 0.7);
-  border: var(--campo-lijn) solid var(--campo-taupe);
-  border-radius: var(--campo-hoek);
+.reels__icoonknop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: max(calc(var(--fh) * 1.4), 2.75rem);
+  aspect-ratio: 1;
+  padding: 0;
+  color: var(--campo-taupe);
+  background: rgb(255 255 255 / 0.85);
+  border: var(--campo-lijn) solid rgb(110 99 93 / 0.5);
+  border-radius: 50%;
   cursor: pointer;
+  -webkit-backdrop-filter: blur(calc(var(--xw) * 3));
+  backdrop-filter: blur(calc(var(--xw) * 3));
 }
 
-.reels__knop:hover {
+.reels__icoonknop:hover {
+  color: var(--campo-roze);
   background: #ffffff;
 }
 
-.reels__knop:focus-visible {
+.reels__icoonknop:focus-visible {
   outline: calc(var(--campo-lijn) * 3) solid var(--campo-roze);
   outline-offset: calc(var(--campo-lijn) * 2);
 }
 
-.reels__icoon[hidden],
-.reels__knop [data-reels-als][hidden] {
+.reels__svg {
+  width: 55%;
+  height: 55%;
+  fill: currentColor;
+}
+
+.reels__svg[hidden],
+.reels__naam[hidden] {
   display: none;
+}
+
+/* Knopnaam: niet zichtbaar, wel voorgelezen (zelfde techniek als de honeypot, geen px). */
+.reels__naam {
+  position: absolute;
+  width: 1vw;
+  height: 1vw;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tikken op de video pauzeert (campo-reels.js). */
+.reels__video {
+  cursor: pointer;
 }
 
 /* ---------- 13c2. bronregel onder de video (tijdelijke Pexels-beelden) ---------- */
@@ -1432,8 +1458,7 @@ body,
     margin-inline: auto;
     order: 2;
   }
-  .reels__tekst .rij__actie--rij,
-  .reels__knoppen {
+  .reels__tekst .rij__actie--rij {
     justify-content: center;
   }
   .reels__punten {

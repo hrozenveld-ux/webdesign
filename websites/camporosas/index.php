@@ -34,7 +34,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=3">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
-    <link rel="stylesheet" href="scripts/campo.css?v=12">
+    <link rel="stylesheet" href="scripts/campo.css?v=13">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud" data-role="txt" class="tekst-div">Naar de inhoud</span></a>
@@ -248,18 +248,22 @@ Maak eventueel een afspraak en kom langs.</span>
                 <div class="reels__vlak">
                   <img class="reels__poster" src="multimedia/images/collectie/tuinboeket.webp" width="683" height="512" alt="" loading="lazy" decoding="async">
                   <video class="reels__video" muted playsinline preload="none" hidden aria-label="Korte video uit het atelier van Campo Rosas"></video>
-                </div>
-                <div class="reels__knoppen" hidden>
-                  <button type="button" class="reels__knop" data-reels-pauze>
-                    <span class="reels__icoon" data-reels-als="loopt" aria-hidden="true">⏸</span>
-                    <span class="reels__icoon" data-reels-als="pauze" aria-hidden="true" hidden>▶</span>
-                    <span id="PR11-pauze" data-reels-als="loopt" data-role="txt" class="tekst-div">Video pauzeren</span>
-                    <span id="PR11-verder" data-reels-als="pauze" hidden data-role="txt" class="tekst-div">Video afspelen</span>
-                  </button>
-                  <button type="button" class="reels__knop" data-reels-volgende>
-                    <span class="reels__icoon" aria-hidden="true">⏭</span>
-                    <span id="PR11-volgende" data-role="txt" class="tekst-div">Volgende video</span>
-                  </button>
+                  <!-- Iconen óp de video: geluid (standaard uit) en pauze (WCAG 2.2.2). Ook tikken op de video pauzeert.
+                       De tekst in de knoppen is visueel verborgen, maar blijft de knopnaam voor schermlezers. -->
+                  <div class="reels__iconen" hidden>
+                    <button type="button" class="reels__icoonknop" data-reels-pauze>
+                      <svg class="reels__svg" data-reels-als="loopt" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                      <svg class="reels__svg" data-reels-als="pauze" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+                      <span id="PR11-pauze" data-reels-als="loopt" data-role="txt" class="tekst-div reels__naam">Video pauzeren</span>
+                      <span id="PR11-verder" data-reels-als="pauze" hidden data-role="txt" class="tekst-div reels__naam">Video afspelen</span>
+                    </button>
+                    <button type="button" class="reels__icoonknop" data-reels-geluid>
+                      <svg class="reels__svg" data-reels-geluid-als="uit" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                      <svg class="reels__svg" data-reels-geluid-als="aan" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                      <span id="PR11-geluid-aan" data-reels-geluid-als="uit" data-role="txt" class="tekst-div reels__naam">Geluid aanzetten</span>
+                      <span id="PR11-geluid-uit" data-reels-geluid-als="aan" hidden data-role="txt" class="tekst-div reels__naam">Geluid uitzetten</span>
+                    </button>
+                  </div>
                 </div>
                 <!-- Tijdelijk: rechtenvrije Pexels-video's (verse bloemen) tot de eigen reels er zijn. Daarna deze regel weghalen. -->
                 <p class="reels__bron"><span id="PR11-bron" class="tekst-div" data-role="txt">Voorlopige sfeerbeelden via Pexels</span></p>
@@ -548,6 +552,6 @@ Maak eventueel een afspraak en kom langs.</span>
     <script type="module" src="scripts/app.js?v=6"></script>
     <script type="module" src="scripts/voorlees.js?v=3"></script>
     <script type="module" src="scripts/contact.js?v=2"></script>
-    <script type="module" src="scripts/campo-reels.js?v=1"></script>
+    <script type="module" src="scripts/campo-reels.js?v=2"></script>
   </body>
 </html>

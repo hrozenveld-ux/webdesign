@@ -223,6 +223,14 @@
         "role": "txt",
         "text": "Voorlopige sfeerbeelden via Pexels"
     },
+    "PR11-geluid-aan": {
+        "role": "txt",
+        "text": "Geluid aanzetten"
+    },
+    "PR11-geluid-uit": {
+        "role": "txt",
+        "text": "Geluid uitzetten"
+    },
     "PR11-knop-afspraak": {
         "role": "knop",
         "text": "Maak een afspraak"
@@ -258,10 +266,6 @@
     "PR11-verder": {
         "role": "txt",
         "text": "Video afspelen"
-    },
-    "PR11-volgende": {
-        "role": "txt",
-        "text": "Volgende video"
     },
     "PR2-boven": {
         "role": "sub",

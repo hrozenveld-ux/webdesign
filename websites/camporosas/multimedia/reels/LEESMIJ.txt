@@ -1,13 +1,14 @@
 Reels op de homepage (PR11, links naast de verkooptekst)
 
-1. Maak de video staand (9:16), bij voorkeur 8 tot 20 seconden, zonder geluid nodig.
+1. Maak de video staand (9:16), bij voorkeur 8 tot 20 seconden. Geluid mag (muziek of stem):
+   het staat standaard uit, bezoekers zetten het aan met het luidspreker-icoon op de video.
 2. Verklein hem voor het web, bijvoorbeeld met ffmpeg (± 1 tot 3 MB per video):
      ffmpeg -i origineel.mov -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart reel1.mp4
 3. Zet het bestand in deze map: websites/camporosas/multimedia/reels/
 4. Open index.php, zoek data-reel-beelden="" (bij PR11) en zet de bestanden erin, met komma's:
      data-reel-beelden="multimedia/reels/reel1.mp4,multimedia/reels/reel2.mp4"
-5. Ververs met Ctrl+Shift+R. De video's spelen na elkaar, zonder geluid, alleen als ze in beeld zijn.
-   Bezoekers kunnen pauzeren en naar de volgende gaan.
+5. Ververs met Ctrl+Shift+R. De video's wisselen elkaar automatisch af, alleen als ze in beeld zijn.
+   Op de video staan twee iconen: pauze en geluid. Tikken op de video pauzeert ook.
 
 Leeg laten = het posterbeeld (multimedia/images/collectie/tuinboeket.webp) blijft staan.
 Een ander posterbeeld: pas de src van <img class="reels__poster"> aan.
