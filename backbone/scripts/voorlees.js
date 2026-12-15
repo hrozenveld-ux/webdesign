@@ -17,7 +17,7 @@
  * teksten:   VL-welkom en VL-uit in de knop (vertaalbaar via het blad, sectie VL-).
  * opslag:    localStorage "voorlees.aan" (aan blijft aan na een taalwissel/herladen).
  * INDEX
- *   tekstVan / spreek / stop / zetModus / knopVan / initKnopVoorlezen / initOntwijkFooter / initVoorlees
+ *   tekstVan / spreek / stop / zetModus / knopVan / initKnopVoorlezen / initVoorlees
  * ============================================================ */
 
 const OPSLAG = "voorlees.aan";
@@ -216,27 +216,6 @@ function initKnopVoorlezen(root) {
   );
 }
 
-/**
- * Footer in beeld → knop klein (alleen het icoon), zodat hij de bedrijfsgegevens niet afdekt.
- * De tekst blijft in de knop (visueel verborgen), dus de knopnaam voor schermlezers verandert niet.
- * Bij toetsenbordfocus klapt hij weer open (CSS). Ook te gebruiken op andere vlakken: [data-voorlees-ontwijk].
- * @param {HTMLElement} knop @param {Document | Element} root
- */
-function initOntwijkFooter(knop, root) {
-  if (!("IntersectionObserver" in window)) return;
-  const doelen = [...root.querySelectorAll("footer, [data-voorlees-ontwijk]")].filter((el) => !el.closest("[aria-hidden='true']"));
-  if (!doelen.length) return;
-  const zichtbaar = new Set();
-  const io = new IntersectionObserver((items) => {
-    for (const it of items) {
-      if (it.isIntersecting) zichtbaar.add(it.target);
-      else zichtbaar.delete(it.target);
-    }
-    knop.classList.toggle("voorlees-knop--klein", zichtbaar.size > 0);
-  });
-  for (const el of doelen) io.observe(el);
-}
-
 export function initVoorlees(root = document) {
   const knop = root.querySelector("[data-voorlees-knop]");
   if (!(knop instanceof HTMLElement)) return;
@@ -278,7 +257,6 @@ export function initVoorlees(root = document) {
     true,
   );
   initKnopVoorlezen(root);
-  initOntwijkFooter(knop, root);
   // Toetsenbord: focus op een link/knop leest die voor (alleen als voorlezen aan staat).
   root.addEventListener("focusin", (ev) => {
     if (!aan || !(ev.target instanceof Element) || !ev.target.matches(":focus-visible")) return;
