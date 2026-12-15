@@ -215,6 +215,54 @@
         "role": "txt",
         "text": "Wil je nu al iets kopen of huren? Neem contact met ons op, dan helpen we je graag."
     },
+    "PR11-boven": {
+        "role": "sub",
+        "text": "Zijdebloemen uit Oude Pekela"
+    },
+    "PR11-bron": {
+        "role": "txt",
+        "text": "Voorlopige sfeerbeelden via Pexels"
+    },
+    "PR11-knop-afspraak": {
+        "role": "knop",
+        "text": "Maak een afspraak"
+    },
+    "PR11-knop-collectie": {
+        "role": "knop",
+        "text": "Bekijk de collectie"
+    },
+    "PR11-kop": {
+        "role": "kop",
+        "text": "Bloemen die blijven"
+    },
+    "PR11-lead": {
+        "role": "txt",
+        "text": "Een boeket van zijde ziet er na maanden nog net zo mooi uit als op de eerste dag. Koop het voor thuis, huur het voor je trouwdag of feest, of laat het elke maand wisselen in je bedrijf."
+    },
+    "PR11-p1": {
+        "role": "txt",
+        "text": "Met de hand gemaakt, in jouw kleuren"
+    },
+    "PR11-p2": {
+        "role": "txt",
+        "text": "Geen water, geen verwelken, geen pollen"
+    },
+    "PR11-p3": {
+        "role": "txt",
+        "text": "Huren of kopen, ook met een passende vaas"
+    },
+    "PR11-pauze": {
+        "role": "txt",
+        "text": "Video pauzeren"
+    },
+    "PR11-verder": {
+        "role": "txt",
+        "text": "Video afspelen"
+    },
+    "PR11-volgende": {
+        "role": "txt",
+        "text": "Volgende video"
+    },
     "PR2-boven": {
         "role": "sub",
         "text": "Voor bedrijven"

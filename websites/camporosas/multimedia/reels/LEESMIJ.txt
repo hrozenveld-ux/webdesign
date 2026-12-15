@@ -1,0 +1,20 @@
+Reels op de homepage (PR11, links naast de verkooptekst)
+
+1. Maak de video staand (9:16), bij voorkeur 8 tot 20 seconden, zonder geluid nodig.
+2. Verklein hem voor het web, bijvoorbeeld met ffmpeg (± 1 tot 3 MB per video):
+     ffmpeg -i origineel.mov -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart reel1.mp4
+3. Zet het bestand in deze map: websites/camporosas/multimedia/reels/
+4. Open index.php, zoek data-reel-beelden="" (bij PR11) en zet de bestanden erin, met komma's:
+     data-reel-beelden="multimedia/reels/reel1.mp4,multimedia/reels/reel2.mp4"
+5. Ververs met Ctrl+Shift+R. De video's spelen na elkaar, zonder geluid, alleen als ze in beeld zijn.
+   Bezoekers kunnen pauzeren en naar de volgende gaan.
+
+Leeg laten = het posterbeeld (multimedia/images/collectie/tuinboeket.webp) blijft staan.
+Een ander posterbeeld: pas de src van <img class="reels__poster"> aan.
+Toestemming: wie herkenbaar in beeld is, moet daar toestemming voor geven (AVG).
+
+Tijdelijke video's (15-12-2026), Pexels-licentie (gratis, ook commercieel; naamsvermelding niet verplicht):
+  pexels-boeket-schikken.mp4  Monstera Production  https://www.pexels.com/video/a-woman-is-arranging-flowers-on-a-table-20406178/
+  pexels-vaas-gerbera.mp4     Mikhail Nilov        https://www.pexels.com/video/gerbera-flowers-on-vase-7815684/
+  Ingekort tot 12 s, 540×960, zonder geluid. Let op: dit zijn VERSE bloemen, geen zijde. Vervang ze door
+  eigen reels zodra die er zijn (en haal dan de bronregel PR11-bron in index.php weg).

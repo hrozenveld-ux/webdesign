@@ -18,6 +18,7 @@
  *  10. PR7  contact + formulier
  *  11. FOOTER (FT)
  *  12. EIGEN PAGINA'S: PR8 bruidswerk, PR9 rouwwerk, PR10 webshop (alleen op hun eigen URL)
+ *  13. PR11 reels + verkooptekst (home, direct onder de hero)
  *
  * Substructuur binnen elk blok: sub-kopjes a, b, c … altijd in deze volgorde van soort
  * (wat een blok niet heeft, slaat het over):
@@ -1230,5 +1231,153 @@ body,
   }
   .rij--pagina {
     background-attachment: scroll;
+  }
+}
+
+
+/* ==========================================================================
+ * 13. PR11 — REELS + VERKOOPTEKST (home, direct onder de hero) — variant licht (2b)
+ *     Links een staande video (9:16) die wisselt (scripts/campo-reels.js), rechts tekst + knoppen.
+ *     Zonder video's: het posterbeeld als plaatshouder (zelfde maat).
+ * ========================================================================== */
+
+/* ---------- 13a. opbouw: twee kolommen ----------
+   → Video-kolom vast smal (300 mil), tekst vult de rest; staand scherm: onder elkaar. */
+
+.reels__binnen {
+  display: grid;
+  grid-template-columns: calc(var(--xw) * 300) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--xw) * 56);
+  text-align: left;
+}
+
+.reels__tekst .rij__actie--rij {
+  justify-content: flex-start;
+}
+
+/* ---------- 13b. videovlak ----------
+   → 9:16, ronde hoeken, dunne taupe rand; poster en video vullen het vlak (bijsnijden). */
+
+.reels__vlak {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  max-height: calc(100svh - var(--menubalk-h) - var(--fh) * 6);
+  overflow: hidden;
+  border-radius: var(--campo-hoek);
+  border: var(--campo-lijn) solid rgb(110 99 93 / 0.35);
+  background: #ffffff;
+}
+
+.reels__poster,
+.reels__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reels__video[hidden],
+.reels__poster[hidden] {
+  display: none;
+}
+
+/* ---------- 13c. knoppen onder de video (pauze, volgende) ----------
+   → Sober: licht vlak met taupe rand; aanraakdoel ≥ 44px. */
+
+.reels__knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--fh) * 0.5);
+  margin-top: calc(var(--fh) * 0.6);
+}
+
+.reels__knoppen[hidden],
+.reels__knop[hidden] {
+  display: none;
+}
+
+.reels__knop {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--fh) * 0.4);
+  min-height: max(calc(var(--xw) * 35), 2.75rem);
+  padding: calc(var(--fh) * 0.3) calc(var(--fh) * 0.7);
+  font: inherit;
+  color: inherit;
+  background: rgb(255 255 255 / 0.7);
+  border: var(--campo-lijn) solid var(--campo-taupe);
+  border-radius: var(--campo-hoek);
+  cursor: pointer;
+}
+
+.reels__knop:hover {
+  background: #ffffff;
+}
+
+.reels__knop:focus-visible {
+  outline: calc(var(--campo-lijn) * 3) solid var(--campo-roze);
+  outline-offset: calc(var(--campo-lijn) * 2);
+}
+
+.reels__icoon[hidden],
+.reels__knop [data-reels-als][hidden] {
+  display: none;
+}
+
+/* ---------- 13c2. bronregel onder de video (tijdelijke Pexels-beelden) ---------- */
+
+.reels__bron {
+  margin-top: calc(var(--fh) * 0.4);
+  font-size: calc(var(--fh) * 0.7);
+}
+
+/* ---------- 13d. verkooppunten ----------
+   → Lijst met een klein roze bolletje; tekstopmaak uit de data-role. */
+
+.reels__punten {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--fh) * 0.9) 0 calc(var(--fh) * 0.4);
+  display: grid;
+  gap: calc(var(--fh) * 0.35);
+}
+
+.reels__punten li {
+  position: relative;
+  padding-left: calc(var(--fh) * 1.1);
+}
+
+.reels__punten li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: calc(var(--fh) * 0.4);
+  height: calc(var(--fh) * 0.4);
+  border-radius: 50%;
+  background: var(--campo-roze);
+}
+
+/* ---------- 13e. staand scherm ----------
+   → Onder elkaar: tekst eerst gecentreerd, video daaronder op 70% breedte. */
+
+@media (orientation: portrait) {
+  .reels__binnen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--yh) * 24);
+    text-align: center;
+  }
+  .reels {
+    width: 70%;
+    margin-inline: auto;
+    order: 2;
+  }
+  .reels__tekst .rij__actie--rij,
+  .reels__knoppen {
+    justify-content: center;
+  }
+  .reels__punten {
+    justify-items: center;
   }
 }

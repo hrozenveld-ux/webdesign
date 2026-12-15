@@ -34,7 +34,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
-    <link rel="stylesheet" href="scripts/campo.css?v=10">
+    <link rel="stylesheet" href="scripts/campo.css?v=11">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud" data-role="txt" class="tekst-div">Naar de inhoud</span></a>
@@ -238,6 +238,48 @@ Maak eventueel een afspraak en kom langs.</span>
               <span id="PR1-verder" data-hero-pauze-als="pauze" hidden data-role="txt" class="tekst-div">Beelden afspelen</span>
             </button>
           </div>
+
+<!-- PR11: reels links (eigen 9:16-video's, wisselen automatisch) + verkooptekst rechts. Direct onder de hero.
+     Reels toevoegen: zet de .mp4-bestanden in multimedia/reels/ en zet de namen, met komma's ertussen, in
+     data-reel-beelden hieronder (zie multimedia/reels/LEESMIJ.txt). Leeg = het posterbeeld staat er als plaatshouder. -->
+<section id="PR11" data-pagina="home" class="rij rij--licht rij--reels" aria-labelledby="PR11-kop">
+              <div class="rij__binnen reels__binnen">
+              <div class="reels" data-reels data-reel-beelden="multimedia/reels/pexels-boeket-schikken.mp4,multimedia/reels/pexels-vaas-gerbera.mp4">
+                <div class="reels__vlak">
+                  <img class="reels__poster" src="multimedia/images/collectie/tuinboeket.webp" width="683" height="512" alt="" loading="lazy" decoding="async">
+                  <video class="reels__video" muted playsinline preload="none" hidden aria-label="Korte video uit het atelier van Campo Rosas"></video>
+                </div>
+                <div class="reels__knoppen" hidden>
+                  <button type="button" class="reels__knop" data-reels-pauze>
+                    <span class="reels__icoon" data-reels-als="loopt" aria-hidden="true">⏸</span>
+                    <span class="reels__icoon" data-reels-als="pauze" aria-hidden="true" hidden>▶</span>
+                    <span id="PR11-pauze" data-reels-als="loopt" data-role="txt" class="tekst-div">Video pauzeren</span>
+                    <span id="PR11-verder" data-reels-als="pauze" hidden data-role="txt" class="tekst-div">Video afspelen</span>
+                  </button>
+                  <button type="button" class="reels__knop" data-reels-volgende>
+                    <span class="reels__icoon" aria-hidden="true">⏭</span>
+                    <span id="PR11-volgende" data-role="txt" class="tekst-div">Volgende video</span>
+                  </button>
+                </div>
+                <!-- Tijdelijk: rechtenvrije Pexels-video's (verse bloemen) tot de eigen reels er zijn. Daarna deze regel weghalen. -->
+                <p class="reels__bron"><span id="PR11-bron" class="tekst-div" data-role="txt">Voorlopige sfeerbeelden via Pexels</span></p>
+              </div>
+              <div class="reels__tekst">
+                <p class="rij__boven"><span id="PR11-boven" class="tekst-div" data-role="sub">Zijdebloemen uit Oude Pekela</span></p>
+                <h2 class="rij__kop"><span id="PR11-kop" class="tekst-div" data-role="kop">Bloemen die blijven</span></h2>
+                <p class="rij__lead"><span id="PR11-lead" class="tekst-div" data-role="txt">Een boeket van zijde ziet er na maanden nog net zo mooi uit als op de eerste dag. Koop het voor thuis, huur het voor je trouwdag of feest, of laat het elke maand wisselen in je bedrijf.</span></p>
+                <ul class="reels__punten">
+                  <li><span id="PR11-p1" class="tekst-div" data-role="txt">Met de hand gemaakt, in jouw kleuren</span></li>
+                  <li><span id="PR11-p2" class="tekst-div" data-role="txt">Geen water, geen verwelken, geen pollen</span></li>
+                  <li><span id="PR11-p3" class="tekst-div" data-role="txt">Huren of kopen, ook met een passende vaas</span></li>
+                </ul>
+                <p class="rij__actie rij__actie--rij">
+                  <a class="campo-knop" data-knop="oudroze" href="#PR5"><span id="PR11-knop-collectie" class="tekst-div">Bekijk de collectie</span></a>
+                  <a class="campo-knop" data-knop="mauve" href="contact/" data-pagina-link="contact"><span id="PR11-knop-afspraak" class="tekst-div">Maak een afspraak</span></a>
+                </p>
+              </div>
+              </div>
+            </section>
 
 <div id="PR2" data-pagina="home" class="geen-gecentreerd pr2" style="width: calc(var(--xw) * 900); max-width: 100%; margin-inline: auto; align-self: center; --rij-h-mil: 400; height: calc(var(--xw) * 400); min-height: calc(var(--xw) * 400);">
               <div class="rij__binnen pr2__binnen">
@@ -506,5 +548,6 @@ Maak eventueel een afspraak en kom langs.</span>
     <script type="module" src="scripts/app.js?v=6"></script>
     <script type="module" src="scripts/voorlees.js?v=1"></script>
     <script type="module" src="scripts/contact.js?v=2"></script>
+    <script type="module" src="scripts/campo-reels.js?v=1"></script>
   </body>
 </html>
