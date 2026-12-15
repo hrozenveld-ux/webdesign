@@ -395,28 +395,28 @@ Maak eventueel een afspraak en kom langs.</span>
 
 <!-- PR8–PR10: eigen pagina's (data-pagina), foto + glaspanelen zoals PR3/hero (geen donkere vlakken). Alleen te zien op /bruidswerk/, /rouwwerk/ en /webshop/;
      scripts/taal-render.php laat ze op alle andere pagina's weg. Teksten voorlopig (nl-sheet). -->
-<section id="PR8" data-pagina="bruidswerk" class="rij rij--foto rij--pagina rij--bruidswerk" style="--glas-dekking: 0.7; --glas-blur-mil: 3; --rij-veil-kleur: #fbe4ee; --rij-veil-dekking: 0.6; --rij-rand-mil: 0; --rij-rand-kleur: #ffffff" aria-labelledby="PR8-kop">
+<section id="PR8" data-pagina="bruidswerk" class="rij rij--foto rij--pagina rij--bruidswerk" style="--glas-dekking: 0.7; --glas-blur-mil: 3; --rij-veil-kleur: #e6f0f8; --rij-veil-dekking: 0.6; --rij-rand-mil: 0; --rij-rand-kleur: #ffffff" aria-labelledby="PR8-kop">
               <div class="rij__binnen">
-              <div style="background-color: rgb(255 240 240 / 0.85);" class="rij__paneel rij__kopblok">
+              <div style="background-color: rgb(246 250 253 / 0.85);" class="rij__paneel rij__kopblok">
                 <p class="rij__boven"><span id="PR8-boven" class="tekst-div" data-role="sub">Particulier</span></p>
                 <h1 class="rij__kop"><span id="PR8-kop" class="tekst-div" data-role="kop">Bruidswerk</span></h1>
                 <p class="rij__lead"><span id="PR8-lead" class="tekst-div" data-role="txt">Bruidsboeket, corsages en tafelstukken in jullie kleuren. Te huur of te koop, en na de trouwdag nog net zo mooi.</span></p>
               </div>
               <ul class="rij__kaarten rij__kaarten--drie">
-                <li style="background-color: rgb(255 240 240 / 0.85);" class="rij__paneel rij__kaart">
+                <li style="background-color: rgb(246 250 253 / 0.85);" class="rij__paneel rij__kaart">
                   <h2 class="rij__kaartkop"><span id="PR8-k1-kop" class="tekst-div" data-role="sub">Bruidsboeket</span></h2>
                   <p class="rij__tekst"><span id="PR8-k1-txt" class="tekst-div" data-role="txt">Een boeket dat past bij de jurk en bij jullie kleuren. Het verwelkt niet, ook niet op een lange dag.</span></p>
                 </li>
-                <li style="background-color: rgb(255 240 240 / 0.85);" class="rij__paneel rij__kaart">
+                <li style="background-color: rgb(246 250 253 / 0.85);" class="rij__paneel rij__kaart">
                   <h2 class="rij__kaartkop"><span id="PR8-k2-kop" class="tekst-div" data-role="sub">Corsages</span></h2>
                   <p class="rij__tekst"><span id="PR8-k2-txt" class="tekst-div" data-role="txt">Voor de bruidegom, de getuigen en de ouders, in dezelfde stijl als het boeket.</span></p>
                 </li>
-                <li style="background-color: rgb(255 240 240 / 0.85);" class="rij__paneel rij__kaart">
+                <li style="background-color: rgb(246 250 253 / 0.85);" class="rij__paneel rij__kaart">
                   <h2 class="rij__kaartkop"><span id="PR8-k3-kop" class="tekst-div" data-role="sub">Tafel en locatie</span></h2>
                   <p class="rij__tekst"><span id="PR8-k3-txt" class="tekst-div" data-role="txt">Tafelstukken en decoratie voor de ceremonie en het feest.</span></p>
                 </li>
               </ul>
-              <div style="background-color: rgb(255 240 240 / 0.85);" class="rij__paneel rij__kopblok">
+              <div style="background-color: rgb(246 250 253 / 0.85);" class="rij__paneel rij__kopblok">
                 <h2 class="rij__kaartkop"><span id="PR8-huur-kop" class="tekst-div" data-role="sub">Huren of kopen</span></h2>
                 <p class="rij__tekst"><span id="PR8-huur-txt" class="tekst-div" data-role="txt">Huur je bloemen voor één dag, of koop ze en bewaar ze als herinnering. We bespreken samen wat het beste past.</span></p>
               </div>
