@@ -219,3 +219,251 @@
   outline-offset: calc(var(--fh) * 0.2);
 }
 /* @knop-end op-licht */
+
+/* @knop oudroze #3fa3134a */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fbe4ee","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#8e4a63","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fdf1f5","tekst":"#c80263"},"focus":{"kleur":"#c80263","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="oudroze" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fbe4ee;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #8e4a63;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="oudroze" i]:hover {
+  background-color: #fdf1f5;
+  color: #c80263;
+}
+:root [data-knop="oudroze" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #c80263;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end oudroze */
+
+/* @knop mauve #6dfb246a */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fbe4ee","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#7a5468","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fdf1f5","tekst":"#c80263"},"focus":{"kleur":"#c80263","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="mauve" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fbe4ee;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #7a5468;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="mauve" i]:hover {
+  background-color: #fdf1f5;
+  color: #c80263;
+}
+:root [data-knop="mauve" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #c80263;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end mauve */
+
+/* @knop pruim #5c9d8301 */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fbe4ee","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#6b3a55","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fdf1f5","tekst":"#c80263"},"focus":{"kleur":"#c80263","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="pruim" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fbe4ee;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #6b3a55;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="pruim" i]:hover {
+  background-color: #fdf1f5;
+  color: #c80263;
+}
+:root [data-knop="pruim" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #c80263;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end pruim */
+
+/* @knop eucalyptus #a4c241a3 */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fbe4ee","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#4d6359","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fdf1f5","tekst":"#c80263"},"focus":{"kleur":"#c80263","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="eucalyptus" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fbe4ee;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #4d6359;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="eucalyptus" i]:hover {
+  background-color: #fdf1f5;
+  color: #c80263;
+}
+:root [data-knop="eucalyptus" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #c80263;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end eucalyptus */
+
+/* @knop leisteen #5595d171 */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fbe4ee","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#4f5866","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fdf1f5","tekst":"#c80263"},"focus":{"kleur":"#c80263","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="leisteen" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fbe4ee;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #4f5866;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="leisteen" i]:hover {
+  background-color: #fdf1f5;
+  color: #c80263;
+}
+:root [data-knop="leisteen" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #c80263;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end leisteen */
+
+/* @knop kaneel #65745d1b */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fbe4ee","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#7a5145","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fdf1f5","tekst":"#c80263"},"focus":{"kleur":"#c80263","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="kaneel" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fbe4ee;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #7a5145;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="kaneel" i]:hover {
+  background-color: #fdf1f5;
+  color: #c80263;
+}
+:root [data-knop="kaneel" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #c80263;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end kaneel */
+
+/* @knop taupe #1b6f1abe */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fbe4ee","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#6e635d","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fdf1f5","tekst":"#c80263"},"focus":{"kleur":"#c80263","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="taupe" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fbe4ee;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #6e635d;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="taupe" i]:hover {
+  background-color: #fdf1f5;
+  color: #c80263;
+}
+:root [data-knop="taupe" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #c80263;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end taupe */
+
+/* @knop bes #4b03833a */
+/* @knop-data {"tekst":{"font":"LabAnitanlsemisquare","grootte":0.8,"gewicht":400,"kleur":"#fbe4ee","spatie":0.08,"hoofdletters":true},"vlak":{"kleur":"#7d2e52","dekking":1,"volgtRijGlas":false,"blur":0},"rand":{"dikte":0.06,"kleur":"#ffffff","dekking":0.16,"hoek":0.5},"ruimte":{"y":0.6,"x":1.4,"minHoogte":35},"hover":{"vlak":"#fdf1f5","tekst":"#c80263"},"focus":{"kleur":"#c80263","dikte":0.12,"afstand":0.2},"ondergrond":"licht"} */
+@font-face{font-family:"LabAnitanlsemisquare";src:url("../multimedia/fonts/Anita%20NL%20semi%20square.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+:root [data-knop="bes" i] {
+  font-family: "LabAnitanlsemisquare", system-ui, sans-serif;
+  font-size: calc(var(--fh) * 0.8);
+  font-weight: 400;
+  font-style: normal;
+  color: #fbe4ee;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  min-height: max(calc(var(--xw) * 35), 1.5rem);
+  padding: calc(var(--fh) * 0.6) calc(var(--fh) * 1.4);
+  background-color: #7d2e52;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: calc(var(--fh) * 0.06) solid rgb(255 255 255 / 0.16);
+  border-radius: calc(var(--fh) * 0.5);
+}
+:root [data-knop="bes" i]:hover {
+  background-color: #fdf1f5;
+  color: #c80263;
+}
+:root [data-knop="bes" i]:focus-visible {
+  outline: calc(var(--fh) * 0.12) solid #c80263;
+  outline-offset: calc(var(--fh) * 0.2);
+}
+/* @knop-end bes */

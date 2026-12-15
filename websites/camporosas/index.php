@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="scripts/cam.css?v=1796281860">
     <link rel="stylesheet" href="scripts/cat-text.css?v=2">
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
-    <link rel="stylesheet" href="scripts/dataroles.css?v=1797256514">
+    <link rel="stylesheet" href="scripts/dataroles.css?v=1797256515">
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
@@ -276,7 +276,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 </div>
               </div>
               <p class="pr2__actie">
-                <a style="margin-top: calc(var(--xw) * 25);" class="pr2__knop campo-knop" data-knop="op-licht" href="#PR4">
+                <a style="margin-top: calc(var(--xw) * 25);" class="pr2__knop campo-knop" data-knop="oudroze" href="#PR4">
                   <span id="PR2-knop" class="tekst-div">Bekijk abonnementen</span>
                 </a>
               </p>
@@ -328,7 +328,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 </li>
               </ul>
               <p class="rij__noot"><span id="PR4-noot" class="tekst-div" data-role="txt">Prijzen op aanvraag, afhankelijk van grootte en aantal.</span></p>
-              <p class="rij__actie"><a class="campo-knop" data-knop="op-licht" href="#PR7"><span id="PR4-knop" class="tekst-div">Vraag een voorstel aan</span></a></p>
+              <p class="rij__actie"><a class="campo-knop" data-knop="mauve" href="#PR7"><span id="PR4-knop" class="tekst-div">Vraag een voorstel aan</span></a></p>
               </div>
             </section>
 
@@ -346,7 +346,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 <li class="collectie__item"><figure><img src="multimedia/images/collectie/tuinboeket.webp" width="683" height="512" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c5" class="tekst-div" data-role="sub">Tuinboeket</span></figcaption></figure></li>
                 <li class="collectie__item"><figure><img src="multimedia/images/collectie/zomerboeket.webp" width="456" height="342" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c6" class="tekst-div" data-role="sub">Zomerboeket</span></figcaption></figure></li>
               </ul>
-              <p class="rij__actie"><a class="campo-knop" data-knop="primair" href="#PR7"><span id="PR5-knop" class="tekst-div">Maak een afspraak</span></a></p>
+              <p class="rij__actie"><a class="campo-knop" data-knop="pruim" href="#PR7"><span id="PR5-knop" class="tekst-div">Maak een afspraak</span></a></p>
               </div>
             </section>
 
@@ -356,7 +356,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 <p class="rij__boven"><span id="PR6-boven" class="tekst-div" data-role="ptxt">Over Campo Rosas</span></p>
                 <h2 class="rij__kop"><span id="PR6-kop" class="tekst-div" data-role="kop">Zijde met karakter</span></h2>
                 <p class="rij__lead"><span id="PR6-txt" class="tekst-div" data-role="txt">Campo Rosas maakt bloemstukken van zijde, met de hand en met oog voor kleur en ruimte. Omdat we stukken verhuren en opnieuw gebruiken, gaat er weinig verloren.</span></p>
-                <p class="rij__actie"><a class="campo-knop" data-knop="primair" href="#PR7"><span id="PR6-knop" class="tekst-div">Kom kennismaken</span></a></p>
+                <p class="rij__actie"><a class="campo-knop" data-knop="eucalyptus" href="#PR7"><span id="PR6-knop" class="tekst-div">Kom kennismaken</span></a></p>
               </div>
               </div>
             </section>
@@ -388,7 +388,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 <h2 class="rij__kaartkop"><span id="PR8-huur-kop" class="tekst-div" data-role="sub">Huren of kopen</span></h2>
                 <p class="rij__tekst"><span id="PR8-huur-txt" class="tekst-div" data-role="txt">Huur je bloemen voor één dag, of koop ze en bewaar ze als herinnering. We bespreken samen wat het beste past.</span></p>
               </div>
-              <p class="rij__actie"><a class="campo-knop" data-knop="primair" href="#PR7"><span id="PR8-knop" class="tekst-div">Plan een afspraak</span></a></p>
+              <p class="rij__actie"><a class="campo-knop" data-knop="oudroze" href="#PR7"><span id="PR8-knop" class="tekst-div">Plan een afspraak</span></a></p>
               </div>
             </section>
 
@@ -417,7 +417,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 <h2 class="rij__kaartkop"><span id="PR9-rust-kop" class="tekst-div" data-role="sub">In alle rust</span></h2>
                 <p class="rij__tekst"><span id="PR9-rust-txt" class="tekst-div" data-role="txt">U hoeft nog niet alles te weten. Neem contact op, dan denken wij met u mee.</span></p>
               </div>
-              <p class="rij__actie"><a class="campo-knop" data-knop="primair" href="#PR7"><span id="PR9-knop" class="tekst-div">Neem contact op</span></a></p>
+              <p class="rij__actie"><a class="campo-knop" data-knop="mauve" href="#PR7"><span id="PR9-knop" class="tekst-div">Neem contact op</span></a></p>
               </div>
             </section>
 
@@ -428,7 +428,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 <h1 class="rij__kop"><span id="PR10-kop" class="tekst-div" data-role="kop">De webshop opent binnenkort</span></h1>
                 <p class="rij__lead"><span id="PR10-lead" class="tekst-div" data-role="txt">Wil je nu al iets kopen of huren? Neem contact met ons op, dan helpen we je graag.</span></p>
               </div>
-              <p class="rij__actie"><a class="campo-knop" data-knop="primair" href="#PR7"><span id="PR10-knop" class="tekst-div">Neem contact op</span></a></p>
+              <p class="rij__actie"><a class="campo-knop" data-knop="pruim" href="#PR7"><span id="PR10-knop" class="tekst-div">Neem contact op</span></a></p>
               </div>
             </section>
 
@@ -441,9 +441,9 @@ Maak eventueel een afspraak en kom langs.</span>
               </div>
               <!-- Vul vóór publicatie de [plaatshouders] in de href's in (zelfde gegevens als de footer). -->
               <p class="rij__actie rij__actie--rij">
-                <a class="campo-knop" data-knop="op-licht" href="mailto:f.rozenveld.86@outlook.com"><span id="PR7-mail" class="tekst-div">Mail ons</span></a>
-                <a class="campo-knop" data-knop="op-licht" href="tel:+31624271431"><span id="PR7-bel" class="tekst-div">Bel ons</span></a>
-                <a class="campo-knop" data-knop="op-licht" href="https://wa.me/31624271431" rel="noopener"><span id="PR7-whatsapp" class="tekst-div">WhatsApp</span></a>
+                <a class="campo-knop" data-knop="leisteen" href="mailto:f.rozenveld.86@outlook.com"><span id="PR7-mail" class="tekst-div">Mail ons</span></a>
+                <a class="campo-knop" data-knop="kaneel" href="tel:+31624271431"><span id="PR7-bel" class="tekst-div">Bel ons</span></a>
+                <a class="campo-knop" data-knop="taupe" href="https://wa.me/31624271431" rel="noopener"><span id="PR7-whatsapp" class="tekst-div">WhatsApp</span></a>
               </p>
               <!-- Contactformulier (scripts/contact.js → php/contact.php). Alleen naam, e-mail en bericht;
                    het bericht gaat per e-mail naar Campo Rosas en wordt niet op de website bewaard. -->
@@ -471,7 +471,7 @@ Maak eventueel een afspraak en kom langs.</span>
                   <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
                 </div>
                 <p class="contact__privacy"><span id="PR7-form-privacy" class="tekst-div" data-role="txt">We gebruiken je gegevens alleen om je vraag te beantwoorden. Je bericht gaat per e-mail naar ons en wordt niet op de website bewaard.</span> <a href="privacy.html"><span id="PR7-form-privacylink" class="tekst-div" data-role="txt">Lees de privacyverklaring</span></a></p>
-                <p class="rij__actie"><button type="submit" class="campo-knop" data-knop="op-licht"><span id="PR7-form-knop" class="tekst-div">Verstuur bericht</span></button></p>
+                <p class="rij__actie"><button type="submit" class="campo-knop" data-knop="bes"><span id="PR7-form-knop" class="tekst-div">Verstuur bericht</span></button></p>
                 <div class="contact__melding" role="alert" data-contact-alert></div>
                 <div class="contact__melding contact__melding--ok" role="status" tabindex="-1" data-contact-status></div>
                 <!-- Teksten voor contact.js (via i18n vertaalbaar, nooit zichtbaar als bron). -->
