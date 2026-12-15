@@ -1274,6 +1274,13 @@ body,
   padding-block: calc(var(--yh) * 36);
 }
 
+/* → Bruidswerk en Rouwwerk: de foto vult het hele scherm; de footer komt pas na scrollen.
+     Waaskleur per rij: --rij-veil-kleur in de style (bruidswerk licht roze, rouwwerk wit-lichtblauw). */
+.rij--bruidswerk,
+.rij--rouwwerk {
+  min-height: calc(100svh - var(--menubalk-h));
+}
+
 /* ---------- 12c. drie kaarten naast elkaar ----------
    → Bouwt op .rij__kaarten (6b); hier alleen drie kolommen en de lijst-opmaak weg. */
 
