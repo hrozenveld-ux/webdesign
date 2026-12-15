@@ -1356,11 +1356,22 @@ body,
   margin-bottom: calc(var(--fh) * 0.2);
 }
 
-/* → Bruidswerk: één kolom (rechts blijft de foto vrij); intro en filmstrip links, punten eronder over de volle breedte. */
+/* → Bruidswerk: intro links, filmstrip rechts (iets hoger), punten eronder over de volle breedte.
+     De lead breekt in twee evenwichtige regels (text-wrap: balance). */
 .blad--bruid {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "intro" "film" "lijst";
-  justify-items: start;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-areas: "intro film" "lijst lijst";
+  align-items: start;
+}
+
+.blad--bruid .filmstrip {
+  justify-self: end;
+  margin-top: 0;
+}
+
+.blad--bruid .rij__lead {
+  max-width: 40em;
+  text-wrap: balance;
 }
 
 .blad--bruid .blad__lijst {
@@ -1433,15 +1444,13 @@ body,
   height: auto;
 }
 
-/* → Label staat op de lichtere kant van de waas: eigen wit vlakje, zodat de tekst 4,5:1 haalt. */
+/* → Label boven de kaart, zonder eigen vlak (tekstopmaak uit de data-role). */
 .galerij-kaart__label {
-  position: relative; /* → boven de schaduw van de kaart */
+  position: relative;
   display: inline-block;
-  margin-top: calc(var(--fh) * 2.2);
-  padding: calc(var(--fh) * 0.35) calc(var(--fh) * 0.9);
-  background: rgb(255 255 255 / 0.92);
+  margin-bottom: calc(var(--fh) * 1.4);
+  padding-bottom: calc(var(--fh) * 0.15);
   border-bottom: calc(var(--campo-lijn) * 2) solid var(--campo-roze);
-  border-radius: calc(var(--fh) * 0.3);
 }
 
 .galerij-kaart:hover .galerij-kaart__vel,

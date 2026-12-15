@@ -34,7 +34,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=3">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
-    <link rel="stylesheet" href="scripts/campo.css?v=17">
+    <link rel="stylesheet" href="scripts/campo.css?v=18">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud" data-role="txt" class="tekst-div">Naar de inhoud</span></a>
@@ -445,8 +445,8 @@ Maak eventueel een afspraak en kom langs.</span>
               <!-- Galerij-kaart: illustratieve momentopname (multimedia/images/galerij-snapshot.webp, eigen beelden).
                    href = galerij.html van de galerij-module; werkt zodra die module is toegevoegd. -->
               <a class="galerij-kaart" href="galerij.html">
+                <span class="galerij-kaart__label"><span id="PR9-galerij" class="tekst-div" data-role="sub">Bekijk onze galerij</span></span>
                 <span class="galerij-kaart__vel"><img class="galerij-kaart__beeld" src="multimedia/images/galerij-snapshot.webp" width="1200" height="860" alt="" loading="lazy" decoding="async"></span>
-                <span class="galerij-kaart__label"><span id="PR9-galerij" class="tekst-div" data-role="txt">Bekijk onze galerij</span></span>
               </a>
               <ul class="blad__lijst">
                   <li class="blad__item">
