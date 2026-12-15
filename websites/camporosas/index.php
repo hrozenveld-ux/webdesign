@@ -566,7 +566,7 @@ Maak eventueel een afspraak en kom langs.</span>
       <div></div>
     </div>
     <script type="module" src="scripts/app.js?v=6"></script>
-    <script type="module" src="scripts/voorlees.js?v=3"></script>
+    <script type="module" src="scripts/voorlees.js?v=4"></script>
     <script type="module" src="scripts/contact.js?v=2"></script>
     <script type="module" src="scripts/campo-reels.js?v=2"></script>
   </body>

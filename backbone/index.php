@@ -129,6 +129,6 @@
       <div></div>
     </div>
     <script type="module" src="scripts/app.js?v=1796622335"></script>
-    <script type="module" src="scripts/voorlees.js?v=3"></script>
+    <script type="module" src="scripts/voorlees.js?v=4"></script>
   </body>
 </html>

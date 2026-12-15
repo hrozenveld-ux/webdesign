@@ -5,7 +5,7 @@
  *            2. Tik op de knop → die zin wordt voorgelezen en voorlezen staat AAN.
  *            3. Daarna leest elke tekst met een tekst-id zichzelf voor bij een tik
  *               (of bij toetsenbordfocus op een link/knop). Nogmaals de knop → UIT.
- *            4. Knoppen ([data-knop], <button>) lezen niet voor bij een klik: een klik
+ *            4. Knoppen ([data-knop], <button>) en menulinks (nav a) lezen niet voor bij een klik: een klik
  *               voert alleen de actie uit. Voorlezen gaat met de muis door er 400 ms op
  *               te blijven staan (langsglijden doet niets), op een aanraakscherm door de
  *               knop een halve seconde vast te houden (de klik daarna wordt dan niet
@@ -28,8 +28,9 @@ function isTekst(el) {
   if (el.hasAttribute("data-tekst-for")) return true;
   return Boolean(el.id) && (ID_RE.test(el.id) || el.hasAttribute("data-role"));
 }
-/** Knoppen: voorlezen bij aanwijzen of vasthouden, nooit bij een klik. */
-const KNOP = "[data-knop], button, [role='button']";
+/** Knoppen en menulinks: voorlezen bij aanwijzen of vasthouden, nooit bij een klik
+ *  (een klik voert alleen de actie uit; in het menu = naar de pagina gaan). */
+const KNOP = "[data-knop], button, [role='button'], nav a, .menubalk a";
 /** Zo lang moet de muis op een knop blijven (ms): langsglijden leest niet voor. */
 const HOVER_MS = 400;
 /** Zo lang een knop vasthouden op een aanraakscherm (ms). */
