@@ -499,6 +499,10 @@
         "role": "sub",
         "text": "Particulier"
     },
+    "PR8-galerij": {
+        "role": "txt",
+        "text": "Bekijk de galerij voor inspiratie"
+    },
     "PR8-huur-kop": {
         "role": "sub",
         "text": "Huren of kopen"
@@ -546,6 +550,10 @@
     "PR9-boven": {
         "role": "sub",
         "text": "Particulier"
+    },
+    "PR9-galerij": {
+        "role": "txt",
+        "text": "Bekijk onze galerij"
     },
     "PR9-k1-kop": {
         "role": "sub",

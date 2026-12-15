@@ -1281,6 +1281,175 @@ body,
   min-height: calc(100svh - var(--menubalk-h));
 }
 
+/* ---------- 12b2. bruidswerk + rouwwerk: tijdschriftstijl, tekst los op de waas ----------
+   → Geen glaspanelen: links een stevige waas (--rij-veil-dekking-tekst, standaard 0,95) waarop de
+     tekst staat, naar rechts lichter (--rij-veil-dekking) zodat de foto daar doorkomt.
+     Beide waarden staan in de style van de rij (index.php PR8/PR9). Contrast tekst ≥ 4,5:1 gemeten.
+   → Twee kolommen: tekst | galerij-kaart (12b3). Lijstpunten met een dun lijntje erboven. */
+
+.rij--bruidswerk,
+.rij--rouwwerk {
+  --rij-veil-tekst-mix: color-mix(in srgb, var(--rij-veil-kleur, #ffffff) calc(var(--rij-veil-dekking-tekst, 0.95) * 100%), transparent);
+  --rij-sluier: linear-gradient(90deg, var(--rij-veil-tekst-mix) 0%, var(--rij-veil-tekst-mix) 55%, var(--rij-veil-mix) 80%);
+}
+
+.blad {
+  width: calc(var(--xw) * 1240);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--xw) * 430);
+  column-gap: calc(var(--xw) * 90);
+  align-items: center;
+  text-align: left;
+}
+
+.blad .rij__kopblok {
+  max-width: none;
+}
+
+.blad__lijst {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--yh) * 20) 0 calc(var(--yh) * 12);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(var(--xw) * 40);
+}
+
+.blad__item {
+  border-top: var(--campo-lijn) solid rgb(110 99 93 / 0.45);
+  padding: calc(var(--fh) * 0.45) 0 calc(var(--fh) * 0.5);
+}
+
+.blad__kop {
+  margin-bottom: calc(var(--fh) * 0.2);
+}
+
+/* ---------- 12b3. galerij-kaart: momentopname die scheef en in perspectief ligt ----------
+   → Kantelt vanaf de onderrand naar achteren en draait iets naar rechtsboven; witte fotorand + schaduw.
+     Bij aanwijzen/focus komt hij iets overeind (geen beweging bij prefers-reduced-motion).
+     Beeld: multimedia/images/galerij-snapshot.webp (illustratief, eigen beelden). */
+
+.galerij-kaart {
+  display: block;
+  align-self: start;
+  margin-top: calc(var(--yh) * 10);
+  perspective: calc(var(--xw) * 1400);
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+
+.galerij-kaart__vel {
+  display: block;
+  transform-origin: 50% 100%;
+  transform: rotateX(26deg) rotateY(-12deg) rotateZ(-8deg);
+  border: calc(var(--xw) * 7) solid #ffffff;
+  border-radius: calc(var(--xw) * 6);
+  overflow: hidden;
+  box-shadow: calc(var(--xw) * 14) calc(var(--xw) * 34) calc(var(--xw) * 46) rgb(18 12 16 / 0.3);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.galerij-kaart__beeld {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* → Label staat op de lichtere kant van de waas: eigen wit vlakje, zodat de tekst 4,5:1 haalt. */
+.galerij-kaart__label {
+  position: relative; /* → boven de schaduw van de kaart */
+  display: inline-block;
+  margin-top: calc(var(--fh) * 2.2);
+  padding: calc(var(--fh) * 0.35) calc(var(--fh) * 0.9);
+  background: rgb(255 255 255 / 0.92);
+  border-bottom: calc(var(--campo-lijn) * 2) solid var(--campo-roze);
+  border-radius: calc(var(--fh) * 0.3);
+}
+
+.galerij-kaart:hover .galerij-kaart__vel,
+.galerij-kaart:focus-visible .galerij-kaart__vel {
+  transform: rotateX(12deg) rotateY(-5deg) rotateZ(-4deg);
+  box-shadow: calc(var(--xw) * 8) calc(var(--xw) * 22) calc(var(--xw) * 36) rgb(18 12 16 / 0.32);
+}
+
+.galerij-kaart:focus-visible {
+  outline: calc(var(--campo-lijn) * 3) solid var(--campo-roze);
+  outline-offset: calc(var(--fh) * 0.4);
+  border-radius: var(--campo-hoek);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galerij-kaart__vel {
+    transition: none;
+  }
+}
+
+/* ---------- 12b4. bruidswerk: alleen tekstkolom links, filmstrip linksonder ----------
+   → Rechts blijft de foto vrij. De filmstrip is een klikbare strook met zes beeldjes
+     (taupe band met perforatie), tekst erboven; statisch, dus geen pauzeknop nodig (WCAG 2.2.2). */
+
+.blad--links {
+  grid-template-columns: minmax(0, calc(var(--xw) * 500)) minmax(0, 1fr);
+}
+
+.filmstrip {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-top: calc(var(--yh) * 22);
+  color: inherit;
+  text-decoration: none;
+}
+
+.filmstrip__band {
+  --gat: calc(var(--xw) * 7);
+  display: flex;
+  gap: calc(var(--xw) * 6);
+  padding: calc(var(--gat) * 2.6) calc(var(--xw) * 8);
+  border-radius: calc(var(--xw) * 4);
+  /* → perforatie boven en onder: lichte gaatjes op de taupe band */
+  background:
+    radial-gradient(circle at 50% 50%, rgb(246 250 253 / 0.9) 45%, transparent 50%) 0 calc(var(--gat) * 0.6) / calc(var(--gat) * 3) var(--gat) repeat-x,
+    radial-gradient(circle at 50% 50%, rgb(246 250 253 / 0.9) 45%, transparent 50%) 0 calc(100% - var(--gat) * 0.6) / calc(var(--gat) * 3) var(--gat) repeat-x,
+    var(--campo-taupe);
+  transform: rotate(-2deg);
+  box-shadow: calc(var(--xw) * 6) calc(var(--xw) * 12) calc(var(--xw) * 22) rgb(18 12 16 / 0.22);
+  transition: transform 0.5s ease;
+}
+
+.filmstrip__beeld {
+  display: block;
+  width: calc(var(--xw) * 64);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--xw) * 2);
+}
+
+.filmstrip__label {
+  display: inline-block;
+  margin-bottom: calc(var(--fh) * 0.8);
+  padding-bottom: calc(var(--fh) * 0.15);
+  border-bottom: calc(var(--campo-lijn) * 2) solid var(--campo-roze);
+}
+
+.filmstrip:hover .filmstrip__band,
+.filmstrip:focus-visible .filmstrip__band {
+  transform: rotate(0deg);
+}
+
+.filmstrip:focus-visible {
+  outline: calc(var(--campo-lijn) * 3) solid var(--campo-roze);
+  outline-offset: calc(var(--fh) * 0.4);
+  border-radius: var(--campo-hoek);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip__band {
+    transition: none;
+  }
+}
+
 /* ---------- 12c. drie kaarten naast elkaar ----------
    → Bouwt op .rij__kaarten (6b); hier alleen drie kolommen en de lijst-opmaak weg. */
 
@@ -1294,6 +1463,28 @@ body,
    → Kaarten onder elkaar; vaste achtergrond uit (mobiele browsers schalen die vreemd). */
 
 @media (orientation: portrait) {
+  /* Bruidswerk/rouwwerk: tekst over de volle breedte → overal de stevige waas; kaart onder de tekst. */
+  .rij--bruidswerk,
+  .rij--rouwwerk {
+    --rij-sluier: linear-gradient(var(--rij-veil-tekst-mix), var(--rij-veil-tekst-mix));
+  }
+  .blad {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(var(--fh) * 2);
+  }
+  .blad__lijst {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .galerij-kaart {
+    width: 80%;
+    justify-self: center;
+  }
+  .filmstrip__band {
+    overflow: hidden;
+  }
+  .filmstrip__beeld {
+    width: calc(var(--xw) * 220);
+  }
   .rij__kaarten--drie {
     grid-template-columns: minmax(0, 1fr);
   }
