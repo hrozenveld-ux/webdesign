@@ -1002,21 +1002,65 @@ body,
  * 10. PR7 — CONTACT + FORMULIER — variant licht (2b)
  *     Velden: wit vlak met taupe rand (rand 4,8:1 tegen #f0e8e0, 1.4.11), tekst #120c10.
  *     Lettergrootte = 0,8 × --fh (normaal formaat); staand scherm --fh (ondergrens 1rem, geen iOS-zoom).
- *     Bovenaan drie knoppen (mail, bel, WhatsApp: 2a .rij__actie--rij + 2e), daaronder het formulier.
+ *     Liggend: kop + drie knoppen (mail, bel, WhatsApp: 2a .rij__actie--rij + 2e) links, formulier rechts.
+ *     Staand: alles onder elkaar.
  * ========================================================================== */
 
 /* ---------- 10a. formulierkader ----------
-   → Omlijnd vak rond het formulier; kop en uitleg gecentreerd. */
+   → Omlijnd vak rond het formulier; kop en uitleg gecentreerd.
+     Raster van twee kolommen: naam en e-mail naast elkaar, de rest over de volle breedte. */
 
 .contact {
   box-sizing: border-box;
-  width: calc(var(--xw) * 620);
+  width: calc(var(--xw) * 560);
   max-width: 100%;
-  margin-top: calc(var(--yh) * 24);
-  padding: calc(var(--fh) * 1.4) calc(var(--fh) * 1.6);
+  padding: calc(var(--fh) * 0.9) calc(var(--fh) * 1.1);
   border: var(--campo-lijn) solid var(--campo-taupe);
   border-radius: var(--campo-hoek);
   text-align: left;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(var(--fh) * 0.7);
+}
+
+.contact > * {
+  grid-column: 1 / -1;
+}
+
+.contact > .contact__veld:has(#contact-naam),
+.contact > .contact__veld:has(#contact-email) {
+  grid-column: auto;
+}
+
+/* ---------- 10a2. liggend scherm: tekst + knoppen links, formulier rechts ----------
+   → Zo passen contactpagina en footer samen in één scherm. Bouwt op .rij__binnen (2a). */
+
+@media (orientation: landscape) {
+  .rij__binnen:has(> .contact) {
+    width: calc(var(--xw) * 1080);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--xw) * 560);
+    grid-template-areas:
+      "kop    form"
+      "knoppen form";
+    align-content: center;
+    column-gap: calc(var(--xw) * 64);
+    row-gap: calc(var(--yh) * 20);
+    text-align: left;
+  }
+  .rij__binnen:has(> .contact) > .rij__kopblok {
+    grid-area: kop;
+    align-self: end;
+  }
+  .rij__binnen:has(> .contact) > .rij__actie--rij {
+    grid-area: knoppen;
+    align-self: start;
+    justify-content: flex-start;
+  }
+  .rij__binnen:has(> .contact) > .contact {
+    grid-area: form;
+    align-self: center;
+  }
 }
 
 .contact__kop,
@@ -1025,7 +1069,7 @@ body,
 }
 
 .contact__uitleg {
-  margin-bottom: calc(var(--fh) * 0.8);
+  margin-bottom: calc(var(--fh) * 0.5);
 }
 
 /* ---------- 10b. velden ----------
@@ -1035,8 +1079,8 @@ body,
 .contact__veld {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--fh) * 0.3);
-  margin-bottom: calc(var(--fh) * 0.9);
+  gap: calc(var(--fh) * 0.2);
+  margin-bottom: calc(var(--fh) * 0.55);
 }
 
 
@@ -1056,7 +1100,8 @@ body,
 
 .contact textarea {
   resize: vertical;
-  min-height: calc(var(--fh) * 6);
+  height: calc(var(--fh) * 4.2); /* → ±4 regels; groeit mee als de bezoeker de hoek versleept */
+  min-height: calc(var(--fh) * 2.5);
 }
 
 .contact input:focus-visible,
@@ -1104,7 +1149,7 @@ body,
    → Kleine regel met link naar privacy.html; de knop zelf komt uit 2e. */
 
 .contact__privacy {
-  margin: calc(var(--fh) * 0.4) 0 calc(var(--fh) * 0.2);
+  margin: calc(var(--fh) * 0.1) 0 calc(var(--fh) * 0.5);
 }
 
 .contact__privacy a {
@@ -1126,11 +1171,17 @@ body,
 }
 
 /* ---------- 10f. staand scherm ----------
-   → Compactere binnenmarge van het formulier. */
+   → Compactere binnenmarge van het formulier; alle velden onder elkaar. */
 
 @media (orientation: portrait) {
   .contact {
     padding: calc(var(--fh) * 1) calc(var(--fh) * 0.9);
+    width: 100%; /* → volle kolombreedte op de telefoon */
+    grid-template-columns: minmax(0, 1fr); /* → naam en e-mail onder elkaar */
+  }
+  .contact > .contact__veld:has(#contact-naam),
+  .contact > .contact__veld:has(#contact-email) {
+    grid-column: 1 / -1;
   }
   /* Op de telefoon blijft de veldtekst --fh (ondergrens 1rem): kleiner laat iOS inzoomen. */
   .contact input,
@@ -1209,8 +1260,16 @@ body,
      minimaal schermhoogte, zodat de pagina niet halverwege ophoudt. */
 
 .rij--pagina {
-  min-height: calc(100svh - var(--menubalk-h));
+  flex: 1 0 auto; /* → vult het scherm tot de footer (podium__vulling is een flexkolom), geen vaste schermhoogte meer */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* → korte inhoud (Over, Contact) staat midden tussen menu en footer */
   background-attachment: fixed;
+}
+
+/* → Minder lucht boven en onder: pagina + footer passen samen in beeld (laptop én groot scherm). */
+.rij--pagina > .rij__binnen {
+  padding-block: calc(var(--yh) * 36);
 }
 
 /* ---------- 12c. drie kaarten naast elkaar ----------

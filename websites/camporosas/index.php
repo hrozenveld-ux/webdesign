@@ -34,7 +34,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
-    <link rel="stylesheet" href="scripts/campo.css?v=11">
+    <link rel="stylesheet" href="scripts/campo.css?v=12">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud" data-role="txt" class="tekst-div">Naar de inhoud</span></a>
@@ -463,7 +463,7 @@ Maak eventueel een afspraak en kom langs.</span>
 <section id="PR7" data-pagina="contact" class="rij rij--licht rij--pagina" aria-labelledby="PR7-kop">
               <div class="rij__binnen">
               <div class="rij__kopblok">
-                <p class="rij__boven"><span id="PR7-boven" class="tekst-div" data-role="ptxt">Contact</span></p>
+                <p class="rij__boven"><span id="PR7-boven" class="tekst-div" data-role="sub">Contact</span></p>
                 <h1 class="rij__kop"><span id="PR7-kop" class="tekst-div" data-role="kop">Kom langs of stel je vraag</span></h1>
                 <p class="rij__lead"><span id="PR7-lead" class="tekst-div" data-role="txt">Bel, mail, stuur een WhatsApp-bericht of gebruik het formulier. Een afspraak in het atelier kan ook.</span></p>
               </div>
