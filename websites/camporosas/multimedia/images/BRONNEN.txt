@@ -1,0 +1,13 @@
+Bronnen van foto's in deze map (bijhouden vóór publicatie)
+===========================================================
+
+rouwwerk.avif   Unsplash (gratis download, Unsplash-licentie: commercieel gebruik toegestaan,
+                naamsvermelding niet verplicht). Origineel 5616×3744, geen watermerk.
+                Fotopagina/fotograaf: [nog invullen — URL van de Unsplash-pagina]
+
+bruidswerk.avif Unsplash+ PREVIEW (watermerk "Unsplash+" in het beeld). NIET publiceren zonder
+                Unsplash+-licentie, of vervangen door een gratis/eigen foto.
+                Fotopagina: [nog invullen]
+
+Waarom: bij een vraag over auteursrecht kun je zo laten zien waar een foto vandaan komt
+en onder welke licentie. Eigen foto's (van Campo Rosas zelf) hoeven hier niet in.
