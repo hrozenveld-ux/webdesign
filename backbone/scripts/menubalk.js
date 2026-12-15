@@ -1,6 +1,6 @@
 /* ============================================================
  * module:    menubalk
- * doel:      menubalk--1: hamburger (portrait) + INFO-submenu
+ * doel:      menubalk--1: hamburger (portrait) + submenu's (koppen die alleen openklappen)
  * exports:   initMenubalk
  * gebruikt:  kern/dom.js
  * INDEX
@@ -13,8 +13,6 @@ export function initMenubalk(root = document) {
   qa(".menubalk--1", root).forEach((balk) => {
     const ham = balk.querySelector(".menubalk__hamburger");
     const paneel = balk.querySelector(".menubalk__paneel");
-    const infoMob = balk.querySelector(".menubalk__knop--info-mob");
-    const subMob = balk.querySelector(".menubalk__sub-mob");
 
     if (ham && paneel) {
       ham.addEventListener("click", () => {
@@ -64,11 +62,21 @@ export function initMenubalk(root = document) {
       });
     }
 
-    if (infoMob && subMob) {
-      infoMob.addEventListener("click", () => {
-        const open = infoMob.getAttribute("aria-expanded") === "true";
-        infoMob.setAttribute("aria-expanded", open ? "false" : "true");
-        subMob.hidden = open;
+    // Mobiel paneel: elke kop-knop (button.menubalk__knop) klapt zijn eigen lijst open:
+    // het element uit aria-controls, anders de eerstvolgende .menubalk__sub-mob.
+    for (const knop of balk.querySelectorAll(".menubalk__paneel button.menubalk__knop")) {
+      const id = knop.getAttribute("aria-controls");
+      let lijst = id ? balk.querySelector(`#${CSS.escape(id)}`) : null;
+      if (!lijst) {
+        const volgende = knop.nextElementSibling;
+        lijst = volgende?.classList.contains("menubalk__sub-mob") ? volgende : null;
+      }
+      if (!lijst) continue;
+      knop.setAttribute("aria-expanded", lijst.hidden ? "false" : "true");
+      knop.addEventListener("click", () => {
+        const open = knop.getAttribute("aria-expanded") === "true";
+        knop.setAttribute("aria-expanded", open ? "false" : "true");
+        lijst.hidden = open;
       });
     }
   });

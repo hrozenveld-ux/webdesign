@@ -40,6 +40,7 @@ RedirectMatch 404 "/php/(config[^/]*|catalogus)\.php$"
 
 # ------------------------------------------------------------
 # Taal-URL's (fase 4): / = Nederlands, /en/ = Engels, … — scripts/taal-render.php
+# Pagina-URL's: /bruidswerk/ en /en/bruidswerk/ (zelfde renderer, data-pagina in index.php).
 # index.php blijft het enige sjabloon; een taal bestaat zodra i18n/text.<taal>.json er is.
 # Zonder mod_rewrite werkt de site gewoon (alleen Nederlands + vertaling in de browser).
 # ------------------------------------------------------------
@@ -47,9 +48,19 @@ RedirectMatch 404 "/php/(config[^/]*|catalogus)\.php$"
   RewriteEngine On
   # /en → /en/
   RewriteRule ^[a-z]{2}$ %{REQUEST_URI}/ [R=301,L]
-  # Pagina's
-  RewriteRule ^(?:index\.php)?$ scripts/taal-render.php?taal=nl [QSA,END]
-  RewriteRule ^([a-z]{2})/(?:index\.php)?$ scripts/taal-render.php?taal=$1 [QSA,END]
+  # Home (/ en /en/). /index.php zonder pagina = werkweergave met alle pagina's (illustrator, taalblad; noindex).
+  RewriteRule ^$ scripts/taal-render.php?taal=nl&pagina=home [QSA,END]
+  RewriteRule ^index\.php$ scripts/taal-render.php?taal=nl [QSA,END]
+  RewriteRule ^([a-z]{2})/(?:index\.php)?$ scripts/taal-render.php?taal=$1&pagina=home [QSA,END]
+  # Eigen pagina's uit hetzelfde sjabloon (data-pagina in index.php): /bruidswerk/, /en/bruidswerk/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(?:[a-z]{2}/)?[a-z][a-z0-9-]{2,30}$ %{REQUEST_URI}/ [R=301,L]
+  # Een echte map (scripts/, multimedia/, later een module) gaat altijd voor op een pagina.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([a-z][a-z0-9-]{2,30})/(?:index\.php)?$ scripts/taal-render.php?taal=nl&pagina=$1 [QSA,END]
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([a-z]{2})/([a-z][a-z0-9-]{2,30})/(?:index\.php)?$ scripts/taal-render.php?taal=$1&pagina=$2 [QSA,END]
   # Vangnet: bestanden onder /en/ die naar de sitewortel wijzen (paden uit JS, data-attributen).
   # Alleen statische bestandstypen: nooit PHP, nooit data, nooit verborgen bestanden.
   RewriteRule ^[a-z]{2}/(?!\.|.*/\.)(.+\.(?:css|js|mjs|json|webmanifest|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|mp4|webm|mp3))$ $1 [END]

@@ -73,8 +73,15 @@ export function applyCatConfig(doc = document, config = DEFAULT_CAT_CONFIG, opts
   // site één map hoger dan de pagina.
   const paginaHref = doc.baseURI ?? (typeof location !== "undefined" ? location.href : "");
   const serverTaal = doc.documentElement?.getAttribute("data-i18n-server") || "";
+  // Pagina-URL's (/bruidswerk/, /en/bruidswerk/): taal-render zet het pad naar de sitewortel in data-site-basis.
+  const siteBasis = doc.documentElement?.getAttribute("data-site-basis") || "";
   const baseHref =
-    opts.baseHref ?? (serverTaal && serverTaal !== "nl" && paginaHref ? new URL("../", paginaHref).href : paginaHref);
+    opts.baseHref ??
+    (siteBasis && paginaHref
+      ? new URL(siteBasis, paginaHref).href
+      : serverTaal && serverTaal !== "nl" && paginaHref
+        ? new URL("../", paginaHref).href
+        : paginaHref);
   const font = config.font;
   injectCatFontFace(font, doc);
 

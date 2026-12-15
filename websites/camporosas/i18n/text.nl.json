@@ -75,9 +75,33 @@
         "role": "txt",
         "text": "Zijdebloemen voor thuis, bedrijf en bijzondere momenten"
     },
+    "HD-omschrijving-bruidswerk": {
+        "role": "txt",
+        "text": "Bruidsboeket, corsages en tafelstukken van zijdebloemen, te huur of te koop"
+    },
+    "HD-omschrijving-rouwwerk": {
+        "role": "txt",
+        "text": "Rouwstukken en rouwboeketten van zijdebloemen, met rust en zorg gemaakt"
+    },
+    "HD-omschrijving-webshop": {
+        "role": "txt",
+        "text": "De webshop van Campo Rosas opent binnenkort"
+    },
     "HD-titel": {
         "role": "txt",
         "text": "Campo Rosas"
+    },
+    "HD-titel-bruidswerk": {
+        "role": "txt",
+        "text": "Bruidswerk | Campo Rosas"
+    },
+    "HD-titel-rouwwerk": {
+        "role": "txt",
+        "text": "Rouwwerk | Campo Rosas"
+    },
+    "HD-titel-webshop": {
+        "role": "txt",
+        "text": "Webshop | Campo Rosas"
     },
     "MN-abonnementen": {
         "role": "menu",
@@ -123,6 +147,10 @@
         "role": "menu",
         "text": "Toegankelijkheid"
     },
+    "MN-webshop": {
+        "role": "menu",
+        "text": "Webshop"
+    },
     "MN-zakelijk": {
         "role": "menu",
         "text": "Zakelijk"
@@ -146,6 +174,22 @@
     "PR1-verder": {
         "role": "txt",
         "text": "Beelden afspelen"
+    },
+    "PR10-boven": {
+        "role": "sub",
+        "text": "Webshop"
+    },
+    "PR10-knop": {
+        "role": "knop",
+        "text": "Neem contact op"
+    },
+    "PR10-kop": {
+        "role": "kop",
+        "text": "De webshop opent binnenkort"
+    },
+    "PR10-lead": {
+        "role": "txt",
+        "text": "Wil je nu al iets kopen of huren? Neem contact met ons op, dan helpen we je graag."
     },
     "PR2-boven": {
         "role": "sub",
@@ -203,17 +247,13 @@
         "role": "sub",
         "text": "Voor particulieren"
     },
-    "PR3-bruid-knop": {
-        "role": "knop",
-        "text": "Plan een afspraak"
-    },
     "PR3-bruid-kop": {
         "role": "sub",
         "text": "Bruidswerk"
     },
-    "PR3-bruid-txt": {
+    "PR3-bruid-kort": {
         "role": "txt",
-        "text": "Bruidsboeket, corsages en tafelstukken in jullie kleuren. Te huur of te koop, en na de trouwdag nog net zo mooi."
+        "text": "Boeketten en decoratie voor jullie trouwdag"
     },
     "PR3-kop": {
         "role": "kop",
@@ -223,17 +263,13 @@
         "role": "txt",
         "text": "Zijden bloemen blijven mooi, de hele dag en lang daarna. Wij maken ze op maat, voor een feest of als laatste groet."
     },
-    "PR3-rouw-knop": {
-        "role": "knop",
-        "text": "Neem contact op"
-    },
     "PR3-rouw-kop": {
         "role": "sub",
         "text": "Rouwwerk"
     },
-    "PR3-rouw-txt": {
+    "PR3-rouw-kort": {
         "role": "txt",
-        "text": "Een blijvend bloemstuk, met rust en zorg gemaakt. Wij denken met u mee over vorm, kleur en tekst."
+        "text": "Bloemstukken voor een afscheid"
     },
     "PR4-boven": {
         "role": "sub",
@@ -418,6 +454,102 @@
     "PR7-whatsapp": {
         "role": "knop",
         "text": "WhatsApp"
+    },
+    "PR8-boven": {
+        "role": "sub",
+        "text": "Particulier"
+    },
+    "PR8-huur-kop": {
+        "role": "sub",
+        "text": "Huren of kopen"
+    },
+    "PR8-huur-txt": {
+        "role": "txt",
+        "text": "Huur je bloemen voor één dag, of koop ze en bewaar ze als herinnering. We bespreken samen wat het beste past."
+    },
+    "PR8-k1-kop": {
+        "role": "sub",
+        "text": "Bruidsboeket"
+    },
+    "PR8-k1-txt": {
+        "role": "txt",
+        "text": "Een boeket dat past bij de jurk en bij jullie kleuren. Het verwelkt niet, ook niet op een lange dag."
+    },
+    "PR8-k2-kop": {
+        "role": "sub",
+        "text": "Corsages"
+    },
+    "PR8-k2-txt": {
+        "role": "txt",
+        "text": "Voor de bruidegom, de getuigen en de ouders, in dezelfde stijl als het boeket."
+    },
+    "PR8-k3-kop": {
+        "role": "sub",
+        "text": "Tafel en locatie"
+    },
+    "PR8-k3-txt": {
+        "role": "txt",
+        "text": "Tafelstukken en decoratie voor de ceremonie en het feest."
+    },
+    "PR8-knop": {
+        "role": "knop",
+        "text": "Plan een afspraak"
+    },
+    "PR8-kop": {
+        "role": "kop",
+        "text": "Bruidswerk"
+    },
+    "PR8-lead": {
+        "role": "txt",
+        "text": "Bruidsboeket, corsages en tafelstukken in jullie kleuren. Te huur of te koop, en na de trouwdag nog net zo mooi."
+    },
+    "PR9-boven": {
+        "role": "sub",
+        "text": "Particulier"
+    },
+    "PR9-k1-kop": {
+        "role": "sub",
+        "text": "Rouwstuk"
+    },
+    "PR9-k1-txt": {
+        "role": "txt",
+        "text": "Een bloemstuk voor op of bij de kist, in kleuren die passen bij wie u herdenkt."
+    },
+    "PR9-k2-kop": {
+        "role": "sub",
+        "text": "Rouwboeket"
+    },
+    "PR9-k2-txt": {
+        "role": "txt",
+        "text": "Een boeket om mee te geven of neer te leggen."
+    },
+    "PR9-k3-kop": {
+        "role": "sub",
+        "text": "Blijvende herinnering"
+    },
+    "PR9-k3-txt": {
+        "role": "txt",
+        "text": "Zijden bloemen blijven mooi. Na de uitvaart kunt u het bloemstuk mee naar huis nemen."
+    },
+    "PR9-knop": {
+        "role": "knop",
+        "text": "Neem contact op"
+    },
+    "PR9-kop": {
+        "role": "kop",
+        "text": "Rouwwerk"
+    },
+    "PR9-lead": {
+        "role": "txt",
+        "text": "Een blijvend bloemstuk, met rust en zorg gemaakt. Wij denken met u mee over vorm, kleur en tekst."
+    },
+    "PR9-rust-kop": {
+        "role": "sub",
+        "text": "In alle rust"
+    },
+    "PR9-rust-txt": {
+        "role": "txt",
+        "text": "U hoeft nog niet alles te weten. Neem contact op, dan denken wij met u mee."
     },
     "VL-uit": {
         "role": "txt",

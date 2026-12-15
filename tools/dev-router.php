@@ -53,39 +53,56 @@ if ($cspAan && $isSitePagina) {
     }
 }
 
-/* ---------- Taal-URL's (fase 4), zelfde regels als .htaccess / nginx ----------
- * /websites/<site>/        → <site>/scripts/taal-render.php?taal=nl
- * /websites/<site>/en/     → idem ?taal=en  (/en zonder slash → 301)
+/* ---------- Taal- en pagina-URL's, zelfde regels als .htaccess / nginx ----------
+ * /websites/<site>/            → <site>/scripts/taal-render.php?taal=nl&pagina=home
+ * /websites/<site>/index.php   → idem zonder pagina (werkweergave: alle pagina's, voor de illustrator)
+ * /websites/<site>/en/         → ?taal=en&pagina=home  (/en zonder slash → 301)
+ * /websites/<site>/bruidswerk/ → ?taal=nl&pagina=bruidswerk, /en/bruidswerk/ → ?taal=en&pagina=…
+ *                                (een echte map met die naam gaat voor)
  * /websites/<site>/en/<statisch bestand> → bestand uit de sitewortel (vangnet)
  * Ook voor /backbone/. Alleen als de site scripts/taal-render.php heeft.
  */
 $wortel = dirname(__DIR__);
-if (preg_match('#^/((?:websites/[a-z0-9_-]+)|backbone)(?:/(index\.php)?|/([a-z]{2})(/.*)?)?$#', $pad, $tm)) {
+if (preg_match('#^/((?:websites/[a-z0-9_-]+)|backbone)(/.*)?$#', $pad, $tm)) {
     $siteMap = $wortel . '/' . $tm[1];
     $render = $siteMap . '/scripts/taal-render.php';
-    $taal = $tm[3] ?? '';
-    $rest = $tm[4] ?? null;
+    $rest = $tm[2] ?? '';
     $sitePad = '/' . $tm[1] . '/';
+    $start = static function (string $taal, string $pagina) use ($render, $sitePad): bool {
+        $q = 'taal=' . $taal . ($pagina !== '' ? '&pagina=' . $pagina : '');
+        $orig = (string) ($_SERVER['QUERY_STRING'] ?? '');
+        $_SERVER['QUERY_STRING'] = $q . ($orig !== '' ? '&' . $orig : '');
+        $_GET = ['taal' => $taal] + ($pagina !== '' ? ['pagina' => $pagina] : []) + $_GET;
+        $_SERVER['SCRIPT_NAME'] = $sitePad . 'scripts/taal-render.php';
+        require $render;
+        return true;
+    };
     if (is_file($render)) {
-        if ($taal === '' && !str_ends_with($pad, '/' . $tm[1])) {
-            $_GET['taal'] = 'nl';
-            $_SERVER['SCRIPT_NAME'] = $sitePad . 'scripts/taal-render.php';
-            require $render;
-            return true;
+        if ($rest === '/') {
+            return $start('nl', 'home');
         }
-        if ($taal !== '' && !is_dir($siteMap . '/' . $taal)) {
-            if ($rest === null) {
+        if ($rest === '/index.php') {
+            return $start('nl', '');
+        }
+        if (preg_match('#^/([a-z]{2})(/.*)?$#', $rest, $lm) && !is_dir($siteMap . '/' . $lm[1])) {
+            $taal = $lm[1];
+            $taalRest = $lm[2] ?? null;
+            if ($taalRest === null) {
                 header('Location: ' . $sitePad . $taal . '/', true, 301);
                 return true;
             }
-            if ($rest === '/' || $rest === '/index.php') {
-                $_GET['taal'] = $taal;
-                $_SERVER['SCRIPT_NAME'] = $sitePad . 'scripts/taal-render.php';
-                require $render;
-                return true;
+            if ($taalRest === '/' || $taalRest === '/index.php') {
+                return $start($taal, 'home');
+            }
+            if (preg_match('#^/([a-z][a-z0-9-]{2,30})(/(?:index\.php)?)?$#', $taalRest, $pm)) {
+                if (($pm[2] ?? '') === '') {
+                    header('Location: ' . $sitePad . $taal . '/' . $pm[1] . '/', true, 301);
+                    return true;
+                }
+                return $start($taal, $pm[1]);
             }
             $statisch = '#^/(?!\.|.*/\.)(.+\.(css|js|mjs|json|webmanifest|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|mp4|webm|mp3))$#i';
-            $bestand = preg_match($statisch, $rest, $sm) ? realpath($siteMap . '/' . $sm[1]) : false;
+            $bestand = preg_match($statisch, $taalRest, $sm) ? realpath($siteMap . '/' . $sm[1]) : false;
             $siteEcht = realpath($siteMap);
             if ($bestand !== false && $siteEcht !== false && is_file($bestand) && str_starts_with($bestand, $siteEcht . '/')) {
                 $mime = [
@@ -105,6 +122,15 @@ if (preg_match('#^/((?:websites/[a-z0-9_-]+)|backbone)(?:/(index\.php)?|/([a-z]{
             header('Content-Type: text/plain; charset=utf-8');
             echo "Niet gevonden (dev-router, taal-URL).\n";
             return true;
+        }
+        // Eigen pagina (geen echte map of bestand met die naam).
+        if (preg_match('#^/([a-z][a-z0-9-]{2,30})(/(?:index\.php)?)?$#', $rest, $pm)
+            && !file_exists($siteMap . '/' . $pm[1])) {
+            if (($pm[2] ?? '') === '') {
+                header('Location: ' . $sitePad . $pm[1] . '/', true, 301);
+                return true;
+            }
+            return $start('nl', $pm[1]);
         }
     }
 }

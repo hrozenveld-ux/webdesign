@@ -17,6 +17,7 @@
  *   9. PR6  over Campo Rosas
  *  10. PR7  contact + formulier
  *  11. FOOTER (FT)
+ *  12. EIGEN PAGINA'S: PR8 bruidswerk, PR9 rouwwerk, PR10 webshop (alleen op hun eigen URL)
  *
  * Substructuur binnen elk blok: sub-kopjes a, b, c … altijd in deze volgorde van soort
  * (wat een blok niet heeft, slaat het over):
@@ -826,7 +827,36 @@ body,
   flex: 1 1 auto;
 }
 
-/* ---------- 6c. staand scherm ----------
+/* ---------- 6c. kaart als link (wegwijzer naar /bruidswerk/ en /rouwwerk/) ----------
+   → De hele kaart is klikbaar. Geen linkblauw of onderstreping: kleur en letter komen uit de
+     data-role. Hover/focus: lichte rand, zodat zichtbaar is dat de kaart een link is. */
+
+.rij__kaart--link {
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.rij__kaart--link:hover {
+  box-shadow: 0 0 0 calc(var(--campo-lijn) * 2) rgb(255 255 255 / 0.9);
+  transform: translateY(calc(var(--yh) * -2));
+}
+
+.rij__kaart--link:focus-visible {
+  outline: calc(var(--campo-lijn) * 3) solid var(--campo-roze);
+  outline-offset: calc(var(--campo-lijn) * 3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rij__kaart--link {
+    transition: none;
+  }
+  .rij__kaart--link:hover {
+    transform: none;
+  }
+}
+
+/* ---------- 6d. staand scherm ----------
    → Kaarten onder elkaar. */
 
 @media (orientation: portrait) {
@@ -1109,4 +1139,56 @@ body,
 
 .site-voet a:hover {
   color: var(--campo-roze);
+}
+
+
+/* ==========================================================================
+ * 12. PR8–PR10 — EIGEN PAGINA'S (bruidswerk, rouwwerk, webshop) — variant foto (2d)
+ *     Elke pagina = één fotorij met glaspanelen zoals PR3 en de hero (geen donkere vlakken).
+ *     scripts/taal-render.php toont een rij alleen op zijn eigen URL (data-pagina in index.php).
+ * ========================================================================== */
+
+/* ---------- 12a. achtergrondfoto per pagina ----------
+   → Foto wisselen: pas de url() aan. Sluier en glas per rij: illustrator links, "Glas". */
+
+.rij--bruidswerk {
+  background-image: var(--rij-sluier), url("../multimedia/images/collectie/tafelstuk-buiten.webp");
+}
+
+.rij--rouwwerk {
+  background-image: var(--rij-sluier), url("../multimedia/images/collectie/orchidee-goud.webp");
+}
+
+.rij--webshop {
+  background-image: var(--rij-sluier), url("../multimedia/images/collectie/pioen-lelie.webp");
+}
+
+/* ---------- 12b. opbouw ----------
+   → De foto blijft staan tijdens het scrollen van de panelen (zelfde gevoel als de hero);
+     minimaal schermhoogte, zodat de pagina niet halverwege ophoudt. */
+
+.rij--pagina {
+  min-height: calc(100svh - var(--menubalk-h));
+  background-attachment: fixed;
+}
+
+/* ---------- 12c. drie kaarten naast elkaar ----------
+   → Bouwt op .rij__kaarten (6b); hier alleen drie kolommen en de lijst-opmaak weg. */
+
+.rij__kaarten--drie {
+  list-style: none;
+  padding: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ---------- 12d. staand scherm ----------
+   → Kaarten onder elkaar; vaste achtergrond uit (mobiele browsers schalen die vreemd). */
+
+@media (orientation: portrait) {
+  .rij__kaarten--drie {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rij--pagina {
+    background-attachment: scroll;
+  }
 }

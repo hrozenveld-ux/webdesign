@@ -167,7 +167,9 @@ export function applyI18nMap(map, root = document, lang = "") {
  */
 export async function loadI18nMap(lang) {
   const code = lang || getI18nLang();
-  const url = new URL(`i18n/text.${code}.json`, document.baseURI);
+  // Op een pagina-URL (/bruidswerk/, taal-render.php) ligt de sitewortel hoger: data-site-basis.
+  const basis = document.documentElement.getAttribute("data-site-basis") || "./";
+  const url = new URL(`i18n/text.${code}.json`, new URL(basis, document.baseURI));
   try {
     const res = await fetch(url.href, { cache: "no-cache" });
     if (!res.ok) return null;
