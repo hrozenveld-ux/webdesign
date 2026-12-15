@@ -1412,7 +1412,9 @@ body,
 }
 
 .blad--rouw .galerij-kaart {
-  align-self: center;
+  align-self: start;
+  margin-top: calc(var(--yh) * -110); /* → kaart hoger dan de tekst ernaast */
+  text-align: right; /* → label rechtsboven de kaart */
 }
 
 /* Gespiegelde kanteling: de kaart wijst naar linksboven. */
