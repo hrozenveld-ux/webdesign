@@ -1241,14 +1241,16 @@ body,
  * ========================================================================== */
 
 /* ---------- 12a. achtergrondfoto per pagina ----------
-   → Foto wisselen: pas de url() aan. Sluier en glas per rij: illustrator links, "Glas". */
+   → Foto wisselen: pas de url() aan. Sluier en glas per rij: illustrator links, "Glas".
+   → Whitewash = --rij-veil-dekking in de style van de rij (index.php, PR8/PR9): stevig (0,6),
+     foto blijft herkenbaar. Hoger = witter. */
 
 .rij--bruidswerk {
-  background-image: var(--rij-sluier), url("../multimedia/images/collectie/tafelstuk-buiten.webp");
+  background-image: var(--rij-sluier), url("../multimedia/images/bruidswerk.avif");
 }
 
 .rij--rouwwerk {
-  background-image: var(--rij-sluier), url("../multimedia/images/collectie/orchidee-goud.webp");
+  background-image: var(--rij-sluier), url("../multimedia/images/rouwwerk.avif");
 }
 
 .rij--webshop {
