@@ -902,8 +902,8 @@ body,
 
 
 /* ==========================================================================
- * 8. PR5 — COLLECTIE: vast rooster (de galerij-module komt apart) — variant donker (2c)
- *    Zes foto's met onderschrift: breed 3 × 2, staand 2 × 3.
+ * 8. PR5 — COLLECTIE: vier collecties als wegwijzer — variant licht (2b, geen donker vlak)
+ *    Bruidswerk, Rouwwerk, Maatwerk, Webshop: breed 4 naast elkaar, staand 2 × 2.
  * ========================================================================== */
 
 /* ---------- 8a. rooster ----------
@@ -938,11 +938,46 @@ body,
 }
 
 
-/* ---------- 8c. staand scherm ----------
-   → Twee kolommen. */
+/* ---------- 8c. vier collecties als wegwijzer (Bruidswerk, Rouwwerk, Maatwerk, Webshop) ----------
+   → Vier kolommen; de hele tegel is een link naar de pagina. Geen linkblauw of onderstreping:
+     kleur en letter van het onderschrift komen uit de data-role. Hover: foto iets lichter. */
+
+.collectie--vier {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.collectie__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--campo-hoek);
+}
+
+.collectie__link img {
+  transition: filter 0.2s ease;
+}
+
+.collectie__link:hover img {
+  filter: brightness(1.08);
+}
+
+.collectie__link:focus-visible {
+  outline: calc(var(--campo-lijn) * 3) solid var(--campo-roze);
+  outline-offset: calc(var(--campo-lijn) * 3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collectie__link img {
+    transition: none;
+  }
+}
+
+/* ---------- 8d. staand scherm ----------
+   → Twee kolommen (ook bij de vier collecties). */
 
 @media (orientation: portrait) {
-  .collectie {
+  .collectie,
+  .collectie--vier {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: calc(var(--xw) * 24);
   }

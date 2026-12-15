@@ -75,6 +75,10 @@
         "role": "txt",
         "text": "Zijdebloemen voor thuis, bedrijf en bijzondere momenten"
     },
+    "HD-omschrijving-abonnementen": {
+        "role": "txt",
+        "text": "Elke maand een nieuw bloemstuk van zijde voor je bedrijf, geplaatst en gewisseld door Campo Rosas"
+    },
     "HD-omschrijving-bruidswerk": {
         "role": "txt",
         "text": "Bruidsboeket, corsages en tafelstukken van zijdebloemen, te huur of te koop"
@@ -98,6 +102,10 @@
     "HD-titel": {
         "role": "txt",
         "text": "Campo Rosas"
+    },
+    "HD-titel-abonnementen": {
+        "role": "txt",
+        "text": "Abonnementen | Campo Rosas"
     },
     "HD-titel-bruidswerk": {
         "role": "txt",
@@ -304,32 +312,24 @@
         "text": "Meerdere locaties of een eigen huisstijl. Wij maken een voorstel."
     },
     "PR5-boven": {
-        "role": "ptxt",
+        "role": "sub",
         "text": "Collectie"
     },
     "PR5-c1": {
         "role": "sub",
-        "text": "Avondtafel"
+        "text": "Bruidswerk"
     },
     "PR5-c2": {
         "role": "sub",
-        "text": "Orchidee in goud"
+        "text": "Rouwwerk"
     },
     "PR5-c3": {
         "role": "sub",
-        "text": "Pioen en lelie"
+        "text": "Maatwerk"
     },
     "PR5-c4": {
         "role": "sub",
-        "text": "Tafelstuk voor buiten"
-    },
-    "PR5-c5": {
-        "role": "sub",
-        "text": "Tuinboeket"
-    },
-    "PR5-c6": {
-        "role": "sub",
-        "text": "Zomerboeket"
+        "text": "Webshop"
     },
     "PR5-knop": {
         "role": "knop",

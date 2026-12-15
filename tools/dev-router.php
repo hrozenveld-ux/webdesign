@@ -128,6 +128,11 @@ if (preg_match('#^/((?:websites/[a-z0-9_-]+)|backbone)(/.*)?$#', $pad, $tm)) {
             echo "Niet gevonden (dev-router, taal-URL).\n";
             return true;
         }
+        // Map zonder slash (ook een paginamap zoals bruidswerk/): eerst de slash, anders kloppen relatieve paden niet.
+        if (preg_match('#^/[^.?]+$#', $rest) && !str_ends_with($rest, '/') && is_dir($siteMap . $rest)) {
+            header('Location: ' . $sitePad . ltrim($rest, '/') . '/', true, 301);
+            return true;
+        }
         // Eigen pagina (geen echte map of bestand met die naam).
         if (preg_match('#^/([a-z][a-z0-9-]{2,30})(/(?:index\.php)?)?$#', $rest, $pm)
             && !file_exists($siteMap . '/' . $pm[1])) {

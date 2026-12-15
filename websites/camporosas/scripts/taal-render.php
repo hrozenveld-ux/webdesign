@@ -60,6 +60,9 @@ function taal_talen(string $siteRoot): array
 /** Sjabloon uitvoeren zoals de webserver dat zou doen (PHP in index.php blijft PHP, nooit broncode). */
 function taal_sjabloon(string $pad): string
 {
+    if (!defined('TAAL_SJABLOON')) {
+        define('TAAL_SJABLOON', true);   // index.php ziet zo dat hij al via de renderer loopt
+    }
     ob_start();
     try {
         include $pad;
@@ -385,8 +388,13 @@ function taal_pagina_links(string $html, string $taal, string $pagina): string
 
 function taal_render(string $siteRoot, string $sjabloon, string $taal, string $pagina = ''): string
 {
+    return taal_render_html($siteRoot, taal_sjabloon($sjabloon), $taal, $pagina);
+}
+
+/** Zelfde als taal_render, maar op al uitgevoerde sjabloon-HTML (scripts/pagina-zelf.php). */
+function taal_render_html(string $siteRoot, string $html, string $taal, string $pagina = ''): string
+{
     $talen = taal_talen($siteRoot);
-    $html = taal_sjabloon($sjabloon);
     $basis = taal_basis($taal, $pagina);
     if ($pagina !== '') {
         if (!in_array($pagina, taal_pagina_lijst($html), true)) {
@@ -427,6 +435,10 @@ function taal_render(string $siteRoot, string $sjabloon, string $taal, string $p
 }
 
 /* ---------- verzoek ---------- */
+
+if (defined('TAAL_RENDER_BIBLIOTHEEK')) {
+    return;   // alleen de functies (scripts/pagina-zelf.php)
+}
 
 /** Eerste waarde van een parameter: die zet de rewrite-regel; een later ?pagina=… van de bezoeker (QSA) telt niet. */
 function taal_param(string $naam, string $standaard): string

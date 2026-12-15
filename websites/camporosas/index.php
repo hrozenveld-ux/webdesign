@@ -1,3 +1,4 @@
+<?php /* Zonder rewrite/dev-router (kale php -S): toch per pagina renderen. Niet weghalen. */ if (!defined('TAAL_SJABLOON')) { require __DIR__ . '/scripts/pagina-zelf.php'; } ?>
 <!DOCTYPE html>
 <html lang="nl">
   <head>
@@ -10,6 +11,8 @@
     <meta name="pagina-omschrijving" data-pagina="bruidswerk" id="HD-omschrijving-bruidswerk" content="Bruidsboeket, corsages en tafelstukken van zijdebloemen, te huur of te koop">
     <meta name="pagina-titel" data-pagina="rouwwerk" id="HD-titel-rouwwerk" content="Rouwwerk | Campo Rosas">
     <meta name="pagina-omschrijving" data-pagina="rouwwerk" id="HD-omschrijving-rouwwerk" content="Rouwstukken en rouwboeketten van zijdebloemen, met rust en zorg gemaakt">
+    <meta name="pagina-titel" data-pagina="abonnementen" id="HD-titel-abonnementen" content="Abonnementen | Campo Rosas">
+    <meta name="pagina-omschrijving" data-pagina="abonnementen" id="HD-omschrijving-abonnementen" content="Elke maand een nieuw bloemstuk van zijde voor je bedrijf, geplaatst en gewisseld door Campo Rosas">
     <meta name="pagina-titel" data-pagina="over" id="HD-titel-over" content="Over ons | Campo Rosas">
     <meta name="pagina-omschrijving" data-pagina="over" id="HD-omschrijving-over" content="Wie Campo Rosas is en hoe wij zijdebloemen maken">
     <meta name="pagina-titel" data-pagina="contact" id="HD-titel-contact" content="Contact | Campo Rosas">
@@ -31,7 +34,7 @@
 <!-- @examples-css-end -->
     <link rel="stylesheet" href="scripts/voorlees.css?v=1">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
-    <link rel="stylesheet" href="scripts/campo.css?v=9">
+    <link rel="stylesheet" href="scripts/campo.css?v=10">
 </head>
   <body>
     <a class="skiplink" href="#PR1"><span id="MN-naar-inhoud" data-role="txt" class="tekst-div">Naar de inhoud</span></a>
@@ -134,7 +137,7 @@
                   </button>
                   <ul class="menubalk__sub" data-aria-id="AR-zakelijk" aria-label="Zakelijk">
                     <li>
-                      <a href="#PR4"><span id="MN-abonnementen" class="tekst-div" data-role="menu">Abonnementen</span></a>
+                      <a href="abonnementen/" data-pagina-link="abonnementen"><span id="MN-abonnementen" class="tekst-div" data-role="menu">Abonnementen</span></a>
                     </li>
                   </ul>
                 </div>
@@ -183,7 +186,7 @@
               </button>
               <ul class="menubalk__sub-mob" id="menubalk-mob-zakelijk" hidden>
                 <li>
-                  <a href="#PR4"><span class="tekst-div" data-tekst-for="MN-abonnementen" data-role="menu">Abonnementen</span></a>
+                  <a href="abonnementen/" data-pagina-link="abonnementen"><span class="tekst-div" data-tekst-for="MN-abonnementen" data-role="menu">Abonnementen</span></a>
                 </li>
               </ul>
               <button type="button" class="menubalk__knop menubalk__knop--info-mob" aria-expanded="false" aria-controls="menubalk-mob-info">
@@ -280,7 +283,7 @@ Maak eventueel een afspraak en kom langs.</span>
                 </div>
               </div>
               <p class="pr2__actie">
-                <a style="margin-top: calc(var(--xw) * 25);" class="pr2__knop campo-knop" data-knop="oudroze" href="#PR4">
+                <a style="margin-top: calc(var(--xw) * 25);" class="pr2__knop campo-knop" data-knop="oudroze" href="abonnementen/" data-pagina-link="abonnementen">
                   <span id="PR2-knop" class="tekst-div">Bekijk abonnementen</span>
                 </a>
               </p>
@@ -289,12 +292,12 @@ Maak eventueel een afspraak en kom langs.</span>
 
 <!-- PR4–PR7: rijen in de stijl van PR1/PR2 (opmaak: scripts/campo.css, knoppen: data-knop).
      PR3 (bruidswerk/rouwwerk) is vervallen: die staan alleen op hun eigen pagina (PR8, PR9).
-     PR6 = pagina over/, PR7 = pagina contact/. Teksten zijn voorlopig: pas ze aan in de nl-sheet. -->
-<section id="PR4" data-pagina="home" class="rij rij--licht" aria-labelledby="PR4-kop">
+     PR4 = pagina abonnementen/, PR6 = pagina over/, PR7 = pagina contact/. Teksten zijn voorlopig: pas ze aan in de nl-sheet. -->
+<section id="PR4" data-pagina="abonnementen" class="rij rij--licht rij--pagina" aria-labelledby="PR4-kop">
               <div class="rij__binnen">
               <div class="rij__kopblok">
                 <p class="rij__boven"><span id="PR4-boven" class="tekst-div" data-role="sub">Abonnementen</span></p>
-                <h2 class="rij__kop"><span id="PR4-kop" class="tekst-div" data-role="kop">Elke maand een nieuw bloemstuk</span></h2>
+                <h1 class="rij__kop"><span id="PR4-kop" class="tekst-div" data-role="kop">Elke maand een nieuw bloemstuk</span></h1>
                 <p class="rij__lead"><span id="PR4-lead" class="tekst-div" data-role="txt">Kies de grootte en het aantal plekken. Wij plaatsen, wisselen en nemen het vorige stuk weer mee.</span></p>
               </div>
               <ul class="rij__plannen">
@@ -316,19 +319,18 @@ Maak eventueel een afspraak en kom langs.</span>
               </div>
             </section>
 
-<section id="PR5" data-pagina="home" class="rij rij--donker" aria-labelledby="PR5-kop">
+<section id="PR5" data-pagina="home" class="rij rij--licht" aria-labelledby="PR5-kop">
               <div class="rij__binnen">
               <div class="rij__kopblok">
-                <p class="rij__boven"><span id="PR5-boven" class="tekst-div" data-role="ptxt">Collectie</span></p>
+                <p class="rij__boven"><span id="PR5-boven" class="tekst-div" data-role="sub">Collectie</span></p>
                 <h2 class="rij__kop"><span id="PR5-kop" class="tekst-div" data-role="kop">Een greep uit ons werk</span></h2>
               </div>
-              <ul class="collectie">
-                <li class="collectie__item"><figure><img src="multimedia/images/collectie/avondtafel.webp" width="800" height="600" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c1" class="tekst-div" data-role="sub">Avondtafel</span></figcaption></figure></li>
-                <li class="collectie__item"><figure><img src="multimedia/images/collectie/orchidee-goud.webp" width="432" height="324" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c2" class="tekst-div" data-role="sub">Orchidee in goud</span></figcaption></figure></li>
-                <li class="collectie__item"><figure><img src="multimedia/images/collectie/pioen-lelie.webp" width="456" height="342" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c3" class="tekst-div" data-role="sub">Pioen en lelie</span></figcaption></figure></li>
-                <li class="collectie__item"><figure><img src="multimedia/images/collectie/tafelstuk-buiten.webp" width="800" height="600" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c4" class="tekst-div" data-role="sub">Tafelstuk voor buiten</span></figcaption></figure></li>
-                <li class="collectie__item"><figure><img src="multimedia/images/collectie/tuinboeket.webp" width="683" height="512" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c5" class="tekst-div" data-role="sub">Tuinboeket</span></figcaption></figure></li>
-                <li class="collectie__item"><figure><img src="multimedia/images/collectie/zomerboeket.webp" width="456" height="342" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c6" class="tekst-div" data-role="sub">Zomerboeket</span></figcaption></figure></li>
+              <!-- Vier collecties als wegwijzer naar hun eigen pagina. Maatwerk krijgt later een link naar de galerij. -->
+              <ul class="collectie collectie--vier">
+                <li class="collectie__item"><a class="collectie__link" href="bruidswerk/" data-pagina-link="bruidswerk"><figure><img src="multimedia/images/collectie/tafelstuk-buiten.webp" width="800" height="600" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c1" class="tekst-div" data-role="sub">Bruidswerk</span></figcaption></figure></a></li>
+                <li class="collectie__item"><a class="collectie__link" href="rouwwerk/" data-pagina-link="rouwwerk"><figure><img src="multimedia/images/collectie/orchidee-goud.webp" width="432" height="324" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c2" class="tekst-div" data-role="sub">Rouwwerk</span></figcaption></figure></a></li>
+                <li class="collectie__item"><figure><img src="multimedia/images/collectie/pioen-lelie.webp" width="456" height="342" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c3" class="tekst-div" data-role="sub">Maatwerk</span></figcaption></figure></li>
+                <li class="collectie__item"><a class="collectie__link" href="webshop/" data-pagina-link="webshop"><figure><img src="multimedia/images/collectie/zomerboeket.webp" width="456" height="342" alt="" loading="lazy" decoding="async"><figcaption><span id="PR5-c4" class="tekst-div" data-role="sub">Webshop</span></figcaption></figure></a></li>
               </ul>
               <p class="rij__actie"><a class="campo-knop" data-knop="pruim" href="contact/" data-pagina-link="contact"><span id="PR5-knop" class="tekst-div">Maak een afspraak</span></a></p>
               </div>
