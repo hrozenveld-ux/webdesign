@@ -38,6 +38,24 @@
   box-shadow: 0 calc(var(--fh) * 0.1) calc(var(--fh) * 0.5) rgb(0 0 0 / 0.18);
 }
 
+/* Footer in beeld (voorlees.js zet --klein): alleen het icoon, rond. De tekst blijft voor schermlezers
+   in de knop (visueel verborgen); bij toetsenbordfocus klapt de knop weer open. */
+.voorlees-knop--klein:not(:focus-visible) {
+  padding: calc(var(--fh) * 0.45);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  justify-content: center;
+}
+
+.voorlees-knop--klein:not(:focus-visible) [data-voorlees-als] {
+  position: absolute;
+  width: 1vw; /* → zelfde techniek als de honeypot (geen px) */
+  height: 1vw;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .voorlees-knop__icoon {
   font-size: calc(var(--fh) * 1.1);
   line-height: 1;

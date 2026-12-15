@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="scripts/cat-text.css?v=2" />
     <link rel="stylesheet" href="scripts/dataroles.css?v=1" />
 <!-- @examples-css-end -->
-    <link rel="stylesheet" href="scripts/voorlees.css?v=1" />
+    <link rel="stylesheet" href="scripts/voorlees.css?v=2" />
     <!-- site-eigen opmaak (rijen, glas, hero); laadt als laatste. Tekstopmaak komt uit dataroles.css. -->
     <link rel="stylesheet" href="scripts/site.css?v=1" />
   </head>
@@ -129,6 +129,6 @@
       <div></div>
     </div>
     <script type="module" src="scripts/app.js?v=1796622335"></script>
-    <script type="module" src="scripts/voorlees.js?v=1"></script>
+    <script type="module" src="scripts/voorlees.js?v=2"></script>
   </body>
 </html>

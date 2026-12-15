@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="scripts/cat-svg.css?v=1">
     <link rel="stylesheet" href="scripts/dataroles.css?v=1797256515">
 <!-- @examples-css-end -->
-    <link rel="stylesheet" href="scripts/voorlees.css?v=1">
+    <link rel="stylesheet" href="scripts/voorlees.css?v=2">
     <!-- site-eigen opmaak (globaal → menubalk → PR1…PR7 → footer); laadt als laatste -->
     <link rel="stylesheet" href="scripts/campo.css?v=12">
 </head>
@@ -546,7 +546,7 @@ Maak eventueel een afspraak en kom langs.</span>
       <div></div>
     </div>
     <script type="module" src="scripts/app.js?v=6"></script>
-    <script type="module" src="scripts/voorlees.js?v=1"></script>
+    <script type="module" src="scripts/voorlees.js?v=2"></script>
     <script type="module" src="scripts/contact.js?v=2"></script>
     <script type="module" src="scripts/campo-reels.js?v=1"></script>
   </body>
