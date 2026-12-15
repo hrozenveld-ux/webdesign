@@ -1364,6 +1364,19 @@ body,
   align-items: start;
 }
 
+/* → De rij vult het scherm: intro + filmstrip boven, de punten zakken naar onderen.
+     Onderruimte = hoogte voorleesknop + marge, zodat de punten er altijd boven blijven. */
+.rij--bruidswerk > .blad--bruid {
+  flex: 1 0 auto;
+  grid-template-rows: 1fr auto;
+  padding-bottom: calc(var(--fh) * 4.2);
+}
+
+.blad--bruid .blad__intro,
+.blad--bruid .filmstrip {
+  align-self: center;
+}
+
 .blad--bruid .filmstrip {
   justify-self: end;
   margin-top: 0;
